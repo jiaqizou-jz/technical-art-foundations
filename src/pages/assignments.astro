@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { course } from '../data/course';
+---
+
+<BaseLayout title="Assignments" description="Public assignment overview and final project milestones for Technical Art Foundations.">
+  <PageHeader eyebrow="Assessment" title="Assignments" description="Use this page for the public course map. Enrolled students should use Canvas for prompts, rubrics, deadlines, and submissions." />
+
+  <section class="section-block reveal delay-1">
+    <div class="section-heading"><div><p class="eyebrow">Grade distribution</p><h2>Work that follows production practice.</h2></div><span class="total-badge">100%</span></div>
+    <div class="assignment-grid">
+      {course.assignments.map((assignment) => (
+        <article class="assignment-card"><strong>{assignment.weight}%</strong><div><h3>{assignment.title}</h3><p>{assignment.description}</p></div></article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-block reveal delay-2">
+    <div class="section-heading"><div><p class="eyebrow">40% of course grade</p><h2>Final project structure</h2></div></div>
+    <div class="phase-list">
+      {course.finalProject.map((phase, index) => (
+        <article class="phase-row"><span class="phase-index">{String(index + 1).padStart(2, '0')}</span><div><p class="phase-meta">{phase.timing} · {phase.weight}%</p><h3>{phase.phase}</h3><p>{phase.purpose}</p></div></article>
+      ))}
+    </div>
+  </section>
+
+  <aside class="notice-card reveal delay-3"><p class="eyebrow">Official course systems</p><h2>Prompts and submissions live in Canvas.</h2><p>Canvas and Discord links are available to enrolled students. No assignment should be submitted through this public site.</p></aside>
+</BaseLayout>
+

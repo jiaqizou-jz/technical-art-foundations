@@ -1,0 +1,14 @@
+---
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+---
+
+<div class:list={['geometric-mark', { compact }]} aria-hidden="true">
+  <span class="shape shape-cyan"></span>
+  <span class="shape shape-coral"></span>
+  <span class="shape shape-orange"></span>
+</div>
+

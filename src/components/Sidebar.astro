@@ -1,0 +1,57 @@
+---
+import { course } from '../data/course';
+import { withBase } from '../lib/site';
+
+const base = import.meta.env.BASE_URL;
+const path = Astro.url.pathname;
+const nav = [
+  { label: 'Overview', href: '/' },
+  { label: 'Schedule', href: '/schedule/' },
+  { label: 'Topics', href: '/topics/' },
+  { label: 'Assignments', href: '/assignments/' },
+  { label: 'Resources', href: '/resources/' },
+  { label: 'Staff & Hours', href: '/staff/' },
+];
+
+const isActive = (href: string) => {
+  const resolved = withBase(href, base);
+  if (href === '/') return path === resolved || path === `${resolved}/`;
+  return path.startsWith(resolved);
+};
+---
+
+<aside class="site-sidebar">
+  <a class="brand" href={withBase('/', base)} aria-label={`${course.meta.title} home`}>
+    <span>Technical</span>
+    <strong>Art</strong>
+    <span>Foundations</span>
+  </a>
+
+  <nav class="desktop-nav" aria-label="Primary navigation">
+    {nav.map((item) => (
+      <a class:list={['nav-link', { active: isActive(item.href) }]} href={withBase(item.href, base)} aria-current={isActive(item.href) ? 'page' : undefined}>
+        {item.label}
+      </a>
+    ))}
+  </nav>
+
+  <div class="sidebar-meta">
+    <p>{course.meta.term}<br />Duke University</p>
+    <p>{course.meta.meetingTime}<br />{course.meta.location}</p>
+  </div>
+</aside>
+
+<header class="mobile-header">
+  <a class="mobile-brand" href={withBase('/', base)}>TECH <span>ART</span></a>
+  <details class="mobile-menu">
+    <summary>Menu</summary>
+    <nav aria-label="Mobile navigation">
+      {nav.map((item) => (
+        <a class:list={{ active: isActive(item.href) }} href={withBase(item.href, base)} aria-current={isActive(item.href) ? 'page' : undefined}>
+          {item.label}
+        </a>
+      ))}
+    </nav>
+  </details>
+</header>
+

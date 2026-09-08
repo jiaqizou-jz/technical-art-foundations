@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { course } from '../data/course';
+import { withBase } from '../lib/site';
+
+const base = import.meta.env.BASE_URL;
+const initials = (name: string) => name.split(' ').map((part) => part[0]).join('');
+---
+
+<BaseLayout title="Staff & Hours" description="Teaching staff, contact information, and office hours for Technical Art Foundations.">
+  <PageHeader eyebrow="Course team" title="Staff & Office Hours" description="Bring immediate blockers, recurring friction, project questions, or an investigation that needs another set of eyes." />
+
+  <div class="staff-grid reveal delay-1">
+    {course.staff.map((member) => (
+      <article class="staff-card">
+        <div class="staff-image">
+          {member.image ? <img src={withBase(member.image, base)} alt={member.imageAlt ?? ''} width="680" height="408" /> : <div class="initials" aria-hidden="true">{initials(member.name)}</div>}
+        </div>
+        <div class="staff-body">
+          <p class="eyebrow">{member.role}</p><h2>{member.name}</h2><p>{member.bio}</p>
+          <ul class="specialty-list">{member.specialties.map((specialty) => <li>{specialty}</li>)}</ul>
+          <div class="contact-list">
+            {member.email && <a href={`mailto:${member.email}`}>{member.email}</a>}
+            {member.discord && <span>Discord · {member.discord}</span>}
+            {member.portfolio && <a href={member.portfolio} target="_blank" rel="noreferrer">Portfolio ↗</a>}
+          </div>
+          <div class="office-hours"><p class="eyebrow">Office hours</p>{member.officeHours.map((hours) => <p><strong>{hours.day} · {hours.time}</strong><br /><span>{hours.mode}</span></p>)}</div>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <aside class="notice-card reveal delay-2"><p class="eyebrow">Teaching assistants</p><h2>Roster details are being confirmed.</h2><p>The source slides contain conflicting TA names, so this public page intentionally does not infer or publish unverified contact information.</p></aside>
+</BaseLayout>
+

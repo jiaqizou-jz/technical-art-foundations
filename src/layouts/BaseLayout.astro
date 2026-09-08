@@ -1,0 +1,47 @@
+---
+import '@fontsource-variable/manrope';
+import '@fontsource-variable/space-grotesk';
+import '../styles/global.css';
+import Sidebar from '../components/Sidebar.astro';
+import { course } from '../data/course';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = course.meta.description,
+} = Astro.props;
+const pageTitle = title ? `${title} · ${course.meta.title}` : course.meta.title;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f5f1e8" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta name="twitter:card" content="summary" />
+    <title>{pageTitle}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="site-shell">
+      <Sidebar />
+      <main id="main-content" class="site-main">
+        <slot />
+        <footer class="site-footer">
+          <p>{course.meta.title} · {course.meta.term}</p>
+          <p>Course details may change. Canvas remains the official source for enrolled students.</p>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>
+

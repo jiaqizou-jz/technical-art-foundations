@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { course } from '../data/course';
+
+const categories = [
+  { id: 'required-software', eyebrow: 'Required', title: 'Core software' },
+  { id: 'optional-software', eyebrow: 'Optional', title: 'Additional tools' },
+  { id: 'course-link', eyebrow: 'Enrolled students', title: 'Course platforms' },
+] as const;
+---
+
+<BaseLayout title="Resources" description="Software and course resource links for Technical Art Foundations.">
+  <PageHeader eyebrow="Toolbox" title="Resources" description="Start with the required production stack. Optional tools are welcome when they serve the problem rather than expand the scope." />
+
+  <div class="resource-sections reveal delay-1">
+    {categories.map((category) => (
+      <section class="resource-section">
+        <div class="section-heading"><div><p class="eyebrow">{category.eyebrow}</p><h2>{category.title}</h2></div></div>
+        <div class="resource-grid">
+          {course.resources.filter((resource) => resource.category === category.id).map((resource) => (
+            <article class="resource-card"><div><h3>{resource.label}</h3><p>{resource.description}</p></div>{resource.href ? <a class="text-link" href={resource.href} target="_blank" rel="noreferrer">Official site ↗</a> : <span class="status-label">Available through Canvas</span>}</article>
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
+</BaseLayout>
+

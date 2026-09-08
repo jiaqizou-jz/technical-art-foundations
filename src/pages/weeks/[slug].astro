@@ -1,0 +1,37 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { course } from '../../data/course';
+import { formatCourseDate, withBase } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('weeks', ({ data }) => data.published);
+  return entries.map((entry) => {
+    const week = course.weeks.find((item) => item.number === entry.data.week);
+    if (!week) throw new Error(`Week ${entry.data.week} exists in content but not course data`);
+    return { params: { slug: week.slug }, props: { entry, week } };
+  });
+}
+
+const { entry, week } = Astro.props;
+const { Content } = await render(entry);
+const chapter = course.chapters.find((item) => item.id === week.chapter)!;
+const base = import.meta.env.BASE_URL;
+const slides = week.materials.find((material) => material.type === 'slides');
+---
+
+<BaseLayout title={`Week ${week.number}: ${week.topic}`} description={entry.data.summary}>
+  <PageHeader eyebrow={`Week ${week.number} · ${formatCourseDate(week.date)} · Chapter ${chapter.number}`} title={week.topic} description={entry.data.summary} />
+  <div class="week-detail-meta reveal delay-1">
+    <span>{course.meta.meetingTime}</span><span>{course.meta.location}</span><span>{chapter.title}</span>
+  </div>
+  <div class="week-detail-grid reveal delay-2">
+    <article class="prose"><Content /></article>
+    <aside class="week-aside">
+      <div class="sticky-card"><p class="eyebrow">Materials</p>{slides?.href && <a class="button" href={withBase(slides.href, base)}>Download Week 1 slides</a>}<p class="small-note">The PDF is the original course material. This page is a concise, accessible guide.</p></div>
+      <div class="sticky-card"><p class="eyebrow">Assignments</p><ul>{week.assignments.map((assignment) => <li>{assignment}</li>)}</ul><p class="small-note">Full prompts, rubrics, and submissions are available in Canvas.</p></div>
+    </aside>
+  </div>
+</BaseLayout>
+
