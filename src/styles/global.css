@@ -607,6 +607,21 @@ a {
   margin-top: 0.35rem;
 }
 
+.due-line {
+  width: fit-content;
+  margin: 0.75rem 0 0;
+  border-top: 1px solid var(--line);
+  padding-top: 0.55rem;
+  color: var(--ink);
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.finals-row .due-line {
+  border-color: #5b5c58;
+  color: #fff;
+}
+
 .schedule-week {
   display: flex;
   flex-direction: column;
@@ -759,6 +774,33 @@ a {
   margin-top: 2rem;
 }
 
+.staff-section {
+  margin-top: clamp(3rem, 6vw, 5rem);
+}
+
+.assistant-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.assistant-card {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+  min-height: 12rem;
+  border: 1px solid var(--ink);
+  background: var(--paper-bright);
+  overflow: hidden;
+}
+
+.assistant-card .staff-image {
+  min-height: 12rem;
+}
+
+.assistant-card .initials {
+  font-size: 2.6rem;
+}
+
 .staff-card {
   display: grid;
   grid-template-rows: 18rem auto;
@@ -838,6 +880,74 @@ a {
 
 .office-hours span {
   color: var(--muted);
+}
+
+.policy-callout {
+  margin-top: 2rem;
+  border: 1px solid var(--ink);
+  border-left: 0.6rem solid var(--orange);
+  background: var(--orange-soft);
+  padding: clamp(1.4rem, 3vw, 2.4rem);
+}
+
+.policy-callout h2 {
+  margin-bottom: 0.75rem;
+  font-size: clamp(1.8rem, 3vw, 3rem);
+}
+
+.policy-callout p:last-child {
+  max-width: 66rem;
+  margin-bottom: 0;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.policy-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.policy-card {
+  position: relative;
+  border: 1px solid var(--ink);
+  background: var(--paper-bright);
+  padding: 1.5rem 1.5rem 1.5rem 1.9rem;
+  overflow: hidden;
+}
+
+.policy-card::before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0.42rem;
+  background: var(--accent);
+  content: '';
+}
+
+.policy-card h2 {
+  margin-bottom: 0.8rem;
+  font-size: clamp(1.45rem, 2.4vw, 2.15rem);
+}
+
+.policy-card p,
+.policy-links {
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+
+.policy-card p:last-child {
+  margin-bottom: 0;
+}
+
+.policy-links {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.policy-links li + li {
+  margin-top: 0.35rem;
 }
 
 .week-detail-meta {
@@ -1043,12 +1153,15 @@ a {
   .chapter-grid,
   .assignment-grid,
   .resource-grid,
-  .staff-grid { grid-template-columns: 1fr; }
+  .staff-grid,
+  .assistant-grid,
+  .policy-grid { grid-template-columns: 1fr; }
   .week-grid { grid-template-columns: 1fr; }
   .week-card { min-height: 12rem; }
   .topic-intro { grid-template-columns: 1fr; }
   .topic-intro .chapter-number { font-size: 3.5rem; }
   .staff-card { grid-template-rows: 15rem auto; }
+  .assistant-card { grid-template-columns: 7rem minmax(0, 1fr); }
   .schedule-row { grid-template-columns: 1fr; padding-left: 1.3rem; }
   .schedule-week { grid-row: auto; flex-direction: row; align-items: baseline; justify-content: space-between; }
   .schedule-row > div:nth-child(3),

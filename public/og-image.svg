@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#f5f1e8"/>
+  <g opacity=".13" stroke="#171816">
+    <path d="M0 63h1200M0 126h1200M0 189h1200M0 252h1200M0 315h1200M0 378h1200M0 441h1200M0 504h1200M0 567h1200"/>
+    <path d="M63 0v630M126 0v630M189 0v630M252 0v630M315 0v630M378 0v630M441 0v630M504 0v630M567 0v630M630 0v630M693 0v630M756 0v630M819 0v630M882 0v630M945 0v630M1008 0v630M1071 0v630M1134 0v630"/>
+  </g>
+  <rect x="58" y="58" width="1084" height="514" fill="#fbfaf6" stroke="#171816" stroke-width="4"/>
+  <text x="106" y="132" fill="#625f58" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" letter-spacing="5">DUKE UNIVERSITY · FALL 2026</text>
+  <text x="102" y="263" fill="#171816" font-family="Arial, Helvetica, sans-serif" font-size="82" font-weight="800" letter-spacing="-3">TECHNICAL ART</text>
+  <text x="102" y="355" fill="#ef654f" font-family="Arial, Helvetica, sans-serif" font-size="82" font-weight="800" letter-spacing="-3">FOUNDATIONS</text>
+  <text x="106" y="436" fill="#625f58" font-family="Arial, Helvetica, sans-serif" font-size="29">TOOLS · PIPELINES · RENDERING · SYSTEMS</text>
+  <g transform="translate(905 132)">
+    <path d="M0 204 112 0h102L102 204z" fill="#8fd5df" stroke="#171816" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M40 298 152 94h102L142 298z" fill="#ef654f" stroke="#171816" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M-2 312h278" stroke="#171816" stroke-width="5"/>
+  </g>
+  <rect x="102" y="492" width="176" height="35" fill="#f2a62f" stroke="#171816" stroke-width="3"/>
+  <text x="119" y="517" fill="#171816" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" letter-spacing="2">GAMEDSGN 590</text>
+</svg>

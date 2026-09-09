@@ -44,6 +44,8 @@ export interface WeekRecord {
   topic: string;
   presenter?: string;
   assignments: string[];
+  dueDate?: string;
+  dueTime?: string;
   materials: CourseMaterial[];
   slug: string;
   hasDetail: boolean;
@@ -59,6 +61,7 @@ export interface OfficeHour {
 export interface StaffMember {
   name: string;
   role: string;
+  group: 'instructor' | 'assistant';
   specialties: string[];
   bio: string;
   email?: string;
@@ -101,10 +104,11 @@ export interface CourseData {
     date: string;
     topic: string;
     assignments: string[];
+    dueDate?: string;
+    dueTime?: string;
   };
   staff: StaffMember[];
   resources: ResourceLink[];
   assignments: AssignmentSummary[];
   finalProject: FinalProjectPhase[];
 }
-

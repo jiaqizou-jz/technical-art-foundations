@@ -9,12 +9,16 @@ const expected = [
   'schedule/index.html',
   'topics/index.html',
   'assignments/index.html',
+  'policies/index.html',
   'resources/index.html',
   'staff/index.html',
   'weeks/01/index.html',
+  'weeks/02/index.html',
   '404.html',
   'materials/week-01-intro-to-tech-art.pdf',
   'images/anthony-monteagudo.jpg',
+  'favicon.svg',
+  'og-image.png',
 ];
 
 for (const path of expected) await access(resolve(dist, path));
@@ -57,4 +61,14 @@ for (const heading of ['Week 1 goals', 'The Four Lenses', 'Production case studi
   if (!weekOne.includes(heading)) throw new Error(`Week 1 page is missing: ${heading}`);
 }
 
-console.log(`Verified ${htmlFiles.length} pages, 12 weeks, finals, course assets, and base-path links.`);
+const weekTwo = await readFile(resolve(dist, 'weeks/02/index.html'), 'utf8');
+if (!weekTwo.includes('Materials will be added when they are released')) {
+  throw new Error('Week 2 must explain that unpublished materials are pending');
+}
+
+const policies = await readFile(resolve(dist, 'policies/index.html'), 'utf8');
+for (const heading of ['Attendance & Participation', 'Collaboration & Attribution', 'Generative AI']) {
+  if (!policies.includes(heading)) throw new Error(`Policies page is missing: ${heading}`);
+}
+
+console.log(`Verified ${htmlFiles.length} pages, 12 weeks, finals, policies, course assets, and base-path links.`);

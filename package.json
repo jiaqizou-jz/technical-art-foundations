@@ -21,6 +21,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "latest",
+    "@types/node": "^26.5.0",
     "typescript": "latest",
     "vitest": "latest"
   },

@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+---
+
+<BaseLayout title="Course Policies" description="Attendance, deadlines, collaboration, academic integrity, AI, accessibility, and student-support policies for Technical Art Foundations.">
+  <PageHeader eyebrow="Shared expectations" title="Course Policies" description="This page is a concise public reference. The syllabus, assignment instructions, instructor announcements, and Canvas remain authoritative." />
+
+  <aside class="policy-callout reveal delay-1">
+    <p class="eyebrow">Default deadline</p>
+    <h2>Wednesday · 11:59 PM ET</h2>
+    <p>Assignments are due on the Wednesday before the following class unless an assignment or Canvas states otherwise. The syllabus does not define an automatic late-work grace period or penalty; contact the course staff as early as possible when circumstances affect your work.</p>
+  </aside>
+
+  <div class="policy-grid reveal delay-2">
+    <article class="policy-card accent-cyan">
+      <p class="eyebrow">01</p>
+      <h2>Attendance & Participation</h2>
+      <p>Attend every class, arrive prepared, and participate in discussions, labs, critiques, and collaborative problem-solving. Attendance and participation contribute to the Professionalism grade. Repeated or uncommunicated absences may affect the final grade.</p>
+      <p>If you must miss class, communicate early, review the missed material, and complete required work.</p>
+    </article>
+
+    <article class="policy-card accent-coral">
+      <p class="eyebrow">02</p>
+      <h2>Collaboration & Attribution</h2>
+      <p>Discussion, troubleshooting, peer feedback, and collaborative diagnosis are encouraged. Unless an assignment says otherwise, graded submissions are individual and must represent your own contribution.</p>
+      <p>Documentation, tutorials, libraries, sample assets, and other external resources may be used when appropriate. Acknowledge significant sources and be prepared to explain every part of the submitted work.</p>
+    </article>
+
+    <article class="policy-card accent-orange">
+      <p class="eyebrow">03</p>
+      <h2>Academic Integrity</h2>
+      <p>All work must follow the Duke Community Standard and Pratt School of Engineering academic-integrity requirements. Ask an instructor or TA before acting if the permitted level of collaboration or reuse is unclear.</p>
+      <p><a class="text-link" href="https://prattprofessional.bulletins.duke.edu/policies/integrity" target="_blank" rel="noreferrer">Review Pratt academic integrity guidance ↗</a></p>
+    </article>
+
+    <article class="policy-card accent-mint">
+      <p class="eyebrow">04</p>
+      <h2>Generative AI</h2>
+      <p>AI may be permitted, restricted, or prohibited depending on the assignment. Follow that assignment’s instructions and ask before using AI when the allowed scope is unclear.</p>
+      <p>When permitted, AI should support—not replace—your technical reasoning and communication. You remain responsible for understanding, verifying, and explaining AI-assisted code, writing, analysis, and visuals.</p>
+      <p>Every assignment requires an AI Use Statement identifying the tools used and their contribution. State clearly when no generative AI was used.</p>
+      <p><a class="text-link" href="https://lile.duke.edu/ai-and-teaching-at-duke-2/artificial-intelligence-policies-in-syllabi-guidelines-and-considerations/" target="_blank" rel="noreferrer">Duke AI guidance ↗</a></p>
+    </article>
+
+    <article class="policy-card accent-cyan">
+      <p class="eyebrow">05</p>
+      <h2>Accessibility</h2>
+      <p>Students seeking disability-related accommodations should register with Duke’s Student Disability Access Office. Accommodations begin after the instructor receives the Faculty Accommodation Letter.</p>
+      <p><a class="text-link" href="https://access.duke.edu/students" target="_blank" rel="noreferrer">Student Disability Access Office ↗</a> · <a href="mailto:sdao@duke.edu">sdao@duke.edu</a></p>
+    </article>
+
+    <article class="policy-card accent-coral">
+      <p class="eyebrow">06</p>
+      <h2>Student Support</h2>
+      <p>Contact an instructor or TA when course preparation, academic difficulty, or a personal situation is affecting your work. Duke also provides dedicated wellbeing and mental-health support.</p>
+      <ul class="policy-links">
+        <li><a href="https://students.duke.edu/wellness/duwell/" target="_blank" rel="noreferrer">DuWell ↗</a></li>
+        <li><a href="https://students.duke.edu/wellness/dukereach/" target="_blank" rel="noreferrer">DukeReach ↗</a></li>
+        <li><a href="https://studentaffairs.duke.edu/caps" target="_blank" rel="noreferrer">Counseling & Psychological Services ↗</a></li>
+        <li><a href="https://app.timelycare.com/auth/login" target="_blank" rel="noreferrer">TimelyCare ↗</a></li>
+      </ul>
+    </article>
+  </div>
+</BaseLayout>
