@@ -7,6 +7,8 @@ const base = '/technical-art-foundations';
 const weekPaths = Array.from({ length: 12 }, (_, index) => `weeks/${String(index + 1).padStart(2, '0')}/index.html`);
 const labOnePath = 'assignments/lab-1-think-like-a-technical-artist/index.html';
 const labOneHref = `${base}/assignments/lab-1-think-like-a-technical-artist/`;
+const unpublishedSlug = 'journal-entry-3-technical-art-growth-reflection';
+const unpublishedTitle = 'Journal Entry 3: Technical Art Growth Reflection';
 const expectedWeekStatuses = [
   'Available',
   'Available',
@@ -75,6 +77,11 @@ if ((schedule.match(/class="schedule-row/g) ?? []).length !== 13) {
 
 const assignments = await readFile(resolve(dist, 'assignments/index.html'), 'utf8');
 const labOne = await readFile(resolve(dist, labOnePath), 'utf8');
+const assignmentRoutes = await readdir(resolve(dist, 'assignments'));
+if (assignmentRoutes.includes(unpublishedSlug)) {
+  throw new Error('Build must not generate the unpublished Journal Entry 3 route');
+}
+
 for (const [page, html] of [['schedule', schedule], ['assignments', assignments]]) {
   if (!html.includes(`href="${labOneHref}"`)) {
     throw new Error(`${page} page is missing the local Lab 1 assignment link`);
@@ -135,6 +142,13 @@ for (const heading of ['Week 1 goals', 'The Four Lenses', 'Production case studi
 const weekTwo = await readFile(resolve(dist, 'weeks/02/index.html'), 'utf8');
 if (!weekTwo.includes('Materials will be added when they are released')) {
   throw new Error('Week 2 must explain that unpublished materials are pending');
+}
+
+const weekTwelve = await readFile(resolve(dist, 'weeks/12/index.html'), 'utf8');
+for (const [page, html] of [['assignments', assignments], ['schedule', schedule], ['week 12', weekTwelve]]) {
+  if (html.includes(unpublishedSlug) || html.includes(unpublishedTitle)) {
+    throw new Error(`${page} page exposes unpublished Journal Entry 3`);
+  }
 }
 
 const policies = await readFile(resolve(dist, 'policies/index.html'), 'utf8');

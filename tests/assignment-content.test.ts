@@ -71,6 +71,9 @@ describe('assignment collection', () => {
       'Tradeoff',
       '10–15 minutes',
       '2–3 minutes',
+      'Assigned Problem:',
+      'How could a Technical Artist approach this problem?',
+      '| Technical Art Lens | Consider | Answer |',
       '## Submission',
       '## Rubric',
       'Engagement & Collaboration',
@@ -95,18 +98,38 @@ describe('assignment collection', () => {
     const component = await readSource('src/components/AssignmentList.astro');
     const entries = [
       { data: { title: 'Zulu undated' } },
+      { data: { title: 'Beta same date', dueDate: '2026-09-01' } },
       { data: { title: 'Later', dueDate: '2026-10-01' } },
-      { data: { title: 'Earlier', dueDate: '2026-09-01' } },
+      { data: { title: 'Alpha same date', dueDate: '2026-09-01' } },
       { data: { title: 'Alpha undated' } },
     ];
 
     expect(component).toContain('sortAssignments(assignments)');
     expect(sortAssignments(entries).map(({ data }) => data.title)).toEqual([
-      'Earlier',
+      'Alpha same date',
+      'Beta same date',
       'Later',
       'Alpha undated',
       'Zulu undated',
     ]);
+  });
+
+  it('records the known unpublished Journal Entry 3 without inventing its prompt', async () => {
+    const { data, source } = await readAssignment('journal-entry-3-technical-art-growth-reflection.mdx');
+
+    expect(data).toEqual(expect.objectContaining({
+      title: 'Journal Entry 3: Technical Art Growth Reflection',
+      group: 'journals',
+      week: 12,
+      published: false,
+      timeZone: 'America/New_York',
+      points: 0,
+      canvasUrl: 'https://canvas.duke.edu/courses/87130/assignments/402043',
+      answerKeyStatus: 'not-applicable',
+    }));
+    expect(data.dueDate).toBeUndefined();
+    expect(data.dueTime).toBeUndefined();
+    expect(source).toContain('The prompt is not published yet.');
   });
 });
 
@@ -164,17 +187,6 @@ describe('assignment routes and cross-links', () => {
     expect(schedule).not.toContain('course.finals.assignments');
     expect(week).toContain('data.week === week.number');
     expect(week).not.toContain('href={data.canvasUrl}');
-  });
-
-  it('keeps unpublished assignments out of every public route and list', async () => {
-    const sources = await Promise.all([
-      readSource('src/pages/assignments/[slug].astro'),
-      readSource('src/pages/assignments.astro'),
-      readSource('src/pages/schedule.astro'),
-      readSource('src/pages/weeks/[slug].astro'),
-    ]);
-
-    for (const source of sources) expect(source).toContain('data.published');
   });
 
   it('verifies the built Lab 1 route and its local cross-links', async () => {
