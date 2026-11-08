@@ -24,12 +24,36 @@ const root = resolve(import.meta.dirname, '..');
 const dist = resolve(root, 'dist');
 const base = '/technical-art-foundations';
 const weekPaths = Array.from({ length: 12 }, (_, index) => `weeks/${String(index + 1).padStart(2, '0')}/index.html`);
-const labOnePath = 'assignments/lab-1-think-like-a-technical-artist/index.html';
-const labOneHref = `${base}/assignments/lab-1-think-like-a-technical-artist/`;
 const weekOneSlides = 'https://canvas.duke.edu/courses/87130/files/5370548?wrap=1';
-const labOneSlug = 'lab-1-think-like-a-technical-artist';
 const unpublishedSlug = 'journal-entry-3-technical-art-growth-reflection';
 const unpublishedTitle = 'Journal Entry 3: Technical Art Growth Reflection';
+const expectedPublishedAssignments = [
+  { slug: 'technical-art-pre-assessment', title: 'Technical Art Pre-Assessment', summary: 'Share your starting experience, interests, technical knowledge, and problem-solving approach.', group: 'assignments', groupLabel: 'Assignments', week: 1, due: 'Due Sep 3 at 11:59 PM ET', points: 0, canvasId: 401682, answer: 'Answer key not applicable' },
+  { slug: 'lab-1-think-like-a-technical-artist', title: 'Lab 1: Think Like a Technical Artist', summary: 'Investigate production problems through the five-part Technical Art Lens before deciding what to change.', group: 'assignments', groupLabel: 'Assignments', week: 1, due: 'No due date posted', points: 5, canvasId: 401644, answer: 'Answer key not available', rubricTotal: 5 },
+  { slug: 'lab-2-museum-investigation-document', title: 'Lab 2 - Museum Investigation Document', summary: 'Leave a clear investigation trail that another person can follow, even when a repair is blocked.', group: 'assignments', groupLabel: 'Assignments', week: 2, due: 'Due Sep 11 at 11:59 PM ET', points: 5, canvasId: 404821, answer: 'Answer key not available' },
+  { slug: 'week-2-create-your-own-museum-exhibit', title: 'Week 2 Assignment - Create Your Own Museum Exhibit', summary: 'Build a resettable exhibit that makes one technical idea visible through a controlled comparison and repair.', group: 'assignments', groupLabel: 'Assignments', week: 2, due: 'Due Sep 16 at 11:59 PM ET', points: 5, canvasId: 404823, answer: 'Answer key not available' },
+  { slug: 'week-3-build-a-small-python-tool', title: 'Week 3 Assignment - Build a Small Python Tool', summary: 'Automate one concrete production problem with a focused Python tool and a simple PySide interface.', group: 'assignments', groupLabel: 'Assignments', week: 3, due: 'Due Sep 30 at 11:59 PM ET', points: 5, canvasId: 406985, answer: 'Answer key not available' },
+  { slug: 'week-4-usd-utility-tool', title: 'Week 4 USD Utility Tool', summary: 'Build a Maya PySide utility that makes assembled USD scenes easier for artists to load and operate on.', group: 'assignments', groupLabel: 'Assignments', week: 4, due: 'Due Oct 7 at 11:59 PM ET', points: 5, canvasId: 408122, answer: 'Answer key not available' },
+  { slug: 'journal-entry-1-technical-art-observation', title: 'Journal Entry 1: Technical Art Observation', summary: 'Introduce yourself and examine the technical-art decisions behind a game feature or production challenge.', group: 'journals', groupLabel: 'Journals', week: 1, due: 'No due date posted', points: 10, canvasId: 401643, answer: 'Answer key not applicable', rubricTotal: 10 },
+  { slug: 'journal-entry-2-midterm-proposal', title: 'Journal Entry 2: Midterm Proposal', summary: 'Define the user, production problem, interface, advanced feature, scope, and tests for your midterm Maya tool.', group: 'journals', groupLabel: 'Journals', week: 5, due: 'Due Oct 7 at 11:59 PM ET', points: 10, canvasId: 409177, answer: 'Answer key not applicable', rubricTotal: 10 },
+  { slug: 'journal-entry-3-final-project-proposal', title: 'Journal Entry 3: Final Project Proposal', summary: 'Outline a focused technical-art project, its scope and starting point, two tests, and the first experiment.', group: 'journals', groupLabel: 'Journals', week: 10, due: 'Due Nov 11 at 11:59 PM ET', points: 5, canvasId: 402061, answer: 'Answer key not applicable', rubricTotal: 5 },
+  { slug: 'midterm-project-check-in', title: 'Midterm Project Check-In', summary: 'Show concrete progress on the Maya tool, document a test and blocker, and prioritize the remaining work.', group: 'midterm', groupLabel: 'Midterm', phase: 'midterm', due: 'Due Oct 14 at 11:59 PM ET', points: 0, canvasId: 402053, answer: 'Answer key not applicable', rubricTotal: 10 },
+  { slug: 'midterm-project-complete-tool-with-feature-extension', title: 'Midterm Project: Complete Tool with Feature Extension', summary: 'Deliver a usable Python tool with a PySide interface, engine or DCC integration, and one substantive advanced feature.', group: 'midterm', groupLabel: 'Midterm', phase: 'midterm', due: 'Due Oct 21 at 11:59 PM ET', points: 100, canvasId: 402054, answer: 'Answer key not applicable', rubricTotal: 100 },
+  { slug: 'rendering-project-original-shader', title: 'Rendering Project: Original Shader', summary: 'Create and explain an original shader or material effect in the software that best supports the idea.', group: 'rendering', groupLabel: 'Rendering', phase: 'rendering', due: 'Due Nov 4 at 11:59 PM ET', points: 5, canvasId: 402056, answer: 'Answer key not applicable', evaluation: true },
+  { slug: 'final-project-checkpoint-1-scope-lock', title: 'Final Project Checkpoint 1 - Scope Lock', summary: 'Demonstrate an initial implementation, lock a realistic core scope, and report a first test and next steps.', group: 'final-project', groupLabel: 'Final Project', phase: 'final-project', due: 'Due Nov 18 at 11:59 PM ET', points: 10, canvasId: 402062, answer: 'Answer key not applicable', rubricTotal: 10 },
+  { slug: 'final-project-checkpoint-2', title: 'Final Project Checkpoint 2', summary: 'Show progress since scope lock, connect a new test to a revision, and make a dated finish plan.', group: 'final-project', groupLabel: 'Final Project', phase: 'final-project', due: 'Due Nov 24 at 11:59 PM ET', points: 10, canvasId: 402063, answer: 'Answer key not applicable', rubricTotal: 10 },
+  { slug: 'final-project-submission-and-peer-review', title: 'Final Project Submission and Peer Review', summary: 'Deliver, document, and present a focused technical-art project supported by testing, reflection, and a reproducible handoff.', group: 'final-project', groupLabel: 'Final Project', phase: 'final-project', due: 'Due Dec 2 at 11:59 PM ET', points: 200, canvasId: 402064, answer: 'Answer key not applicable', rubricTotal: 200 },
+];
+const monthOrder = new Map('Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ').map((month, index) => [month, index]));
+const assignmentDueOrder = ({ due }) => {
+  const match = due.match(/^Due ([A-Z][a-z]{2}) (\d+)/);
+  return match ? monthOrder.get(match[1]) * 32 + Number(match[2]) : Number.POSITIVE_INFINITY;
+};
+const sortExpectedAssignments = (assignments) => [...assignments].sort((first, second) =>
+  assignmentDueOrder(first) - assignmentDueOrder(second) || first.title.localeCompare(second.title),
+);
+const assignmentPath = (slug) => `assignments/${slug}/index.html`;
+const assignmentHref = (slug) => `${base}/assignments/${slug}/`;
 const expectedWeekStatuses = [
   'Available',
   'Available',
@@ -52,7 +76,7 @@ const expected = [
   'policies/index.html',
   'resources/index.html',
   'staff/index.html',
-  labOnePath,
+  ...expectedPublishedAssignments.map(({ slug }) => assignmentPath(slug)),
   ...weekPaths,
   '404.html',
   'images/anthony-monteagudo.jpg',
@@ -70,9 +94,20 @@ for (const path of htmlFiles) {
   assertExcludes(html, [
     `${base}/materials/week-01-intro-to-tech-art.pdf`,
     `${base}/materials/week-01-intro-to-tech-art.png`,
+    'speed' + '_grader',
+    'submissions' + '?zip',
+    'Last synchronized from ' + 'Canvas',
+    'student ' + 'answers',
+    'student ' + 'submissions',
+    'private ' + 'feedback',
+    'private ' + 'comments',
+    'discussion ' + 'replies',
+    '/grade' + 'book',
   ], `${path} local Week 1 materials`);
 
   const targets = [...html.matchAll(/\b(?:href|src)="([^"]+)"/g)].map((match) => match[1]);
+  const mirroredMaterials = targets.filter((target) => target.startsWith(`${base}/materials/`) || target.startsWith('/materials/'));
+  if (mirroredMaterials.length) throw new Error(`${path} links to local mirrored materials: ${mirroredMaterials.join(', ')}`);
   const invalid = targets.filter((target) => isInvalidInternalTarget(target, base));
   if (invalid.length) throw new Error(`${path} has unprefixed internal targets: ${invalid.join(', ')}`);
 
@@ -93,36 +128,55 @@ if ((schedule.match(/class="schedule-row/g) ?? []).length !== 13) {
 }
 
 const assignments = await readFile(resolve(dist, 'assignments/index.html'), 'utf8');
-const labOne = await readFile(resolve(dist, labOnePath), 'utf8');
 const assignmentRoutes = (await readdir(resolve(dist, 'assignments'))).sort();
-const expectedAssignmentRoutes = ['index.html', labOneSlug];
+const expectedAssignmentRoutes = ['index.html', ...expectedPublishedAssignments.map(({ slug }) => slug)].sort();
 if (assignmentRoutes.join('\n') !== expectedAssignmentRoutes.join('\n')) {
   throw new Error(`Unexpected assignment routes: ${assignmentRoutes.join(', ')}`);
 }
 
+for (const assignment of expectedPublishedAssignments) {
+  const { slug, title, summary, groupLabel, week, phase, due, points, canvasId, answer, rubricTotal, evaluation } = assignment;
+  const html = await readFile(resolve(dist, assignmentPath(slug)), 'utf8');
+  const contextHref = week
+    ? `${base}/weeks/${String(week).padStart(2, '0')}/`
+    : `${base}/assignments/#${phase}`;
+  const canvasHref = `https://canvas.duke.edu/courses/87130/assignments/${canvasId}`;
+
+  assertIncludes(html, [
+    `<h1>${title}</h1>`,
+    summary,
+    `<span>${due}</span>`,
+    `<span>${points} ${points === 1 ? 'point' : 'points'}</span>`,
+    `<span>${groupLabel}</span>`,
+    `<span>${answer}</span>`,
+    `href="${contextHref}"`,
+    `href="${canvasHref}"`,
+    'Submit in Canvas',
+    '<h2 id="prompt">Prompt</h2>',
+    '<h2 id="submission">Submission</h2>',
+  ], `${title} assignment page`);
+
+  if (rubricTotal) {
+    assertIncludes(html, [
+      '<h2 id="rubric">Rubric</h2>',
+      `<strong>${rubricTotal} points total</strong>`,
+    ], `${title} rubric`);
+  }
+  if (evaluation) assertIncludes(html, ['<h2 id="evaluation">Evaluation</h2>'], `${title} evaluation`);
+}
+
+const labOne = await readFile(resolve(dist, assignmentPath('lab-1-think-like-a-technical-artist')), 'utf8');
 assertIncludes(labOne, [
-  '<h1>Lab 1: Think Like a Technical Artist</h1>',
-  'Investigate production problems through the five-part Technical Art Lens before deciding what to change.',
-  '<span>No due date posted</span>',
-  '<span>5 points</span>',
-  '<span>Assignments</span>',
-  '<span>Answer key included</span>',
-  `href="${base}/weeks/01/"`,
-  'href="https://canvas.duke.edu/courses/87130/assignments/401644"',
-  'Submit in Canvas',
-  '<h2 id="prompt">Prompt</h2>',
   '<h2 id="class-materials">Class materials</h2>',
   `href="${weekOneSlides}"`,
-  'href="https://www.documentation.beamng.com/modding/levels/level_creation/section1/"',
   '<h2 id="submission">Submission</h2>',
   '<h2 id="rubric">Rubric</h2>',
-  '<h2 id="answer-key">Answer Key</h2>',
   '<h3 id="group-response">Group Response</h3>',
-  'Asset Consistency',
-  'Forest Performance',
-  'The Tool Nobody Uses',
 ], 'Lab 1 assignment page');
 assertExcludes(labOne, [
+  '<h2 id="answer-key">Answer Key</h2>',
+  'Real-world reveal',
+  'Asset Consistency',
   'lab-1-answer-key',
   '5516574',
   `${base}/materials/week-01-intro-to-tech-art.pdf`,
@@ -130,13 +184,42 @@ assertExcludes(labOne, [
 ], 'Lab 1 assignment page');
 
 assertIncludes(assignments, [
-  `href="${labOneHref}"`,
   'id="assignments"',
   'id="journals"',
   'id="midterm"',
   'id="rendering"',
   'id="final-project"',
 ], 'assignments index');
+
+for (const { slug, title } of expectedPublishedAssignments) {
+  assertIncludes(assignments, [`href="${assignmentHref(slug)}"`, `>${title}</a>`], 'assignments index');
+}
+
+const expectedGroupOrder = new Map([
+  ['assignments', ['technical-art-pre-assessment', 'lab-2-museum-investigation-document', 'week-2-create-your-own-museum-exhibit', 'week-3-build-a-small-python-tool', 'week-4-usd-utility-tool', 'lab-1-think-like-a-technical-artist']],
+  ['journals', ['journal-entry-2-midterm-proposal', 'journal-entry-3-final-project-proposal', 'journal-entry-1-technical-art-observation']],
+  ['midterm', ['midterm-project-check-in', 'midterm-project-complete-tool-with-feature-extension']],
+  ['rendering', ['rendering-project-original-shader']],
+  ['final-project', ['final-project-checkpoint-1-scope-lock', 'final-project-checkpoint-2', 'final-project-submission-and-peer-review']],
+]);
+const groupIds = [...expectedGroupOrder.keys()];
+for (const [index, group] of groupIds.entries()) {
+  const start = assignments.indexOf(`<section id="${group}"`);
+  const end = index === groupIds.length - 1 ? assignments.length : assignments.indexOf(`<section id="${groupIds[index + 1]}"`);
+  const section = assignments.slice(start, end);
+  const links = [...section.matchAll(new RegExp(`href="${base}/assignments/([^/]+)/"`, 'g'))].map(([, slug]) => slug);
+  const expectedLinks = expectedGroupOrder.get(group);
+  if (links.join('\n') !== expectedLinks.join('\n')) {
+    throw new Error(`${group} assignments are out of order: ${links.join(', ')}`);
+  }
+}
+
+const finalProject = await readFile(resolve(dist, assignmentPath('final-project-submission-and-peer-review')), 'utf8');
+assertIncludes(finalProject, [
+  'The project prompt currently lists December 3; the course schedule lists December 10. Confirm the presentation date in Canvas.',
+  'Hard submission deadline: TBD.',
+  'Add automated validation:',
+], 'final project date note and Side Quests');
 
 const finalPhases = [
   ['Week 9', '5', 'Proposal'],
@@ -156,14 +239,22 @@ for (const [timing, weight, title] of finalPhases) {
 const scheduleRows = [...schedule.matchAll(/<article class="schedule-row[^>]* data-week="(\d+)"[^>]*>(.*?)<\/article>/g)];
 if (scheduleRows.length !== 12) throw new Error('Schedule must expose twelve weekly rows');
 for (const [, week, html] of scheduleRows) {
-  const hasLabOne = html.includes(`href="${labOneHref}"`);
-  if (hasLabOne !== (week === '1')) throw new Error(`Schedule Week ${week} has the wrong Lab 1 association`);
+  const expectedLinks = sortExpectedAssignments(expectedPublishedAssignments
+    .filter((assignment) => assignment.week === Number(week)))
+    .map(({ slug }) => assignmentHref(slug));
+  const links = [...html.matchAll(new RegExp(`href="(${base}/assignments/[^/]+/)"`, 'g'))].map(([, href]) => href);
+  if (links.join('\n') !== expectedLinks.join('\n')) {
+    throw new Error(`Schedule Week ${week} has incorrect or unsorted assignment links: ${links.join(', ')}`);
+  }
 }
 
 const finalsRow = schedule.match(/<article class="schedule-row finals-row">(.*?)<\/article>/)?.[1];
 if (!finalsRow) throw new Error('Schedule is missing the finals row');
-assertIncludes(finalsRow, ['Course page & assignments', 'No final-project assignments published yet.'], 'finals row');
-assertExcludes(finalsRow, ['class="assignment-list"', labOneHref], 'finals row');
+const expectedFinalLinks = sortExpectedAssignments(expectedPublishedAssignments
+  .filter(({ phase }) => phase === 'final-project'))
+  .map(({ slug }) => assignmentHref(slug));
+assertIncludes(finalsRow, ['Course page & assignments', 'class="assignment-list"', ...expectedFinalLinks.map((href) => `href="${href}"`)], 'finals row');
+assertExcludes(finalsRow, ['No final-project assignments published yet.'], 'finals row');
 
 for (const [index, status] of expectedWeekStatuses.entries()) {
   const week = index + 1;
@@ -215,8 +306,13 @@ for (const [index, status] of expectedWeekStatuses.entries()) {
     }
   }
 
-  const hasLabOne = html.includes(`href="${labOneHref}"`);
-  if (hasLabOne !== (week === 1)) throw new Error(`Week ${week} has the wrong Lab 1 association`);
+  const expectedAssignmentLinks = sortExpectedAssignments(expectedPublishedAssignments
+    .filter((assignment) => assignment.week === week))
+    .map(({ slug: assignmentSlug }) => assignmentHref(assignmentSlug));
+  const assignmentLinks = [...html.matchAll(new RegExp(`href="(${base}/assignments/[^/]+/)"`, 'g'))].map(([, href]) => href);
+  if (assignmentLinks.join('\n') !== expectedAssignmentLinks.join('\n')) {
+    throw new Error(`Week ${week} has incorrect or unsorted assignment links: ${assignmentLinks.join(', ')}`);
+  }
 }
 
 const weekOne = await readFile(resolve(dist, 'weeks/01/index.html'), 'utf8');
@@ -276,4 +372,4 @@ for (const heading of ['Attendance & Participation', 'Collaboration & Attributio
   if (!policies.includes(heading)) throw new Error(`Policies page is missing: ${heading}`);
 }
 
-console.log(`Verified ${htmlFiles.length} pages, 12 weeks, Lab 1, finals, policies, course assets, and base-path links.`);
+console.log(`Verified ${htmlFiles.length} pages, 12 weeks, ${expectedPublishedAssignments.length} assignments, finals, policies, course assets, and base-path links.`);

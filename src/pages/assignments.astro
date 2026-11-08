@@ -17,7 +17,7 @@ const assignments = (await getCollection('assignments'))
 ---
 
 <BaseLayout title="Assignments" description="Public assignment overview and final project milestones for Technical Art Foundations.">
-  <PageHeader eyebrow="Assessment" title="Assignments" description="Find complete assignment instructions, rubrics, and published answer keys here. Use Canvas to submit your work." />
+  <PageHeader eyebrow="Assessment" title="Assignments" description="Find complete assignment instructions, requirements, and rubrics here. Use Canvas to submit your work." />
 
   <section class="section-block reveal delay-1">
     <div class="section-heading"><div><p class="eyebrow">Grade distribution</p><h2>Work that follows production practice.</h2></div><span class="total-badge">100%</span></div>
@@ -38,7 +38,7 @@ const assignments = (await getCollection('assignments'))
   </section>
 
   <section class="section-block reveal delay-3">
-    <div class="section-heading"><div><p class="eyebrow">Course work</p><h2>Prompts, rubrics, and reference answers.</h2></div></div>
+    <div class="section-heading"><div><p class="eyebrow">Course work</p><h2>Prompts, rubrics, and evaluation guidance.</h2></div></div>
     <div class="assignment-groups">
       {groups.map((group) => {
         const entries = assignments.filter(({ data }) => data.group === group.id);
@@ -54,6 +54,6 @@ const assignments = (await getCollection('assignments'))
     </div>
   </section>
 
-  <aside class="notice-card reveal delay-3"><p class="eyebrow">Official submission system</p><h2>Canvas is the submission destination.</h2><p>Use this wiki to read the full course-authored instructions and references. Follow each assignment’s Canvas link when you are ready to submit.</p></aside>
+  <aside class="notice-card reveal delay-3"><p class="eyebrow">Official submission system</p><h2>Canvas is the submission destination.</h2><p>Use this wiki to read the full course-authored instructions and requirements. Follow each assignment’s Canvas link when you are ready to submit.</p></aside>
 </BaseLayout>
 
