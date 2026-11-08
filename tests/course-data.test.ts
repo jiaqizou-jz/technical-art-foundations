@@ -169,4 +169,65 @@ describe('course data', () => {
   it('classifies every course resource by destination kind', () => {
     expect(course.resources.every(({ kind }) => ['external', 'download', 'canvas'].includes(kind))).toBe(true);
   });
+
+  it('publishes the complete Canvas resource library with the correct access level', () => {
+    const publicResources = new Map([
+      ['Python Tutorial', 'https://docs.python.org/3/tutorial/introduction.html'],
+      ['Python pathlib', 'https://docs.python.org/3/library/pathlib.html'],
+      ['Python json', 'https://docs.python.org/3/library/json.html'],
+      ['VS Code Python Environments', 'https://code.visualstudio.com/docs/python/environments'],
+      ['Qt for Python Widgets', 'https://doc.qt.io/qtforpython-6/tutorials/basictutorial/widgets.html'],
+      ['Maya Python Commands', 'https://help.autodesk.com/cloudhelp/2027/ENU/Maya-Tech-Docs/CommandsPython/index.html'],
+      ['Unreal Engine Data Validation', 'https://dev.epicgames.com/documentation/en-us/unreal-engine/data-validation-in-unreal-engine'],
+      ['Pixar Kitchen Set', 'https://openusd.org/release/dl_kitchen_set.html'],
+      ['Animal Logic ALab', 'https://dpel.aswf.io/alab/'],
+      ['NVIDIA sample content', 'https://docs.omniverse.nvidia.com/usd/latest/usd_content_samples/sample_content.html'],
+      ['Intro to USD Workflow', 'https://youtube.com/playlist?list=PL8hZ6hQCGHMXRYjvQfv7wfcm5DoDnSNnL&si=qAlZaKv892JjDH-Y'],
+      ['USD for Maya', 'https://help.autodesk.com/view/MAYAUL/2027/ENU/?guid=GUID-9E9D45F2-4DA9-497B-8D69-1573ED6B2BA8'],
+      ['OpenUSD Inspecting and Authoring Properties', 'https://openusd.org/release/tut_inspect_and_author_props.html'],
+      ['Week 7 repository', 'https://github.com/anthonymonteagudo/Week07-Unreal-Tooling'],
+      ['unreal-qt', 'https://github.com/hannesdelbeke/unreal-qt'],
+      ['Unreal Script Editor', 'https://github.com/leixingyu/unrealScriptEditor'],
+      ['Ben Cloward', 'https://www.youtube.com/@BenCloward'],
+      ['The Book of Shaders', 'https://thebookofshaders.com/'],
+      ['Inigo Quilez', 'https://iquilezles.org/'],
+      ['Catlike Coding', 'https://catlikecoding.com/unity/tutorials/'],
+      ['UE5 Materials Udemy', 'https://www.udemy.com/course/unreal-engin5-one-course-solution-for-material/'],
+      ['Thomas Harle courses', 'https://www.udemy.com/user/thomas-harle-3/'],
+      ['Gnomon UE5 Material System', 'https://www.thegnomonworkshop.com/workshops/unreal-engine-5-material-system-overview'],
+      ['Tom Looman optimization talk', 'https://tomlooman.com/unreal-engine-optimization-talk/'],
+      ['Epic Timing Insights 5.7', 'https://dev.epicgames.com/documentation/en-us/unreal-engine/timing-insights-in-unreal-engine-5?application_version=5.7'],
+      ['Simon schreibt', 'https://simonschreibt.de/gat/tech-art-course/'],
+      ['Week 10 repository', 'https://github.com/anthonymonteagudo/Week10-Profiling'],
+      ['Tom Looman paid course', 'https://tomlooman.com/courses/unrealengine-optimization/'],
+      ['Gnomon optimization', 'https://www.thegnomonworkshop.com/workshops/optimization-for-games-settings-materials-textures-commands'],
+    ]);
+    const canvasResources = new Map([
+      ['usd_loader_starter.py', 'https://canvas.duke.edu/courses/87130/files/5493618?wrap=1'],
+      ['ufe_cheatsheet.py', 'https://canvas.duke.edu/courses/87130/files/5493684?wrap=1'],
+    ]);
+
+    for (const [label, href] of publicResources) {
+      expect(course.resources).toContainEqual(expect.objectContaining({
+        label,
+        href,
+        kind: 'external',
+        availability: 'public',
+      }));
+    }
+
+    for (const [label, href] of canvasResources) {
+      expect(course.resources).toContainEqual(expect.objectContaining({
+        label,
+        href,
+        kind: 'canvas',
+        availability: 'enrolled',
+      }));
+    }
+  });
+
+  it('keeps resource labels unique and descriptions nonempty', () => {
+    expect(new Set(course.resources.map(({ label }) => label)).size).toBe(course.resources.length);
+    expect(course.resources.every(({ description }) => description.trim().length > 0)).toBe(true);
+  });
 });
