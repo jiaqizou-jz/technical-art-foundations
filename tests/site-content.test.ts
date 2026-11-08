@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { access, readFile, readdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -192,5 +193,15 @@ describe('new public course content', () => {
   it('includes share and favicon assets', async () => {
     await expect(access(resolve(root, 'public/favicon.svg'))).resolves.toBeUndefined();
     await expect(access(resolve(root, 'public/og-image.png'))).resolves.toBeUndefined();
+  });
+
+  it('keeps course materials as direct links instead of checked-in files', async () => {
+    const materialsDirectory = resolve(root, 'public/materials');
+    const entries = existsSync(materialsDirectory)
+      ? await readdir(materialsDirectory, { recursive: true, withFileTypes: true })
+      : [];
+
+    expect(entries.filter((entry) => entry.isFile()).map(({ name }) => name)).toEqual([]);
+    expect(existsSync(resolve(root, 'src/data/material-sources.ts'))).toBe(false);
   });
 });

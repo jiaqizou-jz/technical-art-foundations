@@ -55,8 +55,6 @@ const expected = [
   labOnePath,
   ...weekPaths,
   '404.html',
-  'materials/week-01-intro-to-tech-art.pdf',
-  'materials/week-01-intro-to-tech-art.png',
   'images/anthony-monteagudo.jpg',
   'favicon.svg',
   'og-image.png',
