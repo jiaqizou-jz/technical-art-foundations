@@ -4,6 +4,21 @@ import { resolve } from 'node:path';
 const root = resolve(import.meta.dirname, '..');
 const dist = resolve(root, 'dist');
 const base = '/technical-art-foundations';
+const weekPaths = Array.from({ length: 12 }, (_, index) => `weeks/${String(index + 1).padStart(2, '0')}/index.html`);
+const expectedWeekStatuses = [
+  'Available',
+  'Available',
+  'Available',
+  'Partial',
+  'Available',
+  'Not published',
+  'Available',
+  'Available',
+  'Available',
+  'Available',
+  'Not published',
+  'Not published',
+];
 const expected = [
   'index.html',
   'schedule/index.html',
@@ -12,8 +27,7 @@ const expected = [
   'policies/index.html',
   'resources/index.html',
   'staff/index.html',
-  'weeks/01/index.html',
-  'weeks/02/index.html',
+  ...weekPaths,
   '404.html',
   'materials/week-01-intro-to-tech-art.pdf',
   'images/anthony-monteagudo.jpg',
@@ -54,6 +68,41 @@ if (!css.some((content) => content.includes('prefers-reduced-motion'))) {
 const schedule = await readFile(resolve(dist, 'schedule/index.html'), 'utf8');
 if ((schedule.match(/class="schedule-row/g) ?? []).length !== 13) {
   throw new Error('Schedule must render 12 weeks and one finals row');
+}
+
+for (const [index, status] of expectedWeekStatuses.entries()) {
+  const week = index + 1;
+  const slug = String(week).padStart(2, '0');
+  const html = await readFile(resolve(dist, `weeks/${slug}/index.html`), 'utf8');
+  const meta = html.match(/<div class="week-detail-meta[^>]*>(.*?)<\/div>/)?.[1];
+  const pager = html.match(/<nav class="week-pager"[^>]*>(.*?)<\/nav>/)?.[1];
+
+  if (!meta?.includes(`<span class="status-label">${status}</span>`)) {
+    throw new Error(`Week ${week} must render content status: ${status}`);
+  }
+
+  const expectedPagerLinks = week === 1 || week === 12 ? 1 : 2;
+  if ((pager?.match(/class="week-pager-link/g) ?? []).length !== expectedPagerLinks) {
+    throw new Error(`Week ${week} must render ${expectedPagerLinks} adjacent-week link(s)`);
+  }
+
+  const previous = String(week - 1).padStart(2, '0');
+  const next = String(week + 1).padStart(2, '0');
+  if (week === 1) {
+    if (html.includes('rel="prev"')) throw new Error('Week 1 must not link to a previous week');
+  } else if (!html.includes(`href="${base}/weeks/${previous}/" rel="prev"`)) {
+    throw new Error(`Week ${week} is missing its previous-week link`);
+  }
+
+  if (week === 12) {
+    if (html.includes('rel="next"')) throw new Error('Week 12 must not link to a next week');
+  } else if (!html.includes(`href="${base}/weeks/${next}/" rel="next"`)) {
+    throw new Error(`Week ${week} is missing its next-week link`);
+  }
+
+  if (html.includes('Download Week 1 slides')) {
+    throw new Error(`Week ${week} contains stale Week 1 sidebar copy`);
+  }
 }
 
 const weekOne = await readFile(resolve(dist, 'weeks/01/index.html'), 'utf8');

@@ -1,4 +1,3 @@
-import { existsSync } from 'node:fs';
 import { access, readFile, readdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -69,16 +68,18 @@ describe('new public course content', () => {
     });
   });
 
-  it('builds every week route with sorted assignments and adjacent navigation', async () => {
+  it('filters unpublished assignments before rendering week assignment links', async () => {
     const source = await readFile(resolve(root, 'src/pages/weeks/[slug].astro'), 'utf8');
+    const publishedFilter = '.filter(({ data }) => data.published && data.week === week.number)';
+    const staticPaths = source.slice(source.indexOf('export async function getStaticPaths'), source.indexOf('const { entry, week }'));
 
     expect(source).toContain("getCollection('weeks')");
     expect(source).toContain("getCollection('assignments')");
-    expect(source).toContain('data.week === week.number');
-    expect(source).toContain('dueDate');
-    expect(source).toContain('localeCompare');
-    expect(source).not.toMatch(/filter\([^\n]+published/);
+    expect(staticPaths).not.toContain('published');
+    expect(source).toContain(publishedFilter);
+    expect(source).toContain('sortAssignments');
     expect(source).toContain('<WeekPager');
+    expect(source.indexOf(publishedFilter)).toBeLessThan(source.indexOf('assignments.map'));
   });
 
   it('links all weeks and displays collection-backed states across course maps', async () => {
@@ -115,13 +116,16 @@ describe('new public course content', () => {
     expect(sources[0]).toContain('<MaterialsList');
     expect(sources[2]).toContain('week - 1');
     expect(sources[2]).toContain('week + 1');
+  });
 
-    const builtWeeks = resolve(root, 'dist/weeks');
-    if (!existsSync(builtWeeks)) return;
+  it('verifies all twelve built week routes after the build', async () => {
+    const source = await readFile(resolve(root, 'scripts/verify-build.mjs'), 'utf8');
 
-    const slugs = await readdir(builtWeeks);
-    const pages = await Promise.all(slugs.map((slug) => readFile(resolve(builtWeeks, slug, 'index.html'), 'utf8')));
-    expect(pages.join('\n')).not.toContain('Download Week 1 slides');
+    expect(source).toContain('expectedWeekStatuses');
+    expect(source).toContain('Array.from({ length: 12 }');
+    expect(source).toContain('rel="prev"');
+    expect(source).toContain('rel="next"');
+    expect(source).toContain('Download Week 1 slides');
   });
 
   it('includes share and favicon assets', async () => {

@@ -1,5 +1,12 @@
 import type { CourseData } from '../types/course';
 
+type AssignmentEntry = {
+  data: {
+    title: string;
+    dueDate?: string;
+  };
+};
+
 export function withBase(path: string, base = '/'): string {
   if (/^(?:[a-z]+:)?\/\//i.test(path) || path.startsWith('mailto:')) return path;
   const normalizedBase = base === '/' ? '' : `/${base.replace(/^\/+|\/+$/g, '')}`;
@@ -19,4 +26,13 @@ export function groupWeeksByChapter(course: CourseData) {
     chapter,
     weeks: course.weeks.filter((week) => week.chapter === chapter.id),
   }));
+}
+
+export function sortAssignments<T extends AssignmentEntry>(assignments: T[]): T[] {
+  return [...assignments].sort(({ data: first }, { data: second }) => {
+    if (first.dueDate && second.dueDate) return first.dueDate.localeCompare(second.dueDate) || first.title.localeCompare(second.title);
+    if (first.dueDate) return -1;
+    if (second.dueDate) return 1;
+    return first.title.localeCompare(second.title);
+  });
 }

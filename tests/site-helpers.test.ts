@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatCourseDate, groupWeeksByChapter, withBase } from '../src/lib/site';
+import { formatCourseDate, groupWeeksByChapter, sortAssignments, withBase } from '../src/lib/site';
 import { course } from '../src/data/course';
 
 describe('site helpers', () => {
@@ -28,5 +28,23 @@ describe('site helpers', () => {
       'production',
     ]);
     expect(grouped.flatMap((group) => group.weeks)).toHaveLength(12);
+  });
+
+  it('sorts dated assignments first and undated assignments alphabetically last', () => {
+    const assignments = [
+      { data: { title: 'Zulu undated' } },
+      { data: { title: 'Beta same date', dueDate: '2026-09-10' } },
+      { data: { title: 'Later dated', dueDate: '2026-09-17' } },
+      { data: { title: 'Alpha undated' } },
+      { data: { title: 'Alpha same date', dueDate: '2026-09-10' } },
+    ];
+
+    expect(sortAssignments(assignments).map(({ data }) => data.title)).toEqual([
+      'Alpha same date',
+      'Beta same date',
+      'Later dated',
+      'Alpha undated',
+      'Zulu undated',
+    ]);
   });
 });
