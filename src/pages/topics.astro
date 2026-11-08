@@ -1,9 +1,12 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import WeekCard from '../components/WeekCard.astro';
 import { course } from '../data/course';
 import { groupWeeksByChapter } from '../lib/site';
+
+const linkedWeeks = new Set((await getCollection('weeks')).map(({ data }) => data.week));
 ---
 
 <BaseLayout title="Topics" description="The four chapters and weekly topics in Technical Art Foundations.">
@@ -13,7 +16,7 @@ import { groupWeeksByChapter } from '../lib/site';
     {groupWeeksByChapter(course).map(({ chapter, weeks }) => (
       <section class:list={['topic-group', `accent-${chapter.color}`]}>
         <div class="topic-intro"><span class="chapter-number">0{chapter.number}</span><div><p class="eyebrow">Chapter {chapter.number}</p><h2>{chapter.title}</h2><p>{chapter.summary}</p></div></div>
-        <div class="week-grid">{weeks.map((week) => <WeekCard week={week} chapter={chapter} />)}</div>
+        <div class="week-grid">{weeks.map((week) => <WeekCard week={week} chapter={chapter} linked={linkedWeeks.has(week.number)} />)}</div>
       </section>
     ))}
   </div>

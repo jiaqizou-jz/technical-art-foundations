@@ -18,6 +18,15 @@ describe('course data', () => {
     expect(() => validateCourseData(duplicate)).toThrow(/duplicate week/i);
   });
 
+  it('requires all 12 weeks', () => {
+    const incomplete = {
+      ...course,
+      weeks: course.weeks.slice(0, 11),
+    };
+
+    expect(() => validateCourseData(incomplete)).toThrow(/12 weeks/i);
+  });
+
   it('rejects links on unreleased materials', () => {
     const invalid = {
       ...course,
@@ -64,7 +73,7 @@ describe('course data', () => {
   });
 
   it('uses the syllabus meeting time and marks office hours as pending', () => {
-    expect(course.meta.meetingTime).toBe('Thursdays, 4:00–7:00 PM ET');
+    expect(course.meta.meetingTime).toBe('Thursdays, 4:30–7:00 PM ET');
     expect(course.staff.every((member) => member.officeHours.length === 0)).toBe(true);
   });
 
@@ -76,24 +85,50 @@ describe('course data', () => {
     });
   });
 
-  it('publishes Week 2 and records assignment deadlines from the syllabus rule', () => {
-    const weekTwo = course.weeks[1] as typeof course.weeks[number] & { dueDate?: string; dueTime?: string };
-    expect(weekTwo.hasDetail).toBe(true);
-    expect(weekTwo.dueDate).toBe('2026-09-16');
-    expect(weekTwo.dueTime).toBe('11:59 PM ET');
+  it('keeps assignment metadata out of week and finals records', () => {
+    for (const week of course.weeks) {
+      expect(week).not.toHaveProperty('assignments');
+      expect(week).not.toHaveProperty('dueDate');
+      expect(week).not.toHaveProperty('dueTime');
+      expect(week).not.toHaveProperty('hasDetail');
+    }
 
-    const assignmentWeeks = course.weeks.filter((week) => week.assignments.length > 0) as Array<
-      typeof course.weeks[number] & { dueDate?: string; dueTime?: string }
-    >;
-    expect(assignmentWeeks.every((week) => week.dueDate && week.dueTime)).toBe(true);
+    expect(course.finals).toEqual({
+      date: '2026-12-10',
+      topic: 'Final Project Presentations',
+    });
   });
 
-  it('rejects an assignment week without a deadline', () => {
-    const invalid = {
-      ...course,
-      weeks: course.weeks.map((week, index) => index === 0 ? { ...week, dueDate: undefined } : week),
-    };
+  it('separates grading categories from assignment entries', () => {
+    expect(course.gradingCategories).toHaveLength(7);
+    expect(course).not.toHaveProperty('assignments');
+  });
 
-    expect(() => validateCourseData(invalid)).toThrow(/deadline/i);
+  it('records the Canvas instructor biographies', () => {
+    const anthony = course.staff.find(({ name }) => name === 'Anthony Monteagudo')!;
+    const xicheng = course.staff.find(({ name }) => name === 'Xicheng Wang')!;
+
+    expect(anthony.bio).toMatch(/GOLF\+/);
+    expect(anthony.bio).toMatch(/Ubisoft/);
+    expect(anthony.bio).toMatch(/Rainbow Six Siege/);
+    expect(anthony.bio).toMatch(/Assassin's Creed Nexus VR/);
+    expect(anthony.bio).toMatch(/FIEA/);
+    expect(anthony.bio).toMatch(/University of Florida/);
+
+    expect(xicheng.bio).toMatch(/PlayStation/);
+    expect(xicheng.bio).toMatch(/Death Stranding 2/);
+    expect(xicheng.bio).toMatch(/Tencent/);
+    expect(xicheng.bio).toMatch(/NetEase/);
+    expect(xicheng.bio).toMatch(/Clemson/);
+    expect(xicheng.bio).toMatch(/Python/);
+    expect(xicheng.bio).toMatch(/C\+\+/);
+    expect(xicheng.bio).toMatch(/Maya/);
+    expect(xicheng.bio).toMatch(/USD/);
+    expect(xicheng.bio).toMatch(/HLSL/);
+    expect(xicheng.bio).toMatch(/GLSL/);
+  });
+
+  it('classifies every course resource by destination kind', () => {
+    expect(course.resources.every(({ kind }) => ['external', 'download', 'canvas'].includes(kind))).toBe(true);
   });
 });

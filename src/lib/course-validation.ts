@@ -17,12 +17,6 @@ export function validateCourseData(course: CourseData): void {
 
     if (!week.topic.trim()) throw new Error(`Week ${week.number} has an empty topic`);
     if (!isValidDate(week.date)) throw new Error(`Week ${week.number} has an invalid date`);
-    if (week.assignments.length && (!week.dueDate || !week.dueTime)) {
-      throw new Error(`Week ${week.number} has assignments without a deadline`);
-    }
-    if (week.dueDate && !isValidDate(week.dueDate)) {
-      throw new Error(`Week ${week.number} has an invalid deadline date`);
-    }
 
     for (const material of week.materials) {
       if (material.status !== 'published' && material.href) {
@@ -33,4 +27,6 @@ export function validateCourseData(course: CourseData): void {
       }
     }
   }
+
+  if (course.weeks.length !== 12) throw new Error('Course requires exactly 12 weeks');
 }

@@ -1,16 +1,16 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
-import { z } from 'astro/zod';
+import { assignmentSchema, weekSchema } from './lib/content-schema';
 
 const weeks = defineCollection({
   loader: glob({ base: './src/content/weeks', pattern: '**/*.{md,mdx}' }),
-  schema: z.object({
-    week: z.number().int().min(1).max(12),
-    published: z.boolean(),
-    updatedAt: z.coerce.date(),
-    summary: z.string().min(1),
-  }),
+  schema: weekSchema,
 });
 
-export const collections = { weeks };
+const assignments = defineCollection({
+  loader: glob({ base: './src/content/assignments', pattern: '**/*.{md,mdx}' }),
+  schema: assignmentSchema,
+});
+
+export const collections = { weeks, assignments };
 

@@ -6,7 +6,7 @@ import { course } from '../../data/course';
 import { formatCourseDate, withBase } from '../../lib/site';
 
 export async function getStaticPaths() {
-  const entries = await getCollection('weeks', ({ data }) => data.published);
+  const entries = await getCollection('weeks');
   return entries.map((entry) => {
     const week = course.weeks.find((item) => item.number === entry.data.week);
     if (!week) throw new Error(`Week ${entry.data.week} exists in content but not course data`);
@@ -30,7 +30,7 @@ const slides = week.materials.find((material) => material.type === 'slides');
     <article class="prose"><Content /></article>
     <aside class="week-aside">
       <div class="sticky-card"><p class="eyebrow">Materials</p>{slides?.href && <a class="button" href={withBase(slides.href, base)}>Download Week 1 slides</a>}<p class="small-note">The PDF is the original course material. This page is a concise, accessible guide.</p></div>
-      <div class="sticky-card"><p class="eyebrow">Assignments</p><ul>{week.assignments.map((assignment) => <li>{assignment}</li>)}</ul><p class="small-note">Full prompts, rubrics, and submissions are available in Canvas.</p></div>
+      <div class="sticky-card"><p class="eyebrow">Assignments</p><p class="small-note">Full prompts, rubrics, deadlines, and submissions are available in Canvas.</p></div>
     </aside>
   </div>
 </BaseLayout>

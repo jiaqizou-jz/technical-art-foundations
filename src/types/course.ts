@@ -43,12 +43,8 @@ export interface WeekRecord {
   chapter: ChapterId;
   topic: string;
   presenter?: string;
-  assignments: string[];
-  dueDate?: string;
-  dueTime?: string;
   materials: CourseMaterial[];
   slug: string;
-  hasDetail: boolean;
 }
 
 export interface OfficeHour {
@@ -75,13 +71,22 @@ export interface StaffMember {
 
 export interface ResourceLink {
   label: string;
-  category: 'required-software' | 'optional-software' | 'course-link' | 'reading';
+  category:
+    | 'required-software'
+    | 'optional-software'
+    | 'python-automation'
+    | 'maya-usd'
+    | 'unreal-tooling'
+    | 'shaders-materials'
+    | 'profiling-optimization'
+    | 'course-link';
+  kind: 'external' | 'download' | 'canvas';
   description: string;
   href?: string;
   availability: 'public' | 'enrolled';
 }
 
-export interface AssignmentSummary {
+export interface GradingCategory {
   title: string;
   weight: number;
   timing?: string;
@@ -103,12 +108,9 @@ export interface CourseData {
   finals: {
     date: string;
     topic: string;
-    assignments: string[];
-    dueDate?: string;
-    dueTime?: string;
   };
   staff: StaffMember[];
   resources: ResourceLink[];
-  assignments: AssignmentSummary[];
+  gradingCategories: GradingCategory[];
   finalProject: FinalProjectPhase[];
 }

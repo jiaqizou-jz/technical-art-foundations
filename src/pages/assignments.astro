@@ -10,7 +10,7 @@ import { course } from '../data/course';
   <section class="section-block reveal delay-1">
     <div class="section-heading"><div><p class="eyebrow">Grade distribution</p><h2>Work that follows production practice.</h2></div><span class="total-badge">100%</span></div>
     <div class="assignment-grid">
-      {course.assignments.map((assignment) => (
+      {course.gradingCategories.map((assignment) => (
         <article class="assignment-card"><strong>{assignment.weight}%</strong><div><h3>{assignment.title}</h3><p>{assignment.description}</p></div></article>
       ))}
     </div>
