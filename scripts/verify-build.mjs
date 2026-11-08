@@ -1,5 +1,6 @@
 import { access, readFile, readdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import { hasBaseBoundary, resolveBuildTarget } from './build-targets.mjs';
 
 // helpers
 
@@ -65,18 +66,12 @@ for (const path of htmlFiles) {
 
   const targets = [...html.matchAll(/\b(?:href|src)="([^"]+)"/g)].map((match) => match[1]);
   const invalid = targets.filter(
-    (target) => target.startsWith('/') && !target.startsWith(`${base}/`) && target !== `${base}`,
+    (target) => target.startsWith('/') && !hasBaseBoundary(target, base),
   );
   if (invalid.length) throw new Error(`${path} has unprefixed internal targets: ${invalid.join(', ')}`);
 
-  for (const value of new Set(targets.filter((target) => target.startsWith(base)))) {
-    const target = value.slice(base.length).split(/[?#]/)[0] || '/';
-    const relative = target === '/'
-      ? 'index.html'
-      : /\.[a-z0-9]+$/i.test(target)
-        ? target.replace(/^\//, '')
-        : `${target.replace(/^\/+|\/+$/g, '')}/index.html`;
-    await access(resolve(dist, relative));
+  for (const value of new Set(targets.filter((target) => hasBaseBoundary(target, base)))) {
+    await access(resolveBuildTarget(dist, value, base));
   }
 }
 
@@ -113,6 +108,9 @@ assertIncludes(labOne, [
   '<h2 id="class-materials">Class materials</h2>',
   `href="${base}/materials/week-01-intro-to-tech-art.pdf"`,
   `src="${base}/materials/week-01-intro-to-tech-art.png"`,
+  'alt="Open Week 1 introductory slides (PDF)"',
+  'width="1200"',
+  'height="675"',
   'href="https://www.documentation.beamng.com/modding/levels/level_creation/section1/"',
   '<h2 id="submission">Submission</h2>',
   '<h2 id="rubric">Rubric</h2>',

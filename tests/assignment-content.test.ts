@@ -100,6 +100,8 @@ describe('assignment collection', () => {
 
     expect(source.match(/#### (Problem|Investigate|Intervention|Impact|Tradeoff)/g)).toHaveLength(40);
     expect(source.match(/\*\*Real-world reveal:\*\*/g)).toHaveLength(8);
+    expect(source).toContain('alt="Open Week 1 introductory slides (PDF)"');
+    expect(source).toContain('width={1200} height={675}');
     expect(source).not.toContain('lab-1-answer-key');
     expect(source).not.toContain('5516574');
   });
