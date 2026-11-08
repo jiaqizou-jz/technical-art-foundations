@@ -243,8 +243,8 @@ Use the following typed frontmatter:
 - `published`
 - optional `week` as an integer from 1 through 12
 - optional `phase: 'midterm' | 'rendering' | 'final-project'`
-- `dueDate` as an ISO `YYYY-MM-DD` string
-- `dueTime` as a 24-hour `HH:mm` string
+- optional `dueDate` as an ISO `YYYY-MM-DD` string
+- optional `dueTime` as a 24-hour `HH:mm` string
 - `timeZone: 'America/New_York'`
 - `points` as a nonnegative integer
 - `canvasUrl`
@@ -255,6 +255,8 @@ Use Zod refinements that:
 - require exactly one of `week` or `phase`;
 - require phase-linked entries to use the matching group: `midterm` with `midterm`, `rendering` with `rendering`, and `final-project` with `final-project`;
 - reject `phase` on `assignments` and `journals` group entries.
+- require `dueDate` and `dueTime` to appear together; when both are absent, the UI renders `No due date posted`.
+- require `canvasUrl` to use `https://canvas.duke.edu/courses/87130/`.
 
 Week-linked entries appear on their week page; phase-linked entries appear in the corresponding project group. Assignment bodies contain the prompt, requirements, rubric, reference/answer content, and submission instructions. When `answerKeyStatus` is `included`, the body must contain an `Answer Key` or `Reference Solution` section.
 
