@@ -1,0 +1,14 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { withBase } from '../lib/site';
+
+type Props = Omit<HTMLAttributes<'img'>, 'alt'> & { alt: string };
+
+const { src, alt, ...attrs } = Astro.props;
+const isLocalRoot = typeof src === 'string' && src.startsWith('/') && !src.startsWith('//');
+const resolvedSrc = isLocalRoot
+  ? withBase(src, import.meta.env.BASE_URL)
+  : src;
+---
+
+<img {...attrs} src={resolvedSrc} alt={alt} />

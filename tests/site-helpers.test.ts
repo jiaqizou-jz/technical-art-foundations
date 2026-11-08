@@ -4,14 +4,59 @@ import { course } from '../src/data/course';
 
 describe('site helpers', () => {
   it('prefixes internal links with a GitHub Pages base path', () => {
-    expect(withBase('/schedule/', '/technical-art-foundations')).toBe(
+    const base = '/technical-art-foundations/';
+
+    expect(withBase('/schedule/', base)).toBe(
       '/technical-art-foundations/schedule/',
+    );
+    expect(withBase('/materials/week-05/slides.pdf', base)).toBe(
+      '/technical-art-foundations/materials/week-05/slides.pdf',
     );
   });
 
-  it('leaves external links unchanged', () => {
-    expect(withBase('https://example.com', '/technical-art-foundations')).toBe(
-      'https://example.com',
+  it('does not double-prefix internal links', () => {
+    expect(withBase(
+      '/technical-art-foundations/materials/week-05/slides.pdf',
+      '/technical-art-foundations/',
+    )).toBe('/technical-art-foundations/materials/week-05/slides.pdf');
+  });
+
+  it('leaves fragments and non-local links unchanged', () => {
+    const base = '/technical-art-foundations/';
+    const paths = [
+      '#anchor',
+      'mailto:instructor@example.com',
+      'https://example.com/reference',
+      '//cdn.example.com/diagram.png',
+    ];
+
+    for (const path of paths) expect(withBase(path, base)).toBe(path);
+  });
+
+  it('leaves local root paths unchanged for a root deployment', () => {
+    expect(withBase('/schedule/', '/')).toBe('/schedule/');
+    expect(withBase('/materials/week-05/slides.pdf', '/')).toBe(
+      '/materials/week-05/slides.pdf',
+    );
+  });
+
+  it('preserves query and hash suffixes', () => {
+    const base = '/technical-art-foundations/';
+
+    expect(withBase('/schedule/?view=compact#week-05', base)).toBe(
+      '/technical-art-foundations/schedule/?view=compact#week-05',
+    );
+    expect(withBase(
+      '/technical-art-foundations/materials/week-05/slides.pdf?download=1#page=3',
+      base,
+    )).toBe(
+      '/technical-art-foundations/materials/week-05/slides.pdf?download=1#page=3',
+    );
+    expect(withBase('/technical-art-foundations?view=compact', base)).toBe(
+      '/technical-art-foundations?view=compact',
+    );
+    expect(withBase('/technical-art-foundations#week-05', base)).toBe(
+      '/technical-art-foundations#week-05',
     );
   });
 

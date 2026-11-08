@@ -8,10 +8,14 @@ type AssignmentEntry = {
 };
 
 export function withBase(path: string, base = '/'): string {
-  if (/^(?:[a-z]+:)?\/\//i.test(path) || path.startsWith('mailto:')) return path;
+  if (!path.startsWith('/') || path.startsWith('//')) return path;
   const normalizedBase = base === '/' ? '' : `/${base.replace(/^\/+|\/+$/g, '')}`;
-  const normalizedPath = path.startsWith('/') ? path : `/${path}`;
-  return `${normalizedBase}${normalizedPath}` || '/';
+  const isPrefixed = path === normalizedBase
+    || path.startsWith(`${normalizedBase}/`)
+    || path.startsWith(`${normalizedBase}?`)
+    || path.startsWith(`${normalizedBase}#`);
+  if (!normalizedBase || isPrefixed) return path;
+  return `${normalizedBase}${path}`;
 }
 
 export function formatCourseDate(value: string): string {

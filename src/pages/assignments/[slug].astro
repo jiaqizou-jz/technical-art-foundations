@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { mdxComponents } from '../../components/mdx-components';
 import PageHeader from '../../components/PageHeader.astro';
 import { formatAssignmentDue, withBase } from '../../lib/site';
 
@@ -57,5 +58,5 @@ const contextLabel = data.week
     <p>This wiki holds the complete readable instructions, rubric, and any published answer key. Canvas remains authoritative for the act of submission.</p>
   </aside>
 
-  <article class="prose assignment-prose reveal delay-2"><Content /></article>
+  <article class="prose assignment-prose reveal delay-2"><Content components={mdxComponents} /></article>
 </BaseLayout>

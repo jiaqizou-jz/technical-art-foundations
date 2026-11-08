@@ -79,6 +79,7 @@ describe('new public course content', () => {
     expect(source).toContain(publishedFilter);
     expect(source).toContain('<AssignmentList');
     expect(source).toContain('<WeekPager');
+    expect(source).toContain('<Content components={mdxComponents} />');
     expect(source.indexOf(publishedFilter)).toBeLessThan(source.indexOf('<AssignmentList'));
   });
 

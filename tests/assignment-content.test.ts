@@ -155,7 +155,7 @@ describe('assignment routes and cross-links', () => {
     expect(source).toContain('data.points');
     expect(source).toContain('No due date posted');
     expect(source).toContain('data.answerKeyStatus');
-    expect(source).toContain('<Content />');
+    expect(source).toContain('<Content components={mdxComponents} />');
     expect(source).toContain('Submit in Canvas');
     expect(source).toContain('data.canvasUrl');
     expect(source).toContain('/weeks/${String(data.week).padStart(2, \'0\')}/');

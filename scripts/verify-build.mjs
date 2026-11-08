@@ -50,6 +50,7 @@ const expected = [
   ...weekPaths,
   '404.html',
   'materials/week-01-intro-to-tech-art.pdf',
+  'materials/week-01-intro-to-tech-art.png',
   'images/anthony-monteagudo.jpg',
   'favicon.svg',
   'og-image.png',
@@ -62,14 +63,14 @@ for (const path of htmlFiles) {
   const html = await readFile(resolve(dist, path), 'utf8');
   if (!html.includes('<main id="main-content"')) throw new Error(`${path} is missing the main landmark`);
 
-  const hrefs = [...html.matchAll(/href="([^"]+)"/g)].map((match) => match[1]);
-  const invalid = hrefs.filter(
-    (href) => href.startsWith('/') && !href.startsWith(`${base}/`) && href !== `${base}`,
+  const targets = [...html.matchAll(/\b(?:href|src)="([^"]+)"/g)].map((match) => match[1]);
+  const invalid = targets.filter(
+    (target) => target.startsWith('/') && !target.startsWith(`${base}/`) && target !== `${base}`,
   );
-  if (invalid.length) throw new Error(`${path} has unprefixed internal links: ${invalid.join(', ')}`);
+  if (invalid.length) throw new Error(`${path} has unprefixed internal targets: ${invalid.join(', ')}`);
 
-  for (const href of new Set(hrefs.filter((value) => value.startsWith(base)))) {
-    const target = href.slice(base.length).split(/[?#]/)[0] || '/';
+  for (const value of new Set(targets.filter((target) => target.startsWith(base)))) {
+    const target = value.slice(base.length).split(/[?#]/)[0] || '/';
     const relative = target === '/'
       ? 'index.html'
       : /\.[a-z0-9]+$/i.test(target)
@@ -109,6 +110,10 @@ assertIncludes(labOne, [
   'href="https://canvas.duke.edu/courses/87130/assignments/401644"',
   'Submit in Canvas',
   '<h2 id="prompt">Prompt</h2>',
+  '<h2 id="class-materials">Class materials</h2>',
+  `href="${base}/materials/week-01-intro-to-tech-art.pdf"`,
+  `src="${base}/materials/week-01-intro-to-tech-art.png"`,
+  'href="https://www.documentation.beamng.com/modding/levels/level_creation/section1/"',
   '<h2 id="submission">Submission</h2>',
   '<h2 id="rubric">Rubric</h2>',
   '<h2 id="answer-key">Answer Key</h2>',
