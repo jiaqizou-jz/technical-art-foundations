@@ -222,8 +222,13 @@ describe('new public course content', () => {
   });
 
   it('anchors every resource category for direct weekly links', async () => {
-    const source = await readFile(resolve(root, 'src/pages/resources.astro'), 'utf8');
-    expect(source).toContain('<section id={category.id} class="resource-section">');
+    const [page, styles] = await Promise.all([
+      readFile(resolve(root, 'src/pages/resources.astro'), 'utf8'),
+      readFile(resolve(root, 'src/styles/global.css'), 'utf8'),
+    ]);
+
+    expect(page).toContain('<section id={category.id} class="resource-section">');
+    expect(styles).toMatch(/\.resource-section\s*{[^}]*scroll-margin-top:\s*5\.5rem;/s);
   });
 
   it('includes share and favicon assets', async () => {
