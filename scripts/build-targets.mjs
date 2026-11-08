@@ -7,6 +7,10 @@ export const hasBaseBoundary = (target, base) => base === '/'
     || target.startsWith(`${base}?`)
     || target.startsWith(`${base}#`);
 
+export const isInvalidInternalTarget = (target, base) => target.startsWith('/')
+  && !target.startsWith('//')
+  && !hasBaseBoundary(target, base);
+
 export const resolveBuildTarget = (dist, value, base) => {
   if (!hasBaseBoundary(value, base)) throw new Error(`target is outside base: ${value}`);
 

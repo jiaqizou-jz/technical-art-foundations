@@ -1,6 +1,10 @@
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { hasBaseBoundary, resolveBuildTarget } from '../scripts/build-targets.mjs';
+import {
+  hasBaseBoundary,
+  isInvalidInternalTarget,
+  resolveBuildTarget,
+} from '../scripts/build-targets.mjs';
 
 const base = '/technical-art-foundations';
 const dist = resolve('/tmp', 'technical-art-foundations-dist');
@@ -24,6 +28,12 @@ describe('build targets', () => {
       base,
     )).toBe(resolve(dist, 'materials/week-01/slides.pdf'));
     expect(hasBaseBoundary(`${base}-preview/`, base)).toBe(false);
+  });
+
+  it('does not classify protocol-relative targets as invalid internal paths', () => {
+    expect(isInvalidInternalTarget('//cdn.example.com/diagram.png', base)).toBe(false);
+    expect(isInvalidInternalTarget(`${base}/materials/slides.pdf`, base)).toBe(false);
+    expect(isInvalidInternalTarget('/materials/slides.pdf', base)).toBe(true);
   });
 
   it('rejects dot path segments', () => {

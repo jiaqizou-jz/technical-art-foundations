@@ -1,6 +1,10 @@
 import { access, readFile, readdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { hasBaseBoundary, resolveBuildTarget } from './build-targets.mjs';
+import {
+  hasBaseBoundary,
+  isInvalidInternalTarget,
+  resolveBuildTarget,
+} from './build-targets.mjs';
 
 // helpers
 
@@ -65,9 +69,7 @@ for (const path of htmlFiles) {
   if (!html.includes('<main id="main-content"')) throw new Error(`${path} is missing the main landmark`);
 
   const targets = [...html.matchAll(/\b(?:href|src)="([^"]+)"/g)].map((match) => match[1]);
-  const invalid = targets.filter(
-    (target) => target.startsWith('/') && !hasBaseBoundary(target, base),
-  );
+  const invalid = targets.filter((target) => isInvalidInternalTarget(target, base));
   if (invalid.length) throw new Error(`${path} has unprefixed internal targets: ${invalid.join(', ')}`);
 
   for (const value of new Set(targets.filter((target) => hasBaseBoundary(target, base)))) {
