@@ -28,6 +28,13 @@ export function validateCourseData(course: CourseData): void {
       if (material.status === 'published' && !material.href) {
         throw new Error(`Published material requires a link: ${material.label}`);
       }
+      if (material.status === 'published' && !material.kind) {
+        throw new Error(`Published material requires a material kind: ${material.label}`);
+      }
+      if (material.status === 'published' && material.href && material.kind) {
+        const expectedKind = new URL(material.href).hostname === 'canvas.duke.edu' ? 'canvas' : 'external';
+        if (material.kind !== expectedKind) throw new Error(`Material kind does not match its link: ${material.label}`);
+      }
     }
   }
 

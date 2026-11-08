@@ -18,7 +18,10 @@ const statusLabels = {
   {materials.map((material) => (
     <li>
       {material.status === 'published'
-        ? material.href && <a href={withBase(material.href, base)}>{material.label} <span aria-hidden="true">↗</span></a>
+        ? material.href && <>
+            <a href={withBase(material.href, base)}>{material.label} <span aria-hidden="true">↗</span></a>
+            {material.kind === 'canvas' && <span class="status-label">Canvas</span>}
+          </>
         : <><span>{material.label}</span><span class="status-label">{statusLabels[material.status]}</span></>}
     </li>
   ))}

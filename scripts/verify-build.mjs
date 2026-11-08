@@ -171,6 +171,8 @@ for (const [index, status] of expectedWeekStatuses.entries()) {
   const html = await readFile(resolve(dist, `weeks/${slug}/index.html`), 'utf8');
   const meta = html.match(/<div class="week-detail-meta[^>]*>(.*?)<\/div>/)?.[1];
   const pager = html.match(/<nav class="week-pager"[^>]*>(.*?)<\/nav>/)?.[1];
+  const materialsList = html.match(/<ul class="materials-list clean-list">(.*?)<\/ul>/)?.[1] ?? '';
+  const materialHrefs = [...materialsList.matchAll(/href="([^"]+)"/g)].map((match) => match[1]);
 
   if (!meta?.includes(`<span class="status-label">${status}</span>`)) {
     throw new Error(`Week ${week} must render content status: ${status}`);
@@ -199,17 +201,31 @@ for (const [index, status] of expectedWeekStatuses.entries()) {
     throw new Error(`Week ${week} contains stale Week 1 sidebar copy`);
   }
 
+  if (new Set(materialHrefs).size !== materialHrefs.length) {
+    throw new Error(`Week ${week} renders a duplicate material link`);
+  }
+  for (const href of materialHrefs) {
+    if ((html.match(new RegExp(`href="${href.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"`, 'g')) ?? []).length !== 1) {
+      throw new Error(`Week ${week} must render its primary material exactly once: ${href}`);
+    }
+  }
+  for (const item of materialsList.matchAll(/<li>(.*?)<\/li>/g)) {
+    if (item[1].includes('href="https://canvas.duke.edu/') && !item[1].includes('<span class="status-label">Canvas</span>')) {
+      throw new Error(`Week ${week} must label Canvas-authenticated materials`);
+    }
+  }
+
   const hasLabOne = html.includes(`href="${labOneHref}"`);
   if (hasLabOne !== (week === 1)) throw new Error(`Week ${week} has the wrong Lab 1 association`);
 }
 
 const weekOne = await readFile(resolve(dist, 'weeks/01/index.html'), 'utf8');
-for (const heading of ['Learning objectives', 'The Four Lenses', 'Production case studies', 'Activities and assignments', 'Resources', weekOneSlides]) {
+for (const heading of ['Learning objectives', 'The Four Lenses', 'Production case studies', 'Activities and assignments', weekOneSlides]) {
   if (!weekOne.includes(heading)) throw new Error(`Week 1 page is missing: ${heading}`);
 }
 
 const weekTwo = await readFile(resolve(dist, 'weeks/02/index.html'), 'utf8');
-for (const phrase of ['Learning objectives', 'Technical Art Museum', 'Evidence → Diagnosis → Action → Verification', 'Activities and labs', 'Resources']) {
+for (const phrase of ['Learning objectives', 'Technical Art Museum', 'Evidence → Diagnosis → Action → Verification', 'Activities and labs']) {
   if (!weekTwo.includes(phrase)) throw new Error(`Week 2 page is missing: ${phrase}`);
 }
 assertExcludes(weekTwo, ['Materials will be added when they are released'], 'Week 2 page');
@@ -219,7 +235,7 @@ const expectedWeekContent = new Map([
   [4, ['Partial', 'Maya, USD, and UFE', 'USD Utility Tool', 'https://canvas.duke.edu/courses/87130/files/5507556?wrap=1']],
   [5, ['Learning objectives', 'In-class activities', 'Predict → Change → Observe → Explain', 'https://canvas.duke.edu/courses/87130/files/5726367?wrap=1']],
   [7, ['Python in Unreal &amp; Tool Review', 'Unreal Engine 5.7.4', 'Inspect → Preview → Apply → Verify', 'https://canvas.duke.edu/courses/87130/files/5726356?wrap=1']],
-  [8, ['Rendering &amp; Shaders', 'Learning objectives', 'Activities and labs', 'https://canvas.duke.edu/courses/87130/files/5726674?wrap=1']],
+  [8, ['Rendering &amp; Shaders', 'Learning objectives', 'Activities and labs', 'Code, Nodes &amp; Rendering with Ned', 'During Ned’s guest session', 'Ned’s guest slides: Rasterization', 'https://canvas.duke.edu/courses/87130/files/5726674?wrap=1']],
   [9, ['Advanced Shaders &amp; Material Systems', 'Luke Schloemer', 'Laura Reyes', 'Predict → Change → Compare → Reset']],
   [10, ['Profiling, Performance &amp; Optimization', 'Profiling workflow', 'Controlled comparison lab', 'Predict → Measure → Change → Compare']],
 ]);
@@ -228,6 +244,26 @@ for (const [week, phrases] of expectedWeekContent) {
   const slug = String(week).padStart(2, '0');
   const html = await readFile(resolve(dist, `weeks/${slug}/index.html`), 'utf8');
   assertIncludes(html, phrases, `Week ${week} page`);
+}
+
+const expectedResourceLinks = new Map([
+  [3, `${base}/resources/#python-automation`],
+  [4, `${base}/resources/#maya-usd`],
+  [7, `${base}/resources/#unreal-tooling`],
+  [8, `${base}/resources/#shaders-materials`],
+  [9, `${base}/resources/#shaders-materials`],
+  [10, `${base}/resources/#profiling-optimization`],
+]);
+
+for (const [week, href] of expectedResourceLinks) {
+  const slug = String(week).padStart(2, '0');
+  const html = await readFile(resolve(dist, `weeks/${slug}/index.html`), 'utf8');
+  assertIncludes(html, [`href="${href}"`], `Week ${week} resources`);
+}
+
+const resources = await readFile(resolve(dist, 'resources/index.html'), 'utf8');
+for (const id of ['python-automation', 'maya-usd', 'unreal-tooling', 'shaders-materials', 'profiling-optimization']) {
+  assertIncludes(resources, [`<section id="${id}"`], `resources category ${id}`);
 }
 
 const weekTwelve = await readFile(resolve(dist, 'weeks/12/index.html'), 'utf8');

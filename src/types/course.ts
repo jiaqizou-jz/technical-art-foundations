@@ -33,6 +33,7 @@ export interface CourseChapter {
 export interface CourseMaterial {
   label: string;
   status: MaterialStatus;
+  kind?: 'canvas' | 'external';
   href?: string;
   type?: 'slides' | 'reading' | 'video' | 'starter-files';
 }

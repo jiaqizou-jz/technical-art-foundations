@@ -42,6 +42,25 @@ describe('course data', () => {
     }
   });
 
+  it('classifies published weekly materials by access kind', () => {
+    for (const material of course.weeks.flatMap(({ materials }) => materials)) {
+      if (material.status !== 'published') continue;
+
+      const expectedKind = new URL(material.href!).hostname === 'canvas.duke.edu' ? 'canvas' : 'external';
+      expect(material.kind).toBe(expectedKind);
+    }
+  });
+
+  it('credits Ned on the Week 8 rasterization deck', () => {
+    const week = course.weeks.find(({ number }) => number === 8)!;
+
+    expect(week.materials).toContainEqual(expect.objectContaining({
+      label: 'Ned’s guest slides: Rasterization',
+      kind: 'canvas',
+      href: 'https://canvas.duke.edu/courses/87130/files/5726674?wrap=1',
+    }));
+  });
+
   it('rejects duplicate week numbers', () => {
     const duplicate = {
       ...course,
@@ -112,6 +131,24 @@ describe('course data', () => {
     };
 
     expect(() => validateCourseData(invalid)).toThrow(/published material/i);
+  });
+
+  it('rejects published materials without an access kind', () => {
+    const invalid = {
+      ...course,
+      weeks: course.weeks.map((week) => week.number === 1
+        ? {
+            ...week,
+            materials: [{
+              label: 'Slides',
+              status: 'published' as const,
+              href: 'https://canvas.duke.edu/courses/87130/files/5370548?wrap=1',
+            }],
+          }
+        : week),
+    };
+
+    expect(() => validateCourseData(invalid)).toThrow(/material kind/i);
   });
 
   it('matches the confirmed Fall 2026 staff roster and contact details', () => {
@@ -225,6 +262,7 @@ describe('course data', () => {
       ['The Book of Shaders', 'https://thebookofshaders.com/'],
       ['Inigo Quilez', 'https://iquilezles.org/'],
       ['Catlike Coding', 'https://catlikecoding.com/unity/tutorials/'],
+      ['ShaderToy', 'https://www.shadertoy.com/'],
       ['UE5 Materials Udemy', 'https://www.udemy.com/course/unreal-engin5-one-course-solution-for-material/'],
       ['Thomas Harle courses', 'https://www.udemy.com/user/thomas-harle-3/'],
       ['Gnomon UE5 Material System', 'https://www.thegnomonworkshop.com/workshops/unreal-engine-5-material-system-overview'],

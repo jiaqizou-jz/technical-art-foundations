@@ -31,7 +31,7 @@ const resourceHref = (href?: string) => href?.startsWith('/') ? withBase(href, b
 
   <div class="resource-sections reveal delay-1">
     {categories.map((category) => (
-      <section class="resource-section">
+      <section id={category.id} class="resource-section">
         <div class="section-heading"><div><p class="eyebrow">{category.eyebrow}</p><h2>{category.title}</h2></div></div>
         <div class="resource-grid">
           {course.resources.filter((resource) => resource.category === category.id).map((resource) => (

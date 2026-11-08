@@ -18,7 +18,6 @@ const resolvesLocally = ({ kind, entryId, week }: (typeof canvasSources)[number]
   if (kind === 'week') return course.weeks.some(({ number }) => number === week);
   if (kind === 'assignment') return entryId ? assignmentIds.has(entryId) : false;
   if (kind === 'resource') return entryId ? resourceCategories.has(entryId) : false;
-  if (kind === 'material') return false;
 
   return entryId ? course.staff.some(({ email }) => email === entryId) : course.staff.length > 0;
 };
@@ -44,13 +43,13 @@ describe('Canvas source manifest', () => {
     }
   });
 
-  it('records every known Canvas module, page, assignment, item, and file source', () => {
+  it('records every known Canvas module, page, assignment, and item source', () => {
     const knownSources = [
       161460, 161461, 163643, 163644, 163645, 163646, 163647, 163648,
       163649, 163650, 163651, 163652, 163653, 163671,
       347015, 347022, 347023, 989316, 347889, 997793, 1009012, 348666,
       357232, 357233, 357234, 357235, 357253, 358039, 358040,
-      401644, 402043, 5370548,
+      401644, 402043,
     ];
     const sources = new Set(canvasSources.map(({ source }) => source));
 
@@ -83,15 +82,13 @@ describe('Canvas source manifest', () => {
     }
   });
 
-  it('classifies direct Canvas materials as linked rather than migrated', () => {
-    const materials = canvasSources.filter(({ kind }) => kind === 'material');
-
-    expect(materials).toContainEqual({ kind: 'material', source: 5370548, status: 'linked' });
-    expect(materials.some(({ status }) => status === 'migrated')).toBe(false);
+  it('keeps material links in course data instead of the provenance manifest', () => {
+    expect(canvasSources.map(({ kind }) => kind)).not.toContain('material');
+    expect(canvasSources.some(({ source }) => source === 5370548)).toBe(false);
   });
 
   it('uses only legal kinds and statuses', () => {
-    const kinds = ['week', 'assignment', 'resource', 'material', 'staff'];
+    const kinds = ['week', 'assignment', 'resource', 'staff'];
     const statuses = ['migrated', 'linked', 'duplicate', 'not-published', 'excluded-private'];
 
     for (const { kind, status } of canvasSources) {
