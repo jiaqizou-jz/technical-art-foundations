@@ -9,7 +9,7 @@ import { formatCourseDate, withBase } from '../lib/site';
 const base = import.meta.env.BASE_URL;
 const weekOne = course.weeks[0];
 const chapterFor = (id: string) => course.chapters.find((chapter) => chapter.id === id)!;
-const linkedWeeks = new Set((await getCollection('weeks')).map(({ data }) => data.week));
+const contentStatusByWeek = new Map((await getCollection('weeks')).map(({ data }) => [data.week, data.contentStatus]));
 ---
 
 <BaseLayout>
@@ -34,7 +34,7 @@ const linkedWeeks = new Set((await getCollection('weeks')).map(({ data }) => dat
       <p data-phase-summary>Constraints · Systems · Leverage · Throughput</p>
       <div class="button-row">
         <a class="button" data-phase-link href={withBase('/weeks/01/', base)}>View Week 1</a>
-        <a class="button secondary" href={withBase('/materials/week-01-intro-to-tech-art.pdf', base)}>Download slides</a>
+        <a class="button secondary" href="https://canvas.duke.edu/courses/87130/modules">Open Canvas</a>
       </div>
     </article>
 
@@ -72,12 +72,12 @@ const linkedWeeks = new Set((await getCollection('weeks')).map(({ data }) => dat
   <section class="section-block reveal delay-3">
     <div class="section-heading"><div><p class="eyebrow">Semester at a glance</p><h2>Build, test, document, repeat.</h2></div></div>
     <div class="week-grid">
-      {course.weeks.slice(0, 4).map((week) => <WeekCard week={week} chapter={chapterFor(week.chapter)} linked={linkedWeeks.has(week.number)} compact />)}
+      {course.weeks.map((week) => <WeekCard week={week} chapter={chapterFor(week.chapter)} contentStatus={contentStatusByWeek.get(week.number)!} compact />)}
     </div>
     <p class="section-action"><a class="button secondary" href={withBase('/schedule/', base)}>View all 12 weeks</a></p>
   </section>
 
-  <script is:inline define:vars={{ weeks: course.weeks.map(({ number, date, topic, slug }) => ({ number, date, topic, slug, linked: linkedWeeks.has(number) })), base }}>
+  <script is:inline define:vars={{ weeks: course.weeks.map(({ number, date, topic, slug }) => ({ number, date, topic, slug, contentStatus: contentStatusByWeek.get(number) })), base }}>
     const today = new Date();
     const todayKey = [today.getFullYear(), String(today.getMonth() + 1).padStart(2, '0'), String(today.getDate()).padStart(2, '0')].join('-');
     const card = document.querySelector('[data-current-week-card]');
@@ -100,10 +100,10 @@ const linkedWeeks = new Set((await getCollection('weeks')).map(({ data }) => dat
     } else {
       if (label) label.textContent = `This week · Week ${active.number}`;
       if (title) title.textContent = active.topic;
-      if (summary) summary.textContent = active.linked ? 'Topic notes and course materials are available.' : 'Materials will be published here when available.';
+      if (summary) summary.textContent = active.contentStatus === 'available' ? 'Topic notes and course materials are available.' : active.contentStatus === 'partial' ? 'Some topic notes and course materials are available.' : 'Materials have not been published in Canvas.';
       if (link) {
-        link.textContent = active.linked ? `View Week ${active.number}` : 'View schedule';
-        link.setAttribute('href', active.linked ? `${base}/weeks/${active.slug}/`.replace(/\/+/g, '/') : `${base}/schedule/`.replace(/\/+/g, '/'));
+        link.textContent = `View Week ${active.number}`;
+        link.setAttribute('href', `${base}/weeks/${active.slug}/`.replace(/\/+/g, '/'));
       }
     }
   </script>

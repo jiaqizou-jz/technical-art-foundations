@@ -520,6 +520,10 @@ a {
 }
 
 .week-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
   margin-top: auto;
   padding-top: 1rem;
 }
@@ -637,6 +641,13 @@ a {
 .muted {
   color: var(--muted);
   font-size: 0.75rem;
+}
+
+.schedule-course-page {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 0.6rem;
 }
 
 .finals-row {
@@ -1042,11 +1053,64 @@ a {
   line-height: 1.6;
 }
 
+.materials-list {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.materials-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0;
+}
+
+.materials-list > li + li {
+  border-top: 1px solid var(--line);
+  padding-top: 0.65rem;
+}
+
 .small-note {
   margin: 1rem 0 0;
   color: var(--muted);
   font-size: 0.72rem;
   line-height: 1.6;
+}
+
+.week-pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 3rem;
+  border-top: 2px solid var(--ink);
+  padding-top: 1rem;
+}
+
+.week-pager-link {
+  display: flex;
+  max-width: 28rem;
+  flex-direction: column;
+  gap: 0.35rem;
+  text-decoration: none;
+}
+
+.week-pager-link.next {
+  margin-left: auto;
+  text-align: right;
+}
+
+.week-pager-link span {
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.week-pager-link:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
 }
 
 .empty-state {

@@ -1,0 +1,28 @@
+---
+import { course } from '../data/course';
+import { withBase } from '../lib/site';
+
+interface Props {
+  week: number;
+}
+
+const { week } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const previous = course.weeks.find(({ number }) => number === week - 1);
+const next = course.weeks.find(({ number }) => number === week + 1);
+---
+
+<nav class="week-pager" aria-label="Week navigation">
+  {previous && (
+    <a class="week-pager-link" href={withBase(`/weeks/${previous.slug}/`, base)} rel="prev">
+      <span>← Previous</span>
+      <strong>Week {previous.number}: {previous.topic}</strong>
+    </a>
+  )}
+  {next && (
+    <a class="week-pager-link next" href={withBase(`/weeks/${next.slug}/`, base)} rel="next">
+      <span>Next →</span>
+      <strong>Week {next.number}: {next.topic}</strong>
+    </a>
+  )}
+</nav>

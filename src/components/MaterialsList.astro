@@ -1,0 +1,25 @@
+---
+import type { CourseMaterial } from '../types/course';
+import { withBase } from '../lib/site';
+
+interface Props {
+  materials: CourseMaterial[];
+}
+
+const { materials } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const statusLabels = {
+  'coming-soon': 'Coming soon',
+  'canvas-only': 'Canvas',
+} as const;
+---
+
+<ul class="materials-list clean-list">
+  {materials.map((material) => (
+    <li>
+      {material.status === 'published'
+        ? material.href && <a href={withBase(material.href, base)}>{material.label} <span aria-hidden="true">↗</span></a>
+        : <><span>{material.label}</span><span class="status-label">{statusLabels[material.status]}</span></>}
+    </li>
+  ))}
+</ul>
