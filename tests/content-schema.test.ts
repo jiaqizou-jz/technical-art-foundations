@@ -24,6 +24,42 @@ describe('week schema', () => {
       summary: 'Course introduction',
     })).toBeTruthy();
   });
+
+  it.each([0, 13, 1.5])('rejects invalid week number %s', (week) => {
+    expect(() => weekSchema.parse({
+      week,
+      contentStatus: 'available',
+      updatedAt: '2026-09-03',
+      summary: 'Course introduction',
+    })).toThrow();
+  });
+
+  it('rejects an invalid content status', () => {
+    expect(() => weekSchema.parse({
+      week: 1,
+      contentStatus: 'published',
+      updatedAt: '2026-09-03',
+      summary: 'Course introduction',
+    })).toThrow();
+  });
+
+  it('rejects an invalid update date', () => {
+    expect(() => weekSchema.parse({
+      week: 1,
+      contentStatus: 'available',
+      updatedAt: 'not-a-date',
+      summary: 'Course introduction',
+    })).toThrow();
+  });
+
+  it('rejects an empty summary', () => {
+    expect(() => weekSchema.parse({
+      week: 1,
+      contentStatus: 'available',
+      updatedAt: '2026-09-03',
+      summary: '',
+    })).toThrow();
+  });
 });
 
 describe('assignment slug pattern', () => {
@@ -47,6 +83,44 @@ describe('assignment slug pattern', () => {
 });
 
 describe('assignment schema', () => {
+  it.each([
+    ['title', ''],
+    ['summary', ''],
+    ['published', 'yes'],
+  ])('rejects invalid %s', (field, value) => {
+    expect(() => assignmentSchema.parse({
+      ...validAssignment,
+      [field]: value,
+    })).toThrow();
+  });
+
+  it.each([0, 13, 1.5])('rejects invalid week number %s', (week) => {
+    expect(() => assignmentSchema.parse({ ...validAssignment, week })).toThrow();
+  });
+
+  it('rejects an invalid assignment group', () => {
+    expect(() => assignmentSchema.parse({
+      ...validAssignment,
+      group: 'project',
+    })).toThrow();
+  });
+
+  it('rejects an invalid assignment phase', () => {
+    expect(() => assignmentSchema.parse({
+      ...validAssignment,
+      group: 'midterm',
+      week: undefined,
+      phase: 'project',
+    })).toThrow();
+  });
+
+  it('rejects an invalid answer-key status', () => {
+    expect(() => assignmentSchema.parse({
+      ...validAssignment,
+      answerKeyStatus: 'missing',
+    })).toThrow();
+  });
+
   it('rejects a phase on a general assignment', () => {
     expect(() => assignmentSchema.parse({
       ...validAssignment,
