@@ -33,6 +33,14 @@ const readAssignment = async (filename: string) => {
 };
 
 describe('assignment collection', () => {
+  it('uses the approved flat MDX-only assignment loader', async () => {
+    const source = await readSource('src/content.config.ts');
+
+    expect(source).toContain("glob({ base: './src/content/assignments', pattern: '*.mdx' })");
+    expect(source).not.toContain("base: './src/content/assignments', pattern: '**/");
+    expect(source).not.toContain("base: './src/content/assignments', pattern: '**/*.{md,mdx}'");
+  });
+
   it('uses valid IDs and exactly one week or phase for every published entry', async () => {
     const filenames = (await readdir(assignmentsDirectory)).filter((filename) => filename.endsWith('.mdx'));
     const entries = await Promise.all(filenames.map(readAssignment));
@@ -92,6 +100,8 @@ describe('assignment collection', () => {
 
     expect(source.match(/#### (Problem|Investigate|Intervention|Impact|Tradeoff)/g)).toHaveLength(40);
     expect(source.match(/\*\*Real-world reveal:\*\*/g)).toHaveLength(8);
+    expect(source).not.toContain('lab-1-answer-key');
+    expect(source).not.toContain('5516574');
   });
 
   it('sorts collection lists with the shared dated-then-alphabetical helper', async () => {
@@ -169,6 +179,16 @@ describe('assignment routes and cross-links', () => {
     expect(source).not.toContain('Prompts and submissions live in Canvas');
   });
 
+  it('keeps the six-phase course summary separate from assignment points', async () => {
+    const source = await readSource('src/pages/assignments.astro');
+
+    expect(source).toContain('course.finalProject.map');
+    expect(source).toContain('phase.timing');
+    expect(source).toContain('phase.weight');
+    expect(source).toContain('phase.purpose');
+    expect(source.indexOf('course.finalProject.map')).toBeLessThan(source.indexOf('<AssignmentList'));
+  });
+
   it('renders local published assignment links on matching schedule and week rows', async () => {
     const [schedule, week] = await Promise.all([
       readSource('src/pages/schedule.astro'),
@@ -185,6 +205,7 @@ describe('assignment routes and cross-links', () => {
     expect(schedule).toContain("data.phase === 'final-project'");
     expect(schedule).toContain('finalProjectAssignments');
     expect(schedule).not.toContain('course.finals.assignments');
+    expect(schedule.match(/Course page & assignments/g)).toHaveLength(3);
     expect(week).toContain('data.week === week.number');
     expect(week).not.toContain('href={data.canvasUrl}');
   });

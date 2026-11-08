@@ -29,6 +29,15 @@ const assignments = (await getCollection('assignments'))
   </section>
 
   <section class="section-block reveal delay-2">
+    <div class="section-heading"><div><p class="eyebrow">40% of course grade</p><h2>Final project structure</h2></div></div>
+    <div class="phase-list">
+      {course.finalProject.map((phase, index) => (
+        <article class="phase-row"><span class="phase-index">{String(index + 1).padStart(2, '0')}</span><div><p class="phase-meta">{phase.timing} · {phase.weight}%</p><h3>{phase.phase}</h3><p>{phase.purpose}</p></div></article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-block reveal delay-3">
     <div class="section-heading"><div><p class="eyebrow">Course work</p><h2>Prompts, rubrics, and reference answers.</h2></div></div>
     <div class="assignment-groups">
       {groups.map((group) => {

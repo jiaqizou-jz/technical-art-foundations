@@ -1,12 +1,27 @@
 import { access, readFile, readdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
+// helpers
+
+const assertIncludes = (html, phrases, context) => {
+  for (const phrase of phrases) {
+    if (!html.includes(phrase)) throw new Error(`${context} is missing: ${phrase}`);
+  }
+};
+
+const assertExcludes = (html, phrases, context) => {
+  for (const phrase of phrases) {
+    if (html.includes(phrase)) throw new Error(`${context} must not include: ${phrase}`);
+  }
+};
+
 const root = resolve(import.meta.dirname, '..');
 const dist = resolve(root, 'dist');
 const base = '/technical-art-foundations';
 const weekPaths = Array.from({ length: 12 }, (_, index) => `weeks/${String(index + 1).padStart(2, '0')}/index.html`);
 const labOnePath = 'assignments/lab-1-think-like-a-technical-artist/index.html';
 const labOneHref = `${base}/assignments/lab-1-think-like-a-technical-artist/`;
+const labOneSlug = 'lab-1-think-like-a-technical-artist';
 const unpublishedSlug = 'journal-entry-3-technical-art-growth-reflection';
 const unpublishedTitle = 'Journal Entry 3: Technical Art Growth Reflection';
 const expectedWeekStatuses = [
@@ -77,24 +92,68 @@ if ((schedule.match(/class="schedule-row/g) ?? []).length !== 13) {
 
 const assignments = await readFile(resolve(dist, 'assignments/index.html'), 'utf8');
 const labOne = await readFile(resolve(dist, labOnePath), 'utf8');
-const assignmentRoutes = await readdir(resolve(dist, 'assignments'));
-if (assignmentRoutes.includes(unpublishedSlug)) {
-  throw new Error('Build must not generate the unpublished Journal Entry 3 route');
+const assignmentRoutes = (await readdir(resolve(dist, 'assignments'))).sort();
+const expectedAssignmentRoutes = ['index.html', labOneSlug];
+if (assignmentRoutes.join('\n') !== expectedAssignmentRoutes.join('\n')) {
+  throw new Error(`Unexpected assignment routes: ${assignmentRoutes.join(', ')}`);
 }
 
-for (const [page, html] of [['schedule', schedule], ['assignments', assignments]]) {
-  if (!html.includes(`href="${labOneHref}"`)) {
-    throw new Error(`${page} page is missing the local Lab 1 assignment link`);
-  }
+assertIncludes(labOne, [
+  '<h1>Lab 1: Think Like a Technical Artist</h1>',
+  'Investigate production problems through the five-part Technical Art Lens before deciding what to change.',
+  '<span>No due date posted</span>',
+  '<span>5 points</span>',
+  '<span>Assignments</span>',
+  '<span>Answer key included</span>',
+  `href="${base}/weeks/01/"`,
+  'href="https://canvas.duke.edu/courses/87130/assignments/401644"',
+  'Submit in Canvas',
+  '<h2 id="prompt">Prompt</h2>',
+  '<h2 id="submission">Submission</h2>',
+  '<h2 id="rubric">Rubric</h2>',
+  '<h2 id="answer-key">Answer Key</h2>',
+  '<h3 id="group-response">Group Response</h3>',
+  'Asset Consistency',
+  'Forest Performance',
+  'The Tool Nobody Uses',
+], 'Lab 1 assignment page');
+assertExcludes(labOne, ['lab-1-answer-key', '5516574'], 'Lab 1 assignment page');
+
+assertIncludes(assignments, [
+  `href="${labOneHref}"`,
+  'id="assignments"',
+  'id="journals"',
+  'id="midterm"',
+  'id="rendering"',
+  'id="final-project"',
+], 'assignments index');
+
+const finalPhases = [
+  ['Week 9', '5', 'Proposal'],
+  ['Week 10', '5', 'Proof of Concept + Scope Lock'],
+  ['Week 11', '5', 'Project Draft'],
+  ['Week 11', '5', 'Peer Review'],
+  ['Week 12', '12', 'Final Project + Portfolio Breakdown'],
+  ['Week 12', '8', 'Final Presentation'],
+];
+if ((assignments.match(/class="phase-row"/g) ?? []).length !== finalPhases.length) {
+  throw new Error('Assignments index must render all six final-project phases');
+}
+for (const [timing, weight, title] of finalPhases) {
+  assertIncludes(assignments, [`${timing} · ${weight}%`, `<h3>${title}</h3>`], `final-project phase ${title}`);
 }
 
-for (const phrase of ['Lab 1: Think Like a Technical Artist', 'No due date posted', 'Submit in Canvas', 'Answer Key']) {
-  if (!labOne.includes(phrase)) throw new Error(`Lab 1 assignment page is missing: ${phrase}`);
+const scheduleRows = [...schedule.matchAll(/<article class="schedule-row[^>]* data-week="(\d+)"[^>]*>(.*?)<\/article>/g)];
+if (scheduleRows.length !== 12) throw new Error('Schedule must expose twelve weekly rows');
+for (const [, week, html] of scheduleRows) {
+  const hasLabOne = html.includes(`href="${labOneHref}"`);
+  if (hasLabOne !== (week === '1')) throw new Error(`Schedule Week ${week} has the wrong Lab 1 association`);
 }
 
-if (!labOne.includes(`href="${base}/weeks/01/"`)) {
-  throw new Error('Lab 1 assignment page is missing its Week 1 backlink');
-}
+const finalsRow = schedule.match(/<article class="schedule-row finals-row">(.*?)<\/article>/)?.[1];
+if (!finalsRow) throw new Error('Schedule is missing the finals row');
+assertIncludes(finalsRow, ['Course page & assignments', 'No final-project assignments published yet.'], 'finals row');
+assertExcludes(finalsRow, ['class="assignment-list"', labOneHref], 'finals row');
 
 for (const [index, status] of expectedWeekStatuses.entries()) {
   const week = index + 1;
@@ -129,12 +188,12 @@ for (const [index, status] of expectedWeekStatuses.entries()) {
   if (html.includes('Download Week 1 slides')) {
     throw new Error(`Week ${week} contains stale Week 1 sidebar copy`);
   }
+
+  const hasLabOne = html.includes(`href="${labOneHref}"`);
+  if (hasLabOne !== (week === 1)) throw new Error(`Week ${week} has the wrong Lab 1 association`);
 }
 
 const weekOne = await readFile(resolve(dist, 'weeks/01/index.html'), 'utf8');
-if (!weekOne.includes(`href="${labOneHref}"`)) {
-  throw new Error('Week 1 is missing the local Lab 1 assignment link');
-}
 for (const heading of ['Week 1 goals', 'The Four Lenses', 'Production case studies', 'Journal Entry 1']) {
   if (!weekOne.includes(heading)) throw new Error(`Week 1 page is missing: ${heading}`);
 }
@@ -146,9 +205,7 @@ if (!weekTwo.includes('Materials will be added when they are released')) {
 
 const weekTwelve = await readFile(resolve(dist, 'weeks/12/index.html'), 'utf8');
 for (const [page, html] of [['assignments', assignments], ['schedule', schedule], ['week 12', weekTwelve]]) {
-  if (html.includes(unpublishedSlug) || html.includes(unpublishedTitle)) {
-    throw new Error(`${page} page exposes unpublished Journal Entry 3`);
-  }
+  assertExcludes(html, [unpublishedSlug, unpublishedTitle], `${page} page`);
 }
 
 const policies = await readFile(resolve(dist, 'policies/index.html'), 'utf8');
