@@ -23,11 +23,6 @@ const groupLabels = {
   rendering: 'Rendering',
   'final-project': 'Final Project',
 } as const;
-const answerKeyLabels = {
-  included: 'Answer key included',
-  'not-available': 'Answer key not available',
-  'not-applicable': 'Answer key not applicable',
-} as const;
 const due = data.dueDate ? formatAssignmentDue(data) : 'No due date posted';
 const contextPath = data.week
   ? `/weeks/${String(data.week).padStart(2, '0')}/`
@@ -44,7 +39,6 @@ const contextLabel = data.week
     <span>{due}</span>
     <span>{data.points} {data.points === 1 ? 'point' : 'points'}</span>
     <span>{groupLabels[data.group]}</span>
-    <span>{answerKeyLabels[data.answerKeyStatus]}</span>
   </div>
 
   <div class="assignment-detail-actions reveal delay-1">

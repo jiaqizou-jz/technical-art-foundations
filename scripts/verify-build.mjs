@@ -76,11 +76,6 @@ const groupLabels = {
   rendering: 'Rendering',
   'final-project': 'Final Project',
 };
-const answerKeyLabels = {
-  included: 'Answer key included',
-  'not-available': 'Answer key not available',
-  'not-applicable': 'Answer key not applicable',
-};
 const assignmentSources = await readAssignmentSources();
 const publishedAssignments = assignmentSources.filter(({ data }) => data.published);
 const unpublishedAssignments = assignmentSources.filter(({ data }) => !data.published);
@@ -165,7 +160,7 @@ if (assignmentRoutes.join('\n') !== expectedAssignmentRoutes.join('\n')) {
 }
 
 for (const { slug, data, source } of publishedAssignments) {
-  const { title, summary, group, week, phase, points, canvasUrl, answerKeyStatus } = data;
+  const { title, summary, group, week, phase, points, canvasUrl } = data;
   const due = data.dueDate ? `Due ${formatDate(data.dueDate)} at ${formatTime(data.dueTime)} ET` : 'No due date posted';
   const html = await readFile(resolve(dist, assignmentPath(slug)), 'utf8');
   const contextHref = week
@@ -178,7 +173,6 @@ for (const { slug, data, source } of publishedAssignments) {
     `<span>${due}</span>`,
     `<span>${points} ${points === 1 ? 'point' : 'points'}</span>`,
     `<span>${groupLabels[group]}</span>`,
-    `<span>${answerKeyLabels[answerKeyStatus]}</span>`,
     `href="${contextHref}"`,
     `href="${canvasUrl}"`,
     'Submit in Canvas',

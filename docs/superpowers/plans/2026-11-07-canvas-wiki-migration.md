@@ -29,7 +29,7 @@
 
 ## Canvas source inventory
 
-> **Scope adjustment — 2026-11-08:** The user clarified that this is a simple static wiki and specific resources should link directly to Canvas. Do not execute the binary-mirroring, material-budget, or full-Canvas-copy portions of Tasks 6–10 below. Use replacement Tasks 6A–8A here instead; they supersede conflicting later steps.
+> **Scope adjustment — 2026-11-08:** The user clarified that this is a simple static wiki and specific resources should link directly to Canvas. Do not execute the binary-mirroring, answer-key, material-budget, or full-Canvas-copy portions of Tasks 6–10 below. Do not publish answer content or any student/private records. Use replacement Tasks 6A–8A here instead; they supersede all conflicting goals, file-map entries, and later steps.
 
 ### Task 6A: Finish weekly summaries with direct Canvas links
 
@@ -45,11 +45,11 @@
 
 - Add metadata entries for all 16 known Canvas assignments.
 - Show title, group, week/phase, points, local due date/time or no-date status, and a concise summary.
-- Copy the instructor-authored prompt, requirements, rubric text, and available reference-answer text into clean static MDX.
-- Each page links directly to Canvas for original files, answer-key downloads, and submission.
-- Preserve the existing detailed Lab 1 worked example and use its plain Markdown structure for later entries; do not reproduce Canvas HTML styling.
+- Copy the instructor-authored prompt, requirements, rubric text, and evaluation guidance into clean static MDX.
+- Each page links directly to Canvas for original files and submission.
+- Use the existing Lab 1 page's plain Markdown structure for later entries; do not reproduce Canvas HTML styling or answer content.
 - Keep unpublished assignment `402043` out of generated routes and public lists.
-- Keep all student submissions, grades, feedback, comments, and discussion replies excluded.
+- Keep all answer keys, student answers, student submissions, grades, feedback, comments, and discussion replies excluded.
 
 ### Task 8A: Simplify maintenance, verification, and release
 

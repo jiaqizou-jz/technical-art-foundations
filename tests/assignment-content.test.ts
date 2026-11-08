@@ -33,22 +33,22 @@ const readAssignment = async (filename: string) => {
 };
 
 const assignmentInventory = [
-  { id: 'technical-art-pre-assessment', title: 'Technical Art Pre-Assessment', group: 'assignments', week: 1, dueDate: '2026-09-03', dueTime: '23:59', points: 0, canvasId: 401682, answerKeyStatus: 'not-applicable', published: true },
-  { id: 'lab-1-think-like-a-technical-artist', title: 'Lab 1: Think Like a Technical Artist', group: 'assignments', week: 1, points: 5, canvasId: 401644, answerKeyStatus: 'not-available', published: true },
-  { id: 'lab-2-museum-investigation-document', title: 'Lab 2 - Museum Investigation Document', group: 'assignments', week: 2, dueDate: '2026-09-11', dueTime: '23:59', points: 5, canvasId: 404821, answerKeyStatus: 'not-available', published: true },
-  { id: 'week-2-create-your-own-museum-exhibit', title: 'Week 2 Assignment - Create Your Own Museum Exhibit', group: 'assignments', week: 2, dueDate: '2026-09-16', dueTime: '23:59', points: 5, canvasId: 404823, answerKeyStatus: 'not-available', published: true },
-  { id: 'week-3-build-a-small-python-tool', title: 'Week 3 Assignment - Build a Small Python Tool', group: 'assignments', week: 3, dueDate: '2026-09-30', dueTime: '23:59', points: 5, canvasId: 406985, answerKeyStatus: 'not-available', published: true },
-  { id: 'week-4-usd-utility-tool', title: 'Week 4 Assignment - USD Utility Tool', group: 'assignments', week: 4, dueDate: '2026-10-07', dueTime: '23:59', points: 5, canvasId: 408122, answerKeyStatus: 'not-available', published: true },
-  { id: 'journal-entry-1-technical-art-observation', title: 'Journal Entry 1: Technical Art Observation', group: 'journals', week: 1, points: 10, canvasId: 401643, answerKeyStatus: 'not-applicable', published: true },
-  { id: 'journal-entry-2-midterm-proposal', title: 'Journal Entry 2: Midterm Proposal', group: 'journals', week: 5, dueDate: '2026-10-07', dueTime: '23:59', points: 10, canvasId: 409177, answerKeyStatus: 'not-applicable', published: true },
-  { id: 'journal-entry-3-final-project-proposal', title: 'Journal Entry 3: Final Project Proposal', group: 'journals', week: 10, dueDate: '2026-11-11', dueTime: '23:59', points: 5, canvasId: 402061, answerKeyStatus: 'not-applicable', published: true },
-  { id: 'journal-entry-3-technical-art-growth-reflection', title: 'Journal Entry 3: Technical Art Growth Reflection', group: 'journals', week: 12, points: 0, canvasId: 402043, answerKeyStatus: 'not-applicable', published: false },
-  { id: 'midterm-project-check-in', title: 'Midterm Project Check-In', group: 'midterm', phase: 'midterm', dueDate: '2026-10-14', dueTime: '23:59', points: 0, canvasId: 402053, answerKeyStatus: 'not-applicable', published: true },
-  { id: 'midterm-project-complete-tool-with-feature-extension', title: 'Midterm Project: Complete Tool with Feature Extension', group: 'midterm', phase: 'midterm', dueDate: '2026-10-21', dueTime: '23:59', points: 100, canvasId: 402054, answerKeyStatus: 'not-applicable', published: true },
-  { id: 'rendering-project-original-shader', title: 'Rendering Project: Original Shader', group: 'rendering', phase: 'rendering', dueDate: '2026-11-04', dueTime: '23:59', points: 5, canvasId: 402056, answerKeyStatus: 'not-applicable', published: true },
-  { id: 'final-project-checkpoint-1-scope-lock', title: 'Final Project Checkpoint 1 - Scope Lock', group: 'final-project', phase: 'final-project', dueDate: '2026-11-18', dueTime: '23:59', points: 10, canvasId: 402062, answerKeyStatus: 'not-applicable', published: true },
-  { id: 'final-project-checkpoint-2', title: 'Final Project Checkpoint 2', group: 'final-project', phase: 'final-project', dueDate: '2026-11-24', dueTime: '23:59', points: 10, canvasId: 402063, answerKeyStatus: 'not-applicable', published: true },
-  { id: 'final-project-submission-and-peer-review', title: 'Final Project Submission and Peer Review', group: 'final-project', phase: 'final-project', dueDate: '2026-12-02', dueTime: '23:59', points: 200, canvasId: 402064, answerKeyStatus: 'not-applicable', published: true },
+  { id: 'technical-art-pre-assessment', title: 'Technical Art Pre-Assessment', group: 'assignments', week: 1, dueDate: '2026-09-03', dueTime: '23:59', points: 0, canvasId: 401682, published: true },
+  { id: 'lab-1-think-like-a-technical-artist', title: 'Lab 1: Think Like a Technical Artist', group: 'assignments', week: 1, points: 5, canvasId: 401644, published: true },
+  { id: 'lab-2-museum-investigation-document', title: 'Lab 2 - Museum Investigation Document', group: 'assignments', week: 2, dueDate: '2026-09-11', dueTime: '23:59', points: 5, canvasId: 404821, published: true },
+  { id: 'week-2-create-your-own-museum-exhibit', title: 'Week 2 Assignment - Create Your Own Museum Exhibit', group: 'assignments', week: 2, dueDate: '2026-09-16', dueTime: '23:59', points: 5, canvasId: 404823, published: true },
+  { id: 'week-3-build-a-small-python-tool', title: 'Week 3 Assignment - Build a Small Python Tool', group: 'assignments', week: 3, dueDate: '2026-09-30', dueTime: '23:59', points: 5, canvasId: 406985, published: true },
+  { id: 'week-4-usd-utility-tool', title: 'Week 4 Assignment - USD Utility Tool', group: 'assignments', week: 4, dueDate: '2026-10-07', dueTime: '23:59', points: 5, canvasId: 408122, published: true },
+  { id: 'journal-entry-1-technical-art-observation', title: 'Journal Entry 1: Technical Art Observation', group: 'journals', week: 1, points: 10, canvasId: 401643, published: true },
+  { id: 'journal-entry-2-midterm-proposal', title: 'Journal Entry 2: Midterm Proposal', group: 'journals', week: 5, dueDate: '2026-10-07', dueTime: '23:59', points: 10, canvasId: 409177, published: true },
+  { id: 'journal-entry-3-final-project-proposal', title: 'Journal Entry 3: Final Project Proposal', group: 'journals', week: 10, dueDate: '2026-11-11', dueTime: '23:59', points: 5, canvasId: 402061, published: true },
+  { id: 'journal-entry-3-technical-art-growth-reflection', title: 'Journal Entry 3: Technical Art Growth Reflection', group: 'journals', week: 12, points: 0, canvasId: 402043, published: false },
+  { id: 'midterm-project-check-in', title: 'Midterm Project Check-In', group: 'midterm', phase: 'midterm', dueDate: '2026-10-14', dueTime: '23:59', points: 0, canvasId: 402053, published: true },
+  { id: 'midterm-project-complete-tool-with-feature-extension', title: 'Midterm Project: Complete Tool with Feature Extension', group: 'midterm', phase: 'midterm', dueDate: '2026-10-21', dueTime: '23:59', points: 100, canvasId: 402054, published: true },
+  { id: 'rendering-project-original-shader', title: 'Rendering Project: Original Shader', group: 'rendering', phase: 'rendering', dueDate: '2026-11-04', dueTime: '23:59', points: 5, canvasId: 402056, published: true },
+  { id: 'final-project-checkpoint-1-scope-lock', title: 'Final Project Checkpoint 1 - Scope Lock', group: 'final-project', phase: 'final-project', dueDate: '2026-11-18', dueTime: '23:59', points: 10, canvasId: 402062, published: true },
+  { id: 'final-project-checkpoint-2', title: 'Final Project Checkpoint 2', group: 'final-project', phase: 'final-project', dueDate: '2026-11-24', dueTime: '23:59', points: 10, canvasId: 402063, published: true },
+  { id: 'final-project-submission-and-peer-review', title: 'Final Project Submission and Peer Review', group: 'final-project', phase: 'final-project', dueDate: '2026-12-02', dueTime: '23:59', points: 200, canvasId: 402064, published: true },
 ] as const;
 
 describe('assignment collection', () => {
@@ -78,7 +78,6 @@ describe('assignment collection', () => {
         timeZone: 'America/New_York',
         points: expected.points,
         canvasUrl: `https://canvas.duke.edu/courses/87130/assignments/${expected.canvasId}`,
-        answerKeyStatus: expected.answerKeyStatus,
         ...('week' in expected ? { week: expected.week } : { phase: expected.phase }),
         ...('dueDate' in expected ? { dueDate: expected.dueDate, dueTime: expected.dueTime } : {}),
       }));
@@ -165,7 +164,6 @@ describe('assignment collection', () => {
       timeZone: 'America/New_York',
       points: 5,
       canvasUrl: 'https://canvas.duke.edu/courses/87130/assignments/401644',
-      answerKeyStatus: 'not-available',
     }));
     expect(data.dueDate).toBeUndefined();
     expect(data.dueTime).toBeUndefined();
@@ -230,7 +228,6 @@ describe('assignment collection', () => {
       timeZone: 'America/New_York',
       points: 0,
       canvasUrl: 'https://canvas.duke.edu/courses/87130/assignments/402043',
-      answerKeyStatus: 'not-applicable',
     }));
     expect(data.dueDate).toBeUndefined();
     expect(data.dueTime).toBeUndefined();
@@ -249,7 +246,7 @@ describe('assignment routes and cross-links', () => {
     expect(source).toContain('data.summary');
     expect(source).toContain('data.points');
     expect(source).toContain('No due date posted');
-    expect(source).toContain('data.answerKeyStatus');
+    expect(source).not.toContain('answerKeyStatus');
     expect(source).toContain('<Content components={mdxComponents} />');
     expect(source).toContain('Submit in Canvas');
     expect(source).toContain('data.canvasUrl');

@@ -5,7 +5,6 @@ import { z } from 'astro/zod';
 const contentStatuses = ['available', 'partial', 'not-published'] as const;
 const assignmentGroups = ['assignments', 'journals', 'midterm', 'rendering', 'final-project'] as const;
 const assignmentPhases = ['midterm', 'rendering', 'final-project'] as const;
-const answerKeyStatuses = ['included', 'not-available', 'not-applicable'] as const;
 
 export const assignmentSlugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
@@ -49,7 +48,6 @@ export const assignmentSchema = z.object({
   timeZone: z.literal('America/New_York'),
   points: z.number().int().nonnegative(),
   canvasUrl: z.url().refine(isCanvasCourseUrl),
-  answerKeyStatus: z.enum(answerKeyStatuses),
 })
   .refine(
     ({ week, phase }) => (week === undefined) !== (phase === undefined),

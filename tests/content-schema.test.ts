@@ -12,7 +12,6 @@ const validAssignment = {
   timeZone: 'America/New_York' as const,
   points: 5,
   canvasUrl: 'https://canvas.duke.edu/courses/87130/assignments/406985',
-  answerKeyStatus: 'not-available' as const,
 };
 
 describe('week schema', () => {
@@ -111,13 +110,6 @@ describe('assignment schema', () => {
       group: 'midterm',
       week: undefined,
       phase: 'project',
-    })).toThrow();
-  });
-
-  it('rejects an invalid answer-key status', () => {
-    expect(() => assignmentSchema.parse({
-      ...validAssignment,
-      answerKeyStatus: 'missing',
     })).toThrow();
   });
 

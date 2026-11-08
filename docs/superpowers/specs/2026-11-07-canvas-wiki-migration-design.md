@@ -4,11 +4,12 @@
 
 The course site remains a simple static wiki, not a Canvas mirror. This section overrides any conflicting detail below:
 
-- Course pages summarize Canvas content in maintainable English prose.
-- Slides, PDFs, PowerPoints, videos, ZIP archives, starter files, answer-key files, and submission surfaces link directly to Canvas or an existing public release.
+- Course pages summarize student-facing Canvas content in maintainable English prose, including weekly notes, assignments, labs, and midterm and final project briefs.
+- Slides, PDFs, PowerPoints, videos, ZIP archives, starter files, and submission surfaces link directly to Canvas or an existing public release.
 - Do not download, convert, duplicate, or synchronize new Canvas binaries into `public/materials/`.
-- Instructor-authored weekly text, assignment prompts, rubric text, and reference-answer text are copied into maintainable static pages for students.
-- Canvas remains the destination for original files, answer-key downloads, and submission; do not reproduce Canvas HTML styling or student records.
+- Instructor-authored weekly text, assignment prompts, requirements, rubric text, and evaluation guidance may be rewritten as clean static pages for students.
+- Do not publish answer keys, reference answers, student answers, submissions, grades, feedback, comments, discussion replies, or other private course records.
+- Canvas remains the destination for original files and submission; do not reproduce Canvas HTML styling.
 - No synchronization labels, database, API runtime, authentication, uploads, or background sync.
 
 ## Goal
