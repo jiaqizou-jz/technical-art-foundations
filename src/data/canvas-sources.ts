@@ -44,7 +44,7 @@ export const canvasSources: CanvasSource[] = [
 
   { kind: 'assignment', source: 401644, entryId: 'lab-1-think-like-a-technical-artist', status: 'migrated' },
   { kind: 'assignment', source: 402043, entryId: 'journal-entry-3-technical-art-growth-reflection', status: 'not-published' },
-  { kind: 'material', source: 5370548, status: 'migrated' },
+  { kind: 'material', source: 5370548, status: 'linked' },
   { kind: 'resource', source: 'https://canvas.duke.edu/courses/87130/files/5493618?wrap=1', entryId: 'maya-usd', status: 'linked' },
   { kind: 'resource', source: 'https://canvas.duke.edu/courses/87130/files/5493684?wrap=1', entryId: 'maya-usd', status: 'linked' },
 

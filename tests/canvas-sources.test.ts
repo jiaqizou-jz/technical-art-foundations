@@ -14,15 +14,11 @@ const assignmentIds = new Set(
 
 const resourceCategories = new Set<string>(course.resources.map(({ category }) => category));
 
-const canvasFileId = (sourceUrl: string) => Number(new URL(sourceUrl).pathname.match(/\/files\/(\d+)$/)?.[1]);
-
-const resolvesLocally = ({ kind, entryId, week, source }: (typeof canvasSources)[number]) => {
+const resolvesLocally = ({ kind, entryId, week }: (typeof canvasSources)[number]) => {
   if (kind === 'week') return course.weeks.some(({ number }) => number === week);
   if (kind === 'assignment') return entryId ? assignmentIds.has(entryId) : false;
   if (kind === 'resource') return entryId ? resourceCategories.has(entryId) : false;
-  if (kind === 'material') return typeof source === 'number' && course.weeks.some(({ materials }) =>
-    materials.some(({ href }) => href && canvasFileId(href) === source),
-  );
+  if (kind === 'material') return false;
 
   return entryId ? course.staff.some(({ email }) => email === entryId) : course.staff.length > 0;
 };
@@ -85,6 +81,13 @@ describe('Canvas source manifest', () => {
     for (const source of canvasSources.filter(({ status }) => status === 'migrated')) {
       expect(resolvesLocally(source)).toBe(true);
     }
+  });
+
+  it('classifies direct Canvas materials as linked rather than migrated', () => {
+    const materials = canvasSources.filter(({ kind }) => kind === 'material');
+
+    expect(materials).toContainEqual({ kind: 'material', source: 5370548, status: 'linked' });
+    expect(materials.some(({ status }) => status === 'migrated')).toBe(false);
   });
 
   it('uses only legal kinds and statuses', () => {
