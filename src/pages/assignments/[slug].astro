@@ -48,14 +48,14 @@ const contextLabel = data.week
   </div>
 
   <div class="assignment-detail-actions reveal delay-1">
-    <a class="button" href={data.canvasUrl} target="_blank" rel="noreferrer">Submit in Canvas <span aria-hidden="true">↗</span></a>
+    <a class="button" href={data.canvasUrl}>Submit in Canvas <span aria-hidden="true">↗</span></a>
     <a class="text-link" href={withBase(contextPath, base)}>← {contextLabel}</a>
   </div>
 
   <aside class="notice-card assignment-notice reveal delay-2">
     <p class="eyebrow">Submission</p>
     <h2>Read here. Submit in Canvas.</h2>
-    <p>This wiki holds the complete readable instructions, rubric, and evaluation guidance. Canvas remains authoritative for the act of submission.</p>
+    <p>This wiki holds the complete readable instructions and any available rubric or evaluation guidance. Canvas remains authoritative for the act of submission.</p>
   </aside>
 
   <article class="prose assignment-prose reveal delay-2"><Content components={mdxComponents} /></article>

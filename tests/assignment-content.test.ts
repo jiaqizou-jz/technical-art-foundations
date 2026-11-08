@@ -38,7 +38,7 @@ const assignmentInventory = [
   { id: 'lab-2-museum-investigation-document', title: 'Lab 2 - Museum Investigation Document', group: 'assignments', week: 2, dueDate: '2026-09-11', dueTime: '23:59', points: 5, canvasId: 404821, answerKeyStatus: 'not-available', published: true },
   { id: 'week-2-create-your-own-museum-exhibit', title: 'Week 2 Assignment - Create Your Own Museum Exhibit', group: 'assignments', week: 2, dueDate: '2026-09-16', dueTime: '23:59', points: 5, canvasId: 404823, answerKeyStatus: 'not-available', published: true },
   { id: 'week-3-build-a-small-python-tool', title: 'Week 3 Assignment - Build a Small Python Tool', group: 'assignments', week: 3, dueDate: '2026-09-30', dueTime: '23:59', points: 5, canvasId: 406985, answerKeyStatus: 'not-available', published: true },
-  { id: 'week-4-usd-utility-tool', title: 'Week 4 USD Utility Tool', group: 'assignments', week: 4, dueDate: '2026-10-07', dueTime: '23:59', points: 5, canvasId: 408122, answerKeyStatus: 'not-available', published: true },
+  { id: 'week-4-usd-utility-tool', title: 'Week 4 Assignment - USD Utility Tool', group: 'assignments', week: 4, dueDate: '2026-10-07', dueTime: '23:59', points: 5, canvasId: 408122, answerKeyStatus: 'not-available', published: true },
   { id: 'journal-entry-1-technical-art-observation', title: 'Journal Entry 1: Technical Art Observation', group: 'journals', week: 1, points: 10, canvasId: 401643, answerKeyStatus: 'not-applicable', published: true },
   { id: 'journal-entry-2-midterm-proposal', title: 'Journal Entry 2: Midterm Proposal', group: 'journals', week: 5, dueDate: '2026-10-07', dueTime: '23:59', points: 10, canvasId: 409177, answerKeyStatus: 'not-applicable', published: true },
   { id: 'journal-entry-3-final-project-proposal', title: 'Journal Entry 3: Final Project Proposal', group: 'journals', week: 10, dueDate: '2026-11-11', dueTime: '23:59', points: 5, canvasId: 402061, answerKeyStatus: 'not-applicable', published: true },
@@ -253,10 +253,12 @@ describe('assignment routes and cross-links', () => {
     expect(source).toContain('<Content components={mdxComponents} />');
     expect(source).toContain('Submit in Canvas');
     expect(source).toContain('data.canvasUrl');
+    expect(source).not.toContain('target="_blank"');
     expect(source).toContain('/weeks/${String(data.week).padStart(2, \'0\')}/');
     expect(source).toContain('/assignments/#${data.phase}');
     expect(source).toContain('withBase(contextPath, base)');
     expect(source).not.toContain('any published answer key');
+    expect(source).toContain('instructions and any available rubric or evaluation guidance');
   });
 
   it('groups published assignments under stable index anchors after grading categories', async () => {
@@ -310,15 +312,13 @@ describe('assignment routes and cross-links', () => {
   it('verifies all published routes, metadata, Canvas links, and local cross-links', async () => {
     const source = await readSource('scripts/verify-build.mjs');
 
-    for (const { id, published } of assignmentInventory) {
-      if (!published) continue;
-      expect(source).toContain(id);
-    }
-    expect(source).toContain('expectedPublishedAssignments');
-    expect(source).toContain("group: 'final-project'");
+    expect(source).toContain("resolve(root, 'src/content/assignments')");
+    expect(source).toContain('readAssignmentSources');
+    expect(source).toContain('.filter(({ data }) => data.published)');
+    expect(source).not.toContain('expectedPublishedAssignments');
     expect(source).toContain('assignmentRoutes');
     expect(source).toContain('contextHref');
-    expect(source).toContain('canvasHref');
+    expect(source).toContain('canvasUrl');
     expect(source).toContain('rubricTotal');
     expect(source).toContain('Submit in Canvas');
   });
