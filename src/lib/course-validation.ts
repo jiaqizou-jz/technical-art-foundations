@@ -12,6 +12,9 @@ export function validateCourseData(course: CourseData): void {
   const seen = new Set<number>();
 
   for (const week of course.weeks) {
+    if (!Number.isInteger(week.number) || week.number < 1 || week.number > 12) {
+      throw new Error(`Invalid week number: ${week.number}`);
+    }
     if (seen.has(week.number)) throw new Error(`Duplicate week number: ${week.number}`);
     seen.add(week.number);
 

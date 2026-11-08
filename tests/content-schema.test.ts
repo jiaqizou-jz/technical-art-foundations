@@ -137,8 +137,36 @@ describe('assignment schema', () => {
 
     expect(() => assignmentSchema.parse({
       ...validAssignment,
+      group: 'midterm',
       phase: 'midterm',
     })).toThrow();
+  });
+
+  it.each([
+    {
+      name: 'assignment ownership',
+      data: { ...validAssignment, group: 'midterm', phase: 'midterm' },
+      message: 'Set exactly one of week or phase',
+      path: ['week'],
+    },
+    {
+      name: 'phase group',
+      data: { ...validAssignment, group: 'rendering', week: undefined, phase: 'midterm' },
+      message: 'Phase must match group',
+      path: ['phase'],
+    },
+    {
+      name: 'due fields',
+      data: { ...validAssignment, dueTime: undefined },
+      message: 'Set dueDate and dueTime together',
+      path: ['dueDate'],
+    },
+  ])('reports the $name error', ({ data, message, path }) => {
+    const result = assignmentSchema.safeParse(data);
+    expect(result.success).toBe(false);
+    if (result.success) return;
+
+    expect(result.error.issues).toContainEqual(expect.objectContaining({ message, path }));
   });
 
   it('requires phase and group to agree', () => {

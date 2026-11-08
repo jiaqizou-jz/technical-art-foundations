@@ -27,6 +27,33 @@ describe('course data', () => {
     expect(() => validateCourseData(incomplete)).toThrow(/12 weeks/i);
   });
 
+  it('requires week numbers 1 through 12', () => {
+    const invalid = {
+      ...course,
+      weeks: course.weeks.map((week) => week.number === 12 ? { ...week, number: 13 } : week),
+    };
+
+    expect(() => validateCourseData(invalid)).toThrow(/week number/i);
+  });
+
+  it('rejects an empty week topic', () => {
+    const invalid = {
+      ...course,
+      weeks: course.weeks.map((week) => week.number === 1 ? { ...week, topic: ' ' } : week),
+    };
+
+    expect(() => validateCourseData(invalid)).toThrow(/empty topic/i);
+  });
+
+  it('rejects an invalid week date', () => {
+    const invalid = {
+      ...course,
+      weeks: course.weeks.map((week) => week.number === 1 ? { ...week, date: '2026-02-30' } : week),
+    };
+
+    expect(() => validateCourseData(invalid)).toThrow(/invalid date/i);
+  });
+
   it('rejects links on unreleased materials', () => {
     const invalid = {
       ...course,
@@ -41,6 +68,17 @@ describe('course data', () => {
     };
 
     expect(() => validateCourseData(invalid)).toThrow(/unreleased material/i);
+  });
+
+  it('rejects published materials without links', () => {
+    const invalid = {
+      ...course,
+      weeks: course.weeks.map((week) => week.number === 1
+        ? { ...week, materials: [{ label: 'Slides', status: 'published' as const }] }
+        : week),
+    };
+
+    expect(() => validateCourseData(invalid)).toThrow(/published material/i);
   });
 
   it('matches the confirmed Fall 2026 staff roster and contact details', () => {

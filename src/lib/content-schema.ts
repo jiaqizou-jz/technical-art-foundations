@@ -51,11 +51,18 @@ export const assignmentSchema = z.object({
   canvasUrl: z.url().refine(isCanvasCourseUrl),
   answerKeyStatus: z.enum(answerKeyStatuses),
 })
-  .refine(({ week, phase }) => (week === undefined) !== (phase === undefined))
-  .refine(({ group, phase }) => phase
-    ? group === phase
-    : group === 'assignments' || group === 'journals')
-  .refine(({ dueDate, dueTime }) => (dueDate === undefined) === (dueTime === undefined));
+  .refine(
+    ({ week, phase }) => (week === undefined) !== (phase === undefined),
+    { message: 'Set exactly one of week or phase', path: ['week'] },
+  )
+  .refine(
+    ({ group, phase }) => phase ? group === phase : group === 'assignments' || group === 'journals',
+    { message: 'Phase must match group', path: ['phase'] },
+  )
+  .refine(
+    ({ dueDate, dueTime }) => (dueDate === undefined) === (dueTime === undefined),
+    { message: 'Set dueDate and dueTime together', path: ['dueDate'] },
+  );
 
 export type WeekData = z.infer<typeof weekSchema>;
 export type AssignmentData = z.infer<typeof assignmentSchema>;
