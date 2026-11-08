@@ -2,17 +2,61 @@
 week: 8
 contentStatus: available
 updatedAt: 2026-11-07
-summary: Trace the stages of a real-time rendering pipeline and connect visual output to the work performed by the GPU.
+summary: Connect rendering stages, shader calculations, and material controls to visible results through controlled experiments.
 ---
 
-## Real-Time Rendering Pipeline
+## Rendering & Shaders
 
-This week introduces the real-time rendering pipeline as a sequence of connected stages, data transformations, and production decisions.
+Explore how rendering, shader calculations, and material controls create a visible result. Compare code with Unreal Material Graph nodes, investigate water motion, and experiment with lighting and stylized shading.
 
-## Course focus
+## Learning objectives
 
-- Trace data from scene input to a rendered frame.
-- Connect pipeline stages to the visual problems they can produce.
-- Use controlled observations when investigating rendering behavior.
+- Distinguish a renderer, shader, material, and material instance.
+- Describe how geometry becomes shaded pixels through a simplified rendering pipeline.
+- Trace tint and mask calculations across GLSL, HLSL, and Material Graph nodes.
+- Distinguish texture motion from vertex displacement and silhouette changes.
+- Use lighting, shading bands, palettes, and view-angle masks to control appearance.
+- Compare a shader change with a saved baseline and explain the visible result.
 
-Canvas remains the authoritative source for assignment prompts, deadlines, and submissions.
+## Setup
+
+Open the web classroom to explore the numbered lessons. For the optional Unreal gallery, open `Unreal/Week08Student.uproject` in Unreal Engine 5.7 and explore `W08_Student_Gallery`. Open a display’s Material Instance, then its parent material to inspect the graph.
+
+## Topics
+
+- Simplified rendering and rasterization pipeline
+- GLSL, HLSL, and equivalent Material Graph operations
+- UV motion, texture-driven height, vertex displacement, and Gerstner motion
+- Key, fill, and rim lighting
+- Shading bands, palettes, view-angle masks, and material instances
+
+## Activities and labs
+
+### Code, nodes, and rendering
+
+Compare tint and mask-blend calculations in code and nodes. Connect observations from the guest rasterization session to coverage, depth, and the inputs used for shading.
+
+### Lab 1: Water investigation
+
+Compare UV motion, texture-driven height, and Gerstner motion. Test one motion parameter at three values, then create calm-cove and exposed-water variants using at most two controls.
+
+### Lighting and stylization
+
+Compare key, fill, and rim lighting. Explore shading thresholds, palette colors, and view-angle edge accents while keeping the camera and exposure consistent.
+
+### Lab 2: Shader exploration
+
+Choose a small visual goal and change one operation you can explain. Save the starting state and result, then connect the visible difference to the relevant inputs and graph logic.
+
+> **Predict → Change → Compare → Explain**
+>
+> Save a baseline and change one input at a time. Identify whether the change affects vertices, texture sampling, shading, or visibility. Preview intermediate masks to understand how the final effect is built.
+
+## Resources
+
+- [Week 8 slides in Canvas](https://canvas.duke.edu/courses/87130/files/5726351?wrap=1)
+- [Guest rasterization slides in Canvas](https://canvas.duke.edu/courses/87130/files/5726674?wrap=1)
+- [Week 8 Shaders repository](https://github.com/anthonymonteagudo/Week08-Shaders)
+- [Week 8 web classroom](https://anthonymonteagudo.github.io/Week08-Shaders/)
+- [Week 8 repository archive](https://github.com/anthonymonteagudo/Week08-Shaders/archive/refs/heads/main.zip)
+- [ShaderToy](https://www.shadertoy.com/)

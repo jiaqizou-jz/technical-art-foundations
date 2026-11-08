@@ -2,17 +2,65 @@
 week: 3
 contentStatus: available
 updatedAt: 2026-11-07
-summary: Introduce Python and automation as practical tools for reducing repetitive work and improving production workflows.
+summary: Use Python to organize source art, validate UV density in Maya, and make controlled production changes that can be verified.
 ---
 
-## Python and Automation Fundamentals
+## Python & Automation Fundamentals
 
-This week introduces Python and automation in the context of Technical Art production.
+Week 3 connects Python fundamentals to two Technical Art tasks: organizing source files and correcting UV density in Maya. In both cases, a useful tool identifies its inputs, applies a stated production rule, explains the data it may change, and verifies the result.
 
-## Course focus
+## Learning objectives
 
-- Recognize repetitive work that is a useful candidate for automation.
-- Break a workflow into clear inputs, operations, and outputs.
-- Keep artist-facing tools understandable and easy to validate.
+- Build small Python tools that organize, validate, and fix assets.
+- Convert production standards into repeatable checks and automation.
+- Distinguish Python running in an external interpreter from Python running inside Maya.
+- Build a simple PySide interface that provides visible feedback.
+- Separate validation from operations that change files or scene data.
+- Verify a result and explain what remains outside the tool’s scope.
 
-Canvas remains the authoritative source for assignment prompts, deadlines, and submissions.
+## Setup
+
+1. Install and verify Visual Studio Code and Autodesk Maya 2027.
+2. Install the Microsoft Python extension in VS Code.
+3. Open the complete Week 3 workspace folder and keep its structure intact.
+4. Select Maya’s `mayapy.exe` as the interpreter. A typical Windows path is `C:/Program Files/Autodesk/Maya2027/bin/mayapy.exe`.
+5. Run `INSTALL_MAYA_MODULE.py` from the workspace root with `mayapy` to install the Maya module pointer.
+6. Restart Maya after installing the module pointer or moving the workspace.
+7. Run `step_01_values_and_print.py` and confirm that the terminal uses the intended executable.
+
+## Topics
+
+- Python values, variables, collections, conditions, loops, and functions
+- Errors, tracebacks, and debugging in VS Code
+- PySide widgets, layouts, signals, and callbacks
+- File paths, JSON rules, and controlled filesystem changes
+- Python hosts: ordinary Python, `mayapy`, and Maya’s Script Editor
+- Maya scene inspection and commands
+- Validation, preview, controlled changes, verification, and recovery
+
+## Activities and labs
+
+### Lab 3.1: Source Art Management Tool
+
+Use JSON rules and Python file operations to identify naming and folder problems, preview proposed destinations, organize known practice assets, and validate the resulting handoff.
+
+### Lab 3.2: UV Density Validator and Automation
+
+Run Python inside Maya to inspect an approved reference, record a failing target, predict the required UV scale direction, apply a controlled repair, verify the result, and test recovery with Undo.
+
+> Separate validation from changes. Identify the inputs and production rule, preview the affected data, apply controlled changes, and verify the result.
+
+### Week 3 assignment context
+
+Build a small Python tool with a simple PySide interface that automates at least one concrete problem. The tool should make its input, rule, affected data, and verification clear. A Week 2 investigation may provide the starting problem.
+
+## Resources
+
+- [Week 3 slides in Canvas](https://canvas.duke.edu/courses/87130/files/5463221?wrap=1)
+- [Python tutorial](https://docs.python.org/3/tutorial/introduction.html)
+- [Python `pathlib`](https://docs.python.org/3/library/pathlib.html)
+- [Python `json`](https://docs.python.org/3/library/json.html)
+- [VS Code Python environments](https://code.visualstudio.com/docs/python/environments)
+- [Qt for Python widgets](https://doc.qt.io/qtforpython-6/tutorials/basictutorial/widgets.html)
+- [Maya Python commands](https://help.autodesk.com/cloudhelp/2027/ENU/Maya-Tech-Docs/CommandsPython/index.html)
+- [Unreal Engine data validation](https://dev.epicgames.com/documentation/en-us/unreal-engine/data-validation-in-unreal-engine)

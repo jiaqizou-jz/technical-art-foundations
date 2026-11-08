@@ -182,7 +182,7 @@ describe('material source inventory', () => {
     }
   });
 
-  it('inventories every local binary referenced by weeks and assignments', () => {
+  it('inventories referenced binaries while allowing Task 8 to remove unreferenced Week 1 files', () => {
     const referencedMaterials = new Set(
       course.weeks.flatMap(({ materials }) =>
         materials.flatMap(({ href }) => href?.startsWith('/materials/') ? [href] : []),
@@ -196,7 +196,9 @@ describe('material source inventory', () => {
       }
     }
 
-    expect(materialIds).toEqual(referencedMaterials);
+    for (const destination of referencedMaterials) expect(materialIds.has(destination)).toBe(true);
+    expect(referencedMaterials.has('/materials/week-01-intro-to-tech-art.pdf')).toBe(false);
+    expect(referencedMaterials.has('/materials/week-01-intro-to-tech-art.png')).toBe(false);
   });
 
   it('matches each mirrored destination to the checked-in file and byte size', () => {

@@ -26,6 +26,7 @@ const base = '/technical-art-foundations';
 const weekPaths = Array.from({ length: 12 }, (_, index) => `weeks/${String(index + 1).padStart(2, '0')}/index.html`);
 const labOnePath = 'assignments/lab-1-think-like-a-technical-artist/index.html';
 const labOneHref = `${base}/assignments/lab-1-think-like-a-technical-artist/`;
+const weekOneSlides = 'https://canvas.duke.edu/courses/87130/files/5370548?wrap=1';
 const labOneSlug = 'lab-1-think-like-a-technical-artist';
 const unpublishedSlug = 'journal-entry-3-technical-art-growth-reflection';
 const unpublishedTitle = 'Journal Entry 3: Technical Art Growth Reflection';
@@ -68,6 +69,11 @@ for (const path of htmlFiles) {
   const html = await readFile(resolve(dist, path), 'utf8');
   if (!html.includes('<main id="main-content"')) throw new Error(`${path} is missing the main landmark`);
 
+  assertExcludes(html, [
+    `${base}/materials/week-01-intro-to-tech-art.pdf`,
+    `${base}/materials/week-01-intro-to-tech-art.png`,
+  ], `${path} local Week 1 materials`);
+
   const targets = [...html.matchAll(/\b(?:href|src)="([^"]+)"/g)].map((match) => match[1]);
   const invalid = targets.filter((target) => isInvalidInternalTarget(target, base));
   if (invalid.length) throw new Error(`${path} has unprefixed internal targets: ${invalid.join(', ')}`);
@@ -108,11 +114,7 @@ assertIncludes(labOne, [
   'Submit in Canvas',
   '<h2 id="prompt">Prompt</h2>',
   '<h2 id="class-materials">Class materials</h2>',
-  `href="${base}/materials/week-01-intro-to-tech-art.pdf"`,
-  `src="${base}/materials/week-01-intro-to-tech-art.png"`,
-  'alt="Open Week 1 introductory slides (PDF)"',
-  'width="1200"',
-  'height="675"',
+  `href="${weekOneSlides}"`,
   'href="https://www.documentation.beamng.com/modding/levels/level_creation/section1/"',
   '<h2 id="submission">Submission</h2>',
   '<h2 id="rubric">Rubric</h2>',
@@ -122,7 +124,12 @@ assertIncludes(labOne, [
   'Forest Performance',
   'The Tool Nobody Uses',
 ], 'Lab 1 assignment page');
-assertExcludes(labOne, ['lab-1-answer-key', '5516574'], 'Lab 1 assignment page');
+assertExcludes(labOne, [
+  'lab-1-answer-key',
+  '5516574',
+  `${base}/materials/week-01-intro-to-tech-art.pdf`,
+  `${base}/materials/week-01-intro-to-tech-art.png`,
+], 'Lab 1 assignment page');
 
 assertIncludes(assignments, [
   `href="${labOneHref}"`,
@@ -199,13 +206,30 @@ for (const [index, status] of expectedWeekStatuses.entries()) {
 }
 
 const weekOne = await readFile(resolve(dist, 'weeks/01/index.html'), 'utf8');
-for (const heading of ['Week 1 goals', 'The Four Lenses', 'Production case studies', 'Journal Entry 1']) {
+for (const heading of ['Learning objectives', 'The Four Lenses', 'Production case studies', 'Activities and assignments', 'Resources', weekOneSlides]) {
   if (!weekOne.includes(heading)) throw new Error(`Week 1 page is missing: ${heading}`);
 }
 
 const weekTwo = await readFile(resolve(dist, 'weeks/02/index.html'), 'utf8');
-if (!weekTwo.includes('Materials will be added when they are released')) {
-  throw new Error('Week 2 must explain that unpublished materials are pending');
+for (const phrase of ['Learning objectives', 'Technical Art Museum', 'Evidence → Diagnosis → Action → Verification', 'Activities and labs', 'Resources']) {
+  if (!weekTwo.includes(phrase)) throw new Error(`Week 2 page is missing: ${phrase}`);
+}
+assertExcludes(weekTwo, ['Materials will be added when they are released'], 'Week 2 page');
+
+const expectedWeekContent = new Map([
+  [3, ['Learning objectives', 'Setup', 'Topics', 'Lab 3.1: Source Art Management Tool', 'Lab 3.2: UV Density Validator and Automation', 'https://canvas.duke.edu/courses/87130/files/5463221?wrap=1']],
+  [4, ['Partial', 'Maya, USD, and UFE', 'USD Utility Tool', 'https://canvas.duke.edu/courses/87130/files/5507556?wrap=1']],
+  [5, ['Learning objectives', 'In-class activities', 'Predict → Change → Observe → Explain', 'https://canvas.duke.edu/courses/87130/files/5726367?wrap=1']],
+  [7, ['Python in Unreal &amp; Tool Review', 'Unreal Engine 5.7.4', 'Inspect → Preview → Apply → Verify', 'https://canvas.duke.edu/courses/87130/files/5726356?wrap=1']],
+  [8, ['Rendering &amp; Shaders', 'Learning objectives', 'Activities and labs', 'https://canvas.duke.edu/courses/87130/files/5726674?wrap=1']],
+  [9, ['Advanced Shaders &amp; Material Systems', 'Luke Schloemer', 'Laura Reyes', 'Predict → Change → Compare → Reset']],
+  [10, ['Profiling, Performance &amp; Optimization', 'Profiling workflow', 'Controlled comparison lab', 'Predict → Measure → Change → Compare']],
+]);
+
+for (const [week, phrases] of expectedWeekContent) {
+  const slug = String(week).padStart(2, '0');
+  const html = await readFile(resolve(dist, `weeks/${slug}/index.html`), 'utf8');
+  assertIncludes(html, phrases, `Week ${week} page`);
 }
 
 const weekTwelve = await readFile(resolve(dist, 'weeks/12/index.html'), 'utf8');

@@ -2,17 +2,60 @@
 week: 9
 contentStatus: available
 updatedAt: 2026-11-07
-summary: Examine how shaders and material systems translate authored parameters and scene data into surface appearance.
+summary: Combine reusable shader logic, painted data, and artist controls in advanced material systems and focused shader experiments.
 ---
 
-## Shaders and Material Systems
+## Advanced Shaders & Material Systems
 
-This week focuses on shaders and material systems within a real-time production pipeline.
+Explore how material systems combine reusable logic, painted data, and artist controls. Learn from production examples with Undead Labs guest instructors **Luke Schloemer** and **Laura Reyes**, then apply a focused improvement to your own shader.
 
-## Course focus
+## Learning objectives
 
-- Distinguish shader logic from artist-authored material data.
-- Relate inputs and parameters to visible surface behavior.
-- Evaluate a material system as both a rendering system and an artist workflow.
+- Connect production shader examples to Technical Art workflows and decisions.
+- Explain how vertex colors and height information control material blending.
+- Distinguish material-instance overrides, shared collection values, and per-component data.
+- Distinguish runtime parameter changes from compile-time static switches.
+- Investigate directional coverage, world projection, decals, and material layers.
+- Use visual references and controlled tests to improve and explain a shader.
 
-Canvas remains the authoritative source for assignment prompts, deadlines, and submissions.
+## Setup
+
+Open your shader project and identify one unfinished feature, unclear control, or visual issue. Gather a reference that shows your intended result. Use the Week 9 gallery stations and shader cheat sheet as optional references, recording starting values before testing changes.
+
+## Topics
+
+- Production shader systems for weather, character variation, shared materials, and procedural grunge
+- Vertex-color and height-based material blending
+- Material-instance, collection, and per-component parameter scope
+- Runtime parameters and compile-time static switches
+- Directional coverage, world projection, decals, layers, and parallax
+
+## Activities and workshop
+
+### Guest session: Luke Schloemer and Laura Reyes
+
+Explore shader systems from *State of Decay 3*. For each system, note the problem it solves, the data it uses, and the controls available to artists.
+
+### Advanced material walkthrough
+
+Inspect painted height transitions, shared and per-component controls, directional coverage, decals, and reusable layers. Identify where each value is stored and which objects it affects.
+
+### Gallery investigations
+
+Compare blend contrast, shared roughness, component color, or decal roughness. For parallax, inspect view-dependent relief and shallow-angle artifacts while checking the mesh silhouette.
+
+### Shader workshop
+
+Make one focused improvement to your shader. Test the intended view and one useful edge case, organize the graph, capture the result, and explain how the inputs and calculations produce the visible change.
+
+> **Predict → Change → Compare → Reset**
+>
+> Change one control at a time and keep camera, lighting, and exposure consistent. If nothing changes, check the assigned instance, enabled override, active graph branch, and parameter scope.
+
+## Resources
+
+- [Week 9 slides in Canvas](https://canvas.duke.edu/courses/87130/files/5726362?wrap=1)
+- [Undead Labs guest deck in Canvas](https://canvas.duke.edu/courses/87130/files/5726359?wrap=1)
+- [Week 9 Gallery repository](https://github.com/anthonymonteagudo/Week09-Gallery)
+- [Week 9 Gallery project archive](https://github.com/anthonymonteagudo/Week09-Gallery/releases/download/week09-gallery-2026-10-29-v2/Week09-Gallery-Project.zip)
+- [Shader and material resources](/resources/)

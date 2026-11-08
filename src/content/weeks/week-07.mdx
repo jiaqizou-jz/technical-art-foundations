@@ -2,17 +2,58 @@
 week: 7
 contentStatus: available
 updatedAt: 2026-11-07
-summary: Use feedback and reflection to assess the midterm, consolidate course practices, and plan the next iteration.
+summary: Use Python inside Unreal, inspect Actors, components, and assets, and improve artist tools through visible state and peer review.
 ---
 
-## Midterm Feedback, Reflection, and Catch-Up
+## Python in Unreal & Tool Review
 
-This week creates space to review feedback, reflect on the midterm process, and resolve unfinished course work.
+Explore Python automation in Unreal Editor and the design of usable artist tools. Inspect Actors, components, and assets, investigate DCC-to-Unreal workflows, and use peer testing to improve a tool’s controls and feedback.
 
-## Course focus
+## Learning objectives
 
-- Separate observed evidence from assumptions about the result.
-- Identify one useful revision instead of expanding scope broadly.
-- Record decisions and lessons that can improve the next production cycle.
+- Run Python inside Unreal Editor and verify the active engine and project.
+- Distinguish level Actors, components, and shared assets.
+- Inspect editor properties and perform read-only asset validation.
+- Identify which objects a tool changes and verify the result.
+- Use clear controls, preview states, and feedback to support an artist’s task.
+- Observe a peer using a tool and turn specific findings into a focused improvement.
 
-Canvas remains the authoritative source for assignment prompts, deadlines, and submissions.
+## Setup
+
+Open `Week07UnrealPython.uproject` in **Unreal Engine 5.7.4**, then open `/Game/Week07/Maps/W07_MaterialVFXLab`. Confirm that the Python Editor Script Plugin and Editor Scripting Utilities are enabled. Open **Window → Output Log** and select Python as the input mode.
+
+## Topics
+
+- Python in Unreal Editor
+- Actors, components, and assets
+- Read-only validation and editor property inspection
+- DCC bridge and artist-tool demonstrations
+- Clear UI states, preview, feedback, and verification
+- UI/UX peer review through observation and retesting
+
+## Activities and labs
+
+### Python in Unreal
+
+Use the UE01–UE07 examples to inspect selected Actors, mesh components, Content Browser assets, texture settings, and paths. Compare the Output Log with the data shown in the editor.
+
+### DCC bridge and tool demonstrations
+
+Examine Blender-to-Unreal publishing, material assignment, and VFX placement. Identify the intended targets and check which shared assets or scene objects change.
+
+### UI/UX and peer review
+
+Review layout, action states, and feedback. In groups of three, rotate owner, tester, and observer roles through seven-minute rounds. Record one demonstrated strength, one issue, and a clear retest.
+
+> **Inspect → Preview → Apply → Verify**
+>
+> Make the affected objects clear before changing data. Check the actual result, including objects that should remain unchanged. During peer review, observe without coaching and tie feedback to what happened.
+
+## Resources
+
+- [Week 7 slides in Canvas](https://canvas.duke.edu/courses/87130/files/5726356?wrap=1)
+- [Teaching-assistant presentation in Canvas](https://canvas.duke.edu/courses/87130/files/5726365?wrap=1)
+- [Week 7 Unreal Tooling repository](https://github.com/anthonymonteagudo/Week07-Unreal-Tooling)
+- [Week 7 classroom materials ZIP](https://github.com/anthonymonteagudo/Week07-Unreal-Tooling/raw/refs/heads/main/Releases/Week07_Classroom.zip)
+- [`unreal-qt`](https://github.com/hannesdelbeke/unreal-qt)
+- [Unreal Script Editor](https://github.com/leixingyu/unrealScriptEditor)

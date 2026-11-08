@@ -2,17 +2,55 @@
 week: 10
 contentStatus: available
 updatedAt: 2026-11-07
-summary: Profile rendering and production systems to identify bottlenecks and make evidence-based optimization decisions.
+summary: Use profiling and controlled comparisons to make evidence-based optimization decisions while evaluating visual and production tradeoffs.
 ---
 
-## Profiling, Performance, and Optimization
+## Profiling, Performance & Optimization
 
-This week treats optimization as a measured investigation rather than a collection of guesses.
+Explore how profiling and controlled experiments guide optimization decisions. Investigate the cost of geometry, materials, textures, lighting, and effects, then test one focused change in an Unreal environment. Evaluate both performance and visual quality.
 
-## Course focus
+## Learning objectives
 
-- Establish a repeatable baseline before changing a system.
-- Use profiling evidence to locate meaningful bottlenecks.
-- Compare performance gains with quality, complexity, and production cost.
+- Relate frame time to a target frame rate and distinguish CPU and GPU timing leads.
+- Use profiling tools to investigate a suspected bottleneck.
+- Explain how asset representations and rendering choices affect cost and quality.
+- Design a controlled before-and-after comparison with repeatable conditions.
+- Support an optimization decision with measurements, visual checks, and stated limitations.
 
-Canvas remains the authoritative source for assignment prompts, deadlines, and submissions.
+## Setup
+
+Open the furnished lounge lab using the supplied setup instructions. Create a working copy of `Lounge_Unoptimized` and preserve the reference maps. Choose a repeatable camera view or route, let loading and shader compilation settle, and record a baseline before changing anything.
+
+## Topics
+
+- Frame time, target frame rate, and CPU/GPU timing leads
+- Profiling with `stat unit`, GPU statistics, and Unreal Insights
+- Geometry and visibility, textures and materials, lighting and shadows, and particle effects
+- Repeatable baselines, normal measurement variation, and controlled comparisons
+- Performance, visual-quality, complexity, and production tradeoffs
+
+## Activities and lab
+
+### Profiling workflow
+
+Use `stat unit`, GPU statistics, and Unreal Insights to investigate where time is spent. Distinguish timing evidence from resource counts and diagnostic visualizations.
+
+### Optimization examples
+
+Examine geometry and visibility, textures and materials, lighting and shadows, and particle effects. Discuss what each change saves, what it costs, and when it is appropriate.
+
+### Controlled comparison lab
+
+Predict the effect of one reversible change, measure it against the baseline, and check the result from two views. Record test conditions, repeated timings, visual differences, and whether the evidence supports keeping the change.
+
+> **Predict → Measure → Change → Compare**
+>
+> Keep hardware, resolution, quality settings, camera, and workload consistent. Repeat the unchanged baseline to understand normal measurement variation. A smaller asset or lower counter does not automatically mean a faster frame. An inconclusive result is valid when you explain what the evidence shows.
+
+## Resources
+
+- [Week 10 Profiling repository](https://github.com/anthonymonteagudo/Week10-Profiling)
+- [Week 10 teaching kit](https://github.com/anthonymonteagudo/Week10-Profiling/releases/download/week10-teaching-materials-v2/Week10-Teaching-Kit.zip)
+- [Unreal Engine 5.7 optimization lab](https://github.com/anthonymonteagudo/Week10-Profiling/releases/tag/week10-ue57-optimization-lab-v4)
+- [Material, debris, and Niagara comparison demos](https://github.com/anthonymonteagudo/Week10-Profiling/releases/tag/week10-ue57-comparison-demos-v2)
+- [Profiling and optimization resources](/resources/)

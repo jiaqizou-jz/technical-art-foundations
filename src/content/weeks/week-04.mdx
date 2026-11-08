@@ -2,15 +2,31 @@
 week: 4
 contentStatus: partial
 updatedAt: 2026-11-07
-summary: Apply production thinking to editor tools that make common artist workflows clearer, faster, and more reliable.
+summary: Explore Maya USD and UFE as the context for an artist-facing USD Utility Tool; published materials for this week remain partial.
 ---
 
 ## Editor Tool Development
 
-This week focuses on editor tools for Technical Art workflows. The public notes are partial; Canvas remains the authoritative source for released course materials and assignment details.
+The available Canvas material covers a Maya USD workflow, starter scripts, and the USD Utility Tool assignment context. A complete lecture overview is not published, so this page remains intentionally partial.
 
-## Course focus
+## Maya, USD, and UFE
 
-- Start from a specific production problem and user need.
-- Make tool state, feedback, and failure conditions visible.
-- Validate the workflow with representative production data.
+USD represents scenes as composed layers, prims, properties, and references. Maya USD brings that scene model into Maya, while UFE provides a common way to inspect and address objects that do not live in Maya’s native DAG. An editor tool in this context must make the active stage, selected prims, authored layer, and resulting change clear to the artist.
+
+The supplied scripts introduce loading USD content and working with UFE paths and objects. Use the supplementary video for the released walkthrough; no local copy is stored in this wiki.
+
+## Assignment context
+
+The **USD Utility Tool** applies editor-tool thinking to a Maya USD task. Start from a specific user need, expose the relevant state, make the affected scene data visible, and verify the result with representative USD content. The complete prompt, rubric, and submission destination remain in Canvas.
+
+## Resources
+
+- [Supplementary Maya USD video in Canvas](https://canvas.duke.edu/courses/87130/files/5507556?wrap=1)
+- [`usd_loader_starter.py` in Canvas](https://canvas.duke.edu/courses/87130/files/5493618?wrap=1)
+- [`ufe_cheatsheet.py` in Canvas](https://canvas.duke.edu/courses/87130/files/5493684?wrap=1)
+- [Pixar Kitchen Set](https://openusd.org/release/dl_kitchen_set.html)
+- [Animal Logic ALab](https://dpel.aswf.io/alab/)
+- [NVIDIA USD sample content](https://docs.omniverse.nvidia.com/usd/latest/usd_content_samples/sample_content.html)
+- [Introduction to USD workflow](https://youtube.com/playlist?list=PL8hZ6hQCGHMXRYjvQfv7wfcm5DoDnSNnL&si=qAlZaKv892JjDH-Y)
+- [USD for Maya](https://help.autodesk.com/view/MAYAUL/2027/ENU/?guid=GUID-9E9D45F2-4DA9-497B-8D69-1573ED6B2BA8)
+- [OpenUSD: Inspecting and authoring properties](https://openusd.org/release/tut_inspect_and_author_props.html)

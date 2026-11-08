@@ -4,6 +4,12 @@ import { describe, expect, it } from 'vitest';
 
 const root = resolve(import.meta.dirname, '..');
 const weeksDirectory = resolve(root, 'src/content/weeks');
+const weekOneSlides = 'https://canvas.duke.edu/courses/87130/files/5370548?wrap=1';
+
+const readWeek = (week: number) => readFile(
+  resolve(weeksDirectory, `week-${String(week).padStart(2, '0')}.mdx`),
+  'utf8',
+);
 
 const readWeekFrontmatter = async (filename: string) => {
   const source = await readFile(resolve(weeksDirectory, filename), 'utf8');
@@ -32,10 +38,62 @@ describe('new public course content', () => {
     }
   });
 
-  it('includes a Week 2 content entry without inventing unpublished materials', async () => {
-    const source = await readFile(resolve(root, 'src/content/weeks/week-02.mdx'), 'utf8');
-    expect(source).toContain('Game Assets, Pipelines, and Validation');
-    expect(source).toContain('Materials will be added when they are released');
+  it('publishes useful static teaching sections for every released week', async () => {
+    const expected = new Map([
+      [1, ['## Learning objectives', '## Agenda', '## Activities and assignments', '## Resources']],
+      [2, ['## Learning objectives', '## Investigation workflow', '## Activities and labs', '## Resources']],
+      [3, ['## Learning objectives', '## Setup', '## Topics', '## Activities and labs', '## Resources']],
+      [4, ['## Maya, USD, and UFE', '## Assignment context', '## Resources']],
+      [5, ['## Learning objectives', '## Topics', '## In-class activities', '## Resources']],
+      [7, ['## Learning objectives', '## Setup', '## Topics', '## Activities and labs', '## Resources']],
+      [8, ['## Learning objectives', '## Setup', '## Topics', '## Activities and labs', '## Resources']],
+      [9, ['## Learning objectives', '## Setup', '## Topics', '## Activities and workshop', '## Resources']],
+      [10, ['## Learning objectives', '## Setup', '## Topics', '## Activities and lab', '## Resources']],
+    ]);
+
+    for (const [week, phrases] of expected) {
+      const source = await readWeek(week);
+      for (const phrase of phrases) expect(source, `Week ${week}`).toContain(phrase);
+    }
+  });
+
+  it('publishes the authoritative weekly workflows and direct resources', async () => {
+    const expected = new Map([
+      [2, ['Technical Art Museum', 'Evidence → Diagnosis → Action → Verification', 'Lab 2', 'Create an exhibit', 'https://canvas.duke.edu/courses/87130/files/folder/Tech%20Art%20Museum%20Walkthrough%20Documents']],
+      [3, ['mayapy.exe', 'INSTALL_MAYA_MODULE.py', 'Lab 3.1: Source Art Management Tool', 'Lab 3.2: UV Density Validator and Automation', 'https://canvas.duke.edu/courses/87130/files/5463221?wrap=1']],
+      [4, ['USD Utility Tool', 'https://canvas.duke.edu/courses/87130/files/5507556?wrap=1', 'https://canvas.duke.edu/courses/87130/files/5493618?wrap=1', 'https://canvas.duke.edu/courses/87130/files/5493684?wrap=1']],
+      [5, ['vectors', 'coordinate spaces', 'transforms', 'rotations', 'Predict → Change → Observe → Explain', 'https://canvas.duke.edu/courses/87130/files/5726367?wrap=1', 'https://github.com/anthonymonteagudo/maya-week05-math-visualizer']],
+      [7, ['Unreal Engine 5.7.4', 'Actors, components, and assets', 'Inspect → Preview → Apply → Verify', 'https://canvas.duke.edu/courses/87130/files/5726356?wrap=1', 'https://canvas.duke.edu/courses/87130/files/5726365?wrap=1', 'https://github.com/anthonymonteagudo/Week07-Unreal-Tooling/raw/refs/heads/main/Releases/Week07_Classroom.zip']],
+      [8, ['renderer, shader, material, and material instance', 'Predict → Change → Compare → Explain', 'https://canvas.duke.edu/courses/87130/files/5726351?wrap=1', 'https://canvas.duke.edu/courses/87130/files/5726674?wrap=1', 'https://anthonymonteagudo.github.io/Week08-Shaders/', 'https://github.com/anthonymonteagudo/Week08-Shaders/archive/refs/heads/main.zip']],
+      [9, ['Luke Schloemer', 'Laura Reyes', 'Predict → Change → Compare → Reset', 'https://canvas.duke.edu/courses/87130/files/5726362?wrap=1', 'https://canvas.duke.edu/courses/87130/files/5726359?wrap=1', 'https://github.com/anthonymonteagudo/Week09-Gallery/releases/download/week09-gallery-2026-10-29-v2/Week09-Gallery-Project.zip']],
+      [10, ['Predict → Measure → Change → Compare', 'measurement', 'tradeoff', 'https://github.com/anthonymonteagudo/Week10-Profiling/releases/download/week10-teaching-materials-v2/Week10-Teaching-Kit.zip', 'https://github.com/anthonymonteagudo/Week10-Profiling/releases/tag/week10-ue57-optimization-lab-v4', 'https://github.com/anthonymonteagudo/Week10-Profiling/releases/tag/week10-ue57-comparison-demos-v2']],
+    ]);
+
+    for (const [week, phrases] of expected) {
+      const source = await readWeek(week);
+      for (const phrase of phrases) expect(source, `Week ${week}`).toContain(phrase);
+    }
+  });
+
+  it('keeps unreleased weeks honest and free of invented links', async () => {
+    for (const week of [6, 11, 12]) {
+      const source = await readWeek(week);
+      expect(source).toContain('contentStatus: not-published');
+      expect(source).not.toMatch(/\[[^\]]+\]\([^)]+\)/);
+      expect(source).not.toContain('href=');
+    }
+  });
+
+  it('uses the Canvas Week 1 slides without local PDF or thumbnail links', async () => {
+    const [weekOne, labOne] = await Promise.all([
+      readWeek(1),
+      readFile(resolve(root, 'src/content/assignments/lab-1-think-like-a-technical-artist.mdx'), 'utf8'),
+    ]);
+
+    for (const source of [weekOne, labOne]) {
+      expect(source).toContain(weekOneSlides);
+      expect(source).not.toContain('/materials/week-01-intro-to-tech-art');
+    }
   });
 
   it('publishes exactly one content entry for each week', async () => {
@@ -127,6 +185,8 @@ describe('new public course content', () => {
     expect(source).toContain('rel="prev"');
     expect(source).toContain('rel="next"');
     expect(source).toContain('Download Week 1 slides');
+    expect(source).toContain(weekOneSlides);
+    expect(source).toContain('local Week 1 materials');
   });
 
   it('includes share and favicon assets', async () => {

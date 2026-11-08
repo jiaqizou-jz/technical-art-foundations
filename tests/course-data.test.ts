@@ -1,12 +1,45 @@
 import { describe, expect, it } from 'vitest';
 import { course } from '../src/data/course';
 import { validateCourseData } from '../src/lib/course-validation';
+import { withBase } from '../src/lib/site';
 
 describe('course data', () => {
   it('contains 12 uniquely numbered weeks with valid topics and dates', () => {
     expect(() => validateCourseData(course)).not.toThrow();
     expect(course.weeks).toHaveLength(12);
     expect(new Set(course.weeks.map((week) => week.number)).size).toBe(12);
+  });
+
+  it('records authoritative weekly topics and direct material links', () => {
+    const expected = new Map<number, [string, string[]]>([
+      [1, ['Technical Art Foundations', ['https://canvas.duke.edu/courses/87130/files/5370548?wrap=1']]],
+      [2, ['Assets, Pipelines & Validation', ['https://canvas.duke.edu/courses/87130/files/folder/Tech%20Art%20Museum%20Walkthrough%20Documents']]],
+      [3, ['Python & Automation Fundamentals', ['https://canvas.duke.edu/courses/87130/files/5463221?wrap=1']]],
+      [4, ['Editor Tool Development', ['https://canvas.duke.edu/courses/87130/files/5507556?wrap=1', 'https://canvas.duke.edu/courses/87130/files/5493618?wrap=1', 'https://canvas.duke.edu/courses/87130/files/5493684?wrap=1']]],
+      [5, ['Applied Math I', ['https://canvas.duke.edu/courses/87130/files/5726367?wrap=1', 'https://github.com/anthonymonteagudo/maya-week05-math-visualizer']]],
+      [6, ['Applied Math II / Introduction to Technical Animation', []]],
+      [7, ['Python in Unreal & Tool Review', ['https://canvas.duke.edu/courses/87130/files/5726356?wrap=1', 'https://canvas.duke.edu/courses/87130/files/5726365?wrap=1', 'https://github.com/anthonymonteagudo/Week07-Unreal-Tooling', 'https://github.com/anthonymonteagudo/Week07-Unreal-Tooling/raw/refs/heads/main/Releases/Week07_Classroom.zip']]],
+      [8, ['Rendering & Shaders', ['https://canvas.duke.edu/courses/87130/files/5726351?wrap=1', 'https://canvas.duke.edu/courses/87130/files/5726674?wrap=1', 'https://github.com/anthonymonteagudo/Week08-Shaders', 'https://anthonymonteagudo.github.io/Week08-Shaders/', 'https://github.com/anthonymonteagudo/Week08-Shaders/archive/refs/heads/main.zip']]],
+      [9, ['Advanced Shaders & Material Systems', ['https://canvas.duke.edu/courses/87130/files/5726362?wrap=1', 'https://canvas.duke.edu/courses/87130/files/5726359?wrap=1', 'https://github.com/anthonymonteagudo/Week09-Gallery', 'https://github.com/anthonymonteagudo/Week09-Gallery/releases/download/week09-gallery-2026-10-29-v2/Week09-Gallery-Project.zip']]],
+      [10, ['Profiling, Performance & Optimization', ['https://github.com/anthonymonteagudo/Week10-Profiling', 'https://github.com/anthonymonteagudo/Week10-Profiling/releases/download/week10-teaching-materials-v2/Week10-Teaching-Kit.zip', 'https://github.com/anthonymonteagudo/Week10-Profiling/releases/tag/week10-ue57-optimization-lab-v4', 'https://github.com/anthonymonteagudo/Week10-Profiling/releases/tag/week10-ue57-comparison-demos-v2']]],
+    ]);
+
+    for (const [number, [topic, hrefs]] of expected) {
+      const week = course.weeks.find((week) => week.number === number)!;
+      expect(week.topic).toBe(topic);
+      expect(week.materials.flatMap(({ href }) => href ?? [])).toEqual(expect.arrayContaining(hrefs));
+    }
+  });
+
+  it('leaves Canvas and public material links outside the GitHub Pages base', () => {
+    const directLinks = course.weeks.flatMap(({ materials }) => materials)
+      .flatMap(({ href }) => href ?? [])
+      .filter((href) => href.startsWith('https://'));
+
+    expect(directLinks.length).toBeGreaterThan(0);
+    for (const href of directLinks) {
+      expect(withBase(href, '/technical-art-foundations/')).toBe(href);
+    }
   });
 
   it('rejects duplicate week numbers', () => {
