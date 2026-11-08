@@ -1,5 +1,16 @@
 # Canvas-to-Wiki Course Content Migration
 
+## Scope adjustment — 2026-11-08
+
+The course site remains a simple static wiki, not a Canvas mirror. This section overrides any conflicting detail below:
+
+- Course pages summarize Canvas content in maintainable English prose.
+- Slides, PDFs, PowerPoints, videos, ZIP archives, starter files, answer-key files, and submission surfaces link directly to Canvas or an existing public release.
+- Do not download, convert, duplicate, or synchronize new Canvas binaries into `public/materials/`.
+- Instructor-authored weekly text, assignment prompts, rubric text, and reference-answer text are copied into maintainable static pages for students.
+- Canvas remains the destination for original files, answer-key downloads, and submission; do not reproduce Canvas HTML styling or student records.
+- No synchronization labels, database, API runtime, authentication, uploads, or background sync.
+
 ## Goal
 
 Turn the existing public Astro site into a complete student-facing course wiki that contains the instructor-authored detail currently available in Duke Canvas. The wiki should support weekly learning, assignment preparation, resource discovery, answer review, and maintenance without requiring students to reconstruct the course from multiple Canvas screens.
