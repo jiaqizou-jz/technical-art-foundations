@@ -21,6 +21,17 @@ export function formatCourseDate(value: string): string {
   );
 }
 
+export function formatCourseTime(value: string): string {
+  const [hours, minutes] = value.split(':').map(Number);
+  const hour = hours % 12 || 12;
+  return `${hour}:${String(minutes).padStart(2, '0')} ${hours < 12 ? 'AM' : 'PM'}`;
+}
+
+export function formatAssignmentDue(data: AssignmentEntry['data'] & { dueTime?: string }): string {
+  if (!data.dueDate || !data.dueTime) return 'No due date posted';
+  return `Due ${formatCourseDate(data.dueDate)} at ${formatCourseTime(data.dueTime)} ET`;
+}
+
 export function groupWeeksByChapter(course: CourseData) {
   return course.chapters.map((chapter) => ({
     chapter,

@@ -1,11 +1,12 @@
 ---
 import { getCollection, render } from 'astro:content';
+import AssignmentList from '../../components/AssignmentList.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import MaterialsList from '../../components/MaterialsList.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import WeekPager from '../../components/WeekPager.astro';
 import { course } from '../../data/course';
-import { formatCourseDate, sortAssignments } from '../../lib/site';
+import { formatCourseDate } from '../../lib/site';
 
 export async function getStaticPaths() {
   const entries = await getCollection('weeks');
@@ -24,10 +25,8 @@ const statusLabels = {
   partial: 'Partial',
   'not-published': 'Not published',
 } as const;
-const assignments = sortAssignments(
-  (await getCollection('assignments'))
-    .filter(({ data }) => data.published && data.week === week.number),
-);
+const assignments = (await getCollection('assignments'))
+  .filter(({ data }) => data.published && data.week === week.number);
 ---
 
 <BaseLayout title={`Week ${week.number}: ${week.topic}`} description={entry.data.summary}>
@@ -42,8 +41,8 @@ const assignments = sortAssignments(
       <div class="sticky-card">
         <p class="eyebrow">Assignments</p>
         {assignments.length > 0
-          ? <ul class="clean-list">{assignments.map(({ data }) => <li><a href={data.canvasUrl} target="_blank" rel="noreferrer">{data.title} <span aria-hidden="true">↗</span></a>{data.dueDate && <p class="small-note">Due {formatCourseDate(data.dueDate)}</p>}</li>)}</ul>
-          : <p class="small-note">No assignments are listed for this week. Canvas remains authoritative for prompts, deadlines, and submissions.</p>}
+          ? <AssignmentList assignments={assignments} />
+          : <p class="small-note">No published assignments are listed for this week.</p>}
       </div>
     </aside>
   </div>

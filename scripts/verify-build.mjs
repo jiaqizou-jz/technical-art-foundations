@@ -5,6 +5,8 @@ const root = resolve(import.meta.dirname, '..');
 const dist = resolve(root, 'dist');
 const base = '/technical-art-foundations';
 const weekPaths = Array.from({ length: 12 }, (_, index) => `weeks/${String(index + 1).padStart(2, '0')}/index.html`);
+const labOnePath = 'assignments/lab-1-think-like-a-technical-artist/index.html';
+const labOneHref = `${base}/assignments/lab-1-think-like-a-technical-artist/`;
 const expectedWeekStatuses = [
   'Available',
   'Available',
@@ -27,6 +29,7 @@ const expected = [
   'policies/index.html',
   'resources/index.html',
   'staff/index.html',
+  labOnePath,
   ...weekPaths,
   '404.html',
   'materials/week-01-intro-to-tech-art.pdf',
@@ -70,6 +73,22 @@ if ((schedule.match(/class="schedule-row/g) ?? []).length !== 13) {
   throw new Error('Schedule must render 12 weeks and one finals row');
 }
 
+const assignments = await readFile(resolve(dist, 'assignments/index.html'), 'utf8');
+const labOne = await readFile(resolve(dist, labOnePath), 'utf8');
+for (const [page, html] of [['schedule', schedule], ['assignments', assignments]]) {
+  if (!html.includes(`href="${labOneHref}"`)) {
+    throw new Error(`${page} page is missing the local Lab 1 assignment link`);
+  }
+}
+
+for (const phrase of ['Lab 1: Think Like a Technical Artist', 'No due date posted', 'Submit in Canvas', 'Answer Key']) {
+  if (!labOne.includes(phrase)) throw new Error(`Lab 1 assignment page is missing: ${phrase}`);
+}
+
+if (!labOne.includes(`href="${base}/weeks/01/"`)) {
+  throw new Error('Lab 1 assignment page is missing its Week 1 backlink');
+}
+
 for (const [index, status] of expectedWeekStatuses.entries()) {
   const week = index + 1;
   const slug = String(week).padStart(2, '0');
@@ -106,6 +125,9 @@ for (const [index, status] of expectedWeekStatuses.entries()) {
 }
 
 const weekOne = await readFile(resolve(dist, 'weeks/01/index.html'), 'utf8');
+if (!weekOne.includes(`href="${labOneHref}"`)) {
+  throw new Error('Week 1 is missing the local Lab 1 assignment link');
+}
 for (const heading of ['Week 1 goals', 'The Four Lenses', 'Production case studies', 'Journal Entry 1']) {
   if (!weekOne.includes(heading)) throw new Error(`Week 1 page is missing: ${heading}`);
 }
@@ -120,4 +142,4 @@ for (const heading of ['Attendance & Participation', 'Collaboration & Attributio
   if (!policies.includes(heading)) throw new Error(`Policies page is missing: ${heading}`);
 }
 
-console.log(`Verified ${htmlFiles.length} pages, 12 weeks, finals, policies, course assets, and base-path links.`);
+console.log(`Verified ${htmlFiles.length} pages, 12 weeks, Lab 1, finals, policies, course assets, and base-path links.`);

@@ -650,6 +650,16 @@ a {
   gap: 0.6rem;
 }
 
+.schedule-course-page .assignment-list {
+  width: 100%;
+  margin-top: 0.3rem;
+}
+
+.schedule-course-page .assignment-list li {
+  background: transparent;
+  padding: 0.45rem 0 0.45rem 0.65rem;
+}
+
 .finals-row {
   background: var(--ink);
   color: #fff;
@@ -658,6 +668,15 @@ a {
 .finals-row .chapter-label,
 .finals-row .muted,
 .finals-row ul {
+  color: #d8d3ca;
+}
+
+.finals-row .assignment-list li {
+  background: transparent;
+  border-left-color: var(--coral);
+}
+
+.finals-row .assignment-list p {
   color: #d8d3ca;
 }
 
@@ -757,6 +776,75 @@ a {
 
 .phase-row p:last-child {
   margin-bottom: 0;
+}
+
+.assignment-groups {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.assignment-group {
+  scroll-margin-top: 1.5rem;
+}
+
+.assignment-group h3 {
+  margin-bottom: 0.75rem;
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 0.55rem;
+  font-size: 1.35rem;
+}
+
+.assignment-list {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.assignment-list li {
+  border-left: 0.35rem solid var(--cyan);
+  background: var(--paper-bright);
+  padding: 0.8rem 0.9rem;
+}
+
+.assignment-list a {
+  font-size: 0.86rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.assignment-list a:hover {
+  text-decoration: underline;
+}
+
+.assignment-list p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.8rem;
+  margin: 0.35rem 0 0;
+  color: var(--muted);
+  font-size: 0.68rem;
+  line-height: 1.45;
+}
+
+.assignment-detail-meta {
+  margin-bottom: 1rem;
+}
+
+.assignment-detail-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.assignment-notice {
+  max-width: 52rem;
+}
+
+.assignment-prose {
+  margin-top: 3rem;
 }
 
 .notice-card {

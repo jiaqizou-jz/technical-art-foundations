@@ -77,9 +77,9 @@ describe('new public course content', () => {
     expect(source).toContain("getCollection('assignments')");
     expect(staticPaths).not.toContain('published');
     expect(source).toContain(publishedFilter);
-    expect(source).toContain('sortAssignments');
+    expect(source).toContain('<AssignmentList');
     expect(source).toContain('<WeekPager');
-    expect(source.indexOf(publishedFilter)).toBeLessThan(source.indexOf('assignments.map'));
+    expect(source.indexOf(publishedFilter)).toBeLessThan(source.indexOf('<AssignmentList'));
   });
 
   it('links all weeks and displays collection-backed states across course maps', async () => {
