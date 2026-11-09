@@ -207,6 +207,20 @@ describe('new public course content', () => {
     expect(sources[2]).toContain('week + 1');
   });
 
+  it('stacks narrow Schedule material links without changing Week material lists', async () => {
+    const [schedule, styles, weekPage] = await Promise.all([
+      readFile(resolve(root, 'src/pages/schedule.astro'), 'utf8'),
+      readFile(resolve(root, 'src/styles/global.css'), 'utf8'),
+      readFile(resolve(root, 'src/pages/weeks/[slug].astro'), 'utf8'),
+    ]);
+
+    expect(schedule).toContain('<div class="schedule-materials">');
+    expect(styles).toMatch(/\.schedule-materials \.materials-list li\s*{[^}]*flex-direction:\s*column;/s);
+    expect(styles).toMatch(/grid-template-columns:\s*7rem minmax\(15rem, 1\.4fr\) minmax\(15rem, 1fr\) minmax\(10\.5rem, \.8fr\);/);
+    expect(weekPage).not.toContain('schedule-materials');
+    expect(weekPage).toContain('<MaterialsList materials={week.materials} />');
+  });
+
   it('verifies all twelve built week routes after the build', async () => {
     const source = await readFile(resolve(root, 'scripts/verify-build.mjs'), 'utf8');
 

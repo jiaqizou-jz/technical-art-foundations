@@ -34,7 +34,7 @@ const statusLabels = {
           <div class="schedule-week"><strong>W{String(week.number).padStart(2, '0')}</strong><time datetime={week.date}>{formatCourseDate(week.date)}</time></div>
           <div><p class="mobile-label">Topic</p><h2>{week.topic}</h2><p class="chapter-label">Ch. {chapter.number} · {chapter.shortTitle}{week.presenter ? ` · ${week.presenter}` : ''}</p></div>
           <div class="schedule-course-page"><p class="mobile-label">Course page & assignments</p><a class="text-link" href={withBase(`/weeks/${week.slug}/`, base)}>View week →</a><span class="status-label">{statusLabels[contentStatus]}</span>{weekAssignments.length > 0 && <AssignmentList assignments={weekAssignments} />}</div>
-          <div><p class="mobile-label">Materials</p><MaterialsList materials={week.materials} /></div>
+          <div class="schedule-materials"><p class="mobile-label">Materials</p><MaterialsList materials={week.materials} /></div>
         </article>
       );
     })}

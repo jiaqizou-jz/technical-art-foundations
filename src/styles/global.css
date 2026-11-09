@@ -574,7 +574,7 @@ a {
 .schedule-head,
 .schedule-row {
   display: grid;
-  grid-template-columns: 7rem minmax(15rem, 1.4fr) minmax(15rem, 1fr) 9rem;
+  grid-template-columns: 7rem minmax(15rem, 1.4fr) minmax(15rem, 1fr) minmax(10.5rem, .8fr);
   gap: 1.25rem;
 }
 
@@ -1161,6 +1161,16 @@ a {
 .materials-list > li + li {
   border-top: 1px solid var(--line);
   padding-top: 0.65rem;
+}
+
+.schedule-materials .materials-list li {
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.schedule-materials .materials-list a {
+  line-height: 1.35;
 }
 
 .small-note {
