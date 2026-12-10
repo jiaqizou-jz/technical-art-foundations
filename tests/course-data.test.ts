@@ -202,7 +202,7 @@ describe('course data', () => {
     }
 
     expect(course.finals).toEqual({
-      date: '2026-12-10',
+      date: '2026-12-03',
       topic: 'Final Project Presentations',
     });
   });

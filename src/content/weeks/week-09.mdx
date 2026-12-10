@@ -1,7 +1,7 @@
 ---
 week: 9
 contentStatus: available
-updatedAt: 2026-11-07
+updatedAt: 2026-12-10
 summary: Combine reusable shader logic, painted data, and artist controls in advanced material systems and focused shader experiments.
 ---
 
@@ -51,6 +51,14 @@ Make one focused improvement to your shader. Test the intended view and one usef
 > **Predict → Change → Compare → Reset**
 >
 > Change one control at a time and keep camera, lighting, and exposure consistent. If nothing changes, check the assigned instance, enabled override, active graph branch, and parameter scope.
+
+## Compare the material system from a shared baseline
+
+Choose one gallery behavior to reproduce. Write down its input space, effect mask, parameters, and visible result before opening the graph. A mesh UV pattern follows the asset’s UVs. A world-space pattern is anchored to scene position. Move or rotate the object and compare from the same camera to diagnose which space drives the effect.
+
+Use a parent material for reusable behavior and a material instance to test values or supported switches. Document each exposed control in terms an artist can predict. In the course MRAH example the channels are **Metallic, Roughness, Ambient Occlusion, Height** in R/G/B/A. Inspect channels individually and treat them as numeric data. Other projects use other packing orders. Record the channel contract and check the texture’s sRGB and compression settings before wiring the sampler.
+
+Save an A/B image and a short graph excerpt that shows the decisive change. Play the motion from more than one angle. Look for seams, popping, and a cutoff that hides the desired effect. Keep the same test scene for any later [timing comparison](/weeks/10/).
 
 ## Resources
 

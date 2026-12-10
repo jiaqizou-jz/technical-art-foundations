@@ -1,7 +1,7 @@
 ---
 week: 3
 contentStatus: available
-updatedAt: 2026-11-07
+updatedAt: 2026-12-10
 summary: Use Python to organize source art, validate UV density in Maya, and make controlled production changes that can be verified.
 ---
 
@@ -53,6 +53,18 @@ Run Python inside Maya to inspect an approved reference, record a failing target
 ### Week 3 assignment context
 
 Build a small Python tool with a simple PySide interface that automates at least one concrete problem. The tool should make its input, rule, affected data, and verification clear. A Week 2 investigation may provide the starting problem.
+
+## Rebuild the exercise with your own assets
+
+For the file organizer, start with three dummy files, a rule such as “texture names start with `T_`,” and a dry run that prints each proposed source and destination. Include a duplicate destination and an unsupported extension. Report collisions before writes. Keep the scan and rule logic independent of the PySide window, then update the report from a button and display blocked items beside the successful checks.
+
+For the UV exercise, use two flat pieces of the same size with the same checker texture. Scale one UV shell to half its original width and height without changing the geometry. Its linear texel density halves. Compare the checker in Maya, record a reference and a target, then scale the target UVs about a deliberate pivot and measure again. Preserve unrelated shells and validate the result after Undo. This flat example isolates linear UV scale. Production metrics must also account for world-space area, texture resolution, UV sets and tool conventions.
+
+| Host | Start here |
+| --- | --- |
+| Ordinary Python | Run file and rule logic with temporary fixtures. Test duplicate destinations and empty input. |
+| `mayapy` | Use Maya’s bundled Python for modules that need Maya and initialize standalone Maya when the script needs it. |
+| Maya Script Editor | Use the active scene, selection and UI. Inspect what will change before applying the edit. |
 
 ## Resources
 

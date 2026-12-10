@@ -30,11 +30,11 @@ const statusLabels = {
       const contentStatus = contentStatusByWeek.get(week.number)!;
       const weekAssignments = assignments.filter(({ data }) => data.week === week.number);
       return (
-        <article class:list={['schedule-row', `accent-${chapter.color}`]} data-week={week.number} data-date={week.date}>
+        <article class:list={['schedule-row', `accent-${chapter.color}`]} id={`week-${week.slug}`} data-week={week.number} data-date={week.date}>
           <div class="schedule-week"><strong>W{String(week.number).padStart(2, '0')}</strong><time datetime={week.date}>{formatCourseDate(week.date)}</time></div>
           <div><p class="mobile-label">Topic</p><h2>{week.topic}</h2><p class="chapter-label">Ch. {chapter.number} · {chapter.shortTitle}{week.presenter ? ` · ${week.presenter}` : ''}</p></div>
           <div class="schedule-course-page"><p class="mobile-label">Course page & assignments</p><a class="text-link" href={withBase(`/weeks/${week.slug}/`, base)}>View week →</a><span class="status-label">{statusLabels[contentStatus]}</span>{weekAssignments.length > 0 && <AssignmentList assignments={weekAssignments} />}</div>
-          <div class="schedule-materials"><p class="mobile-label">Materials</p><MaterialsList materials={week.materials} /></div>
+          <div class="schedule-materials"><p class="mobile-label">Materials</p>{week.materials.length > 0 ? <MaterialsList materials={week.materials} /> : <span class="muted">See the week guide</span>}</div>
         </article>
       );
     })}
@@ -42,7 +42,7 @@ const statusLabels = {
       <div class="schedule-week"><strong>FIN</strong><time datetime={course.finals.date}>{formatCourseDate(course.finals.date)}</time></div>
       <div><p class="mobile-label">Topic</p><h2>{course.finals.topic}</h2><p class="chapter-label">Finals</p></div>
       <div><p class="mobile-label">Course page & assignments</p>{finalProjectAssignments.length > 0 ? <AssignmentList assignments={finalProjectAssignments} /> : <span class="muted">No final-project assignments published yet.</span>}</div>
-      <div><p class="mobile-label">Materials</p><span class="status-label">Canvas</span></div>
+      <div><p class="mobile-label">Materials</p><a class="text-link" href={withBase('/field-guide/#portfolio-handoff', base)}>Portfolio and handoff →</a></div>
     </article>
   </div>
 </BaseLayout>

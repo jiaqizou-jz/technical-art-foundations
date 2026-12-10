@@ -1,7 +1,7 @@
 ---
 week: 8
 contentStatus: available
-updatedAt: 2026-11-07
+updatedAt: 2026-12-10
 summary: Connect rendering stages, shader calculations, and material controls to visible results through controlled experiments.
 ---
 
@@ -51,6 +51,14 @@ Choose a small visual goal and change one operation you can explain. Save the st
 > **Predict → Change → Compare → Explain**
 >
 > Save a baseline and change one input at a time. Identify whether the change affects vertices, texture sampling, shading, or visibility. Preview intermediate masks to understand how the final effect is built.
+
+## Trace one calculation from input to pixel
+
+Start with a source color sampled at UV coordinates. Multiply by a tint and first use the neutral multiplier (1, 1, 1). Keep the sample and multiplier fixed as you compare GLSL, HLSL and Unreal’s Texture Sample → Multiply → material input. GLSL and HLSL express the same arithmetic here. The engine still controls texture decoding, material inputs, blend mode and lighting. Compare from the same camera and note whether the result is shown through Base Color or through an Unlit Emissive path.
+
+Build one change into the same material instance and save a baseline and a variant. Try a UV panner to move the sampled pattern, a texture-driven height interpretation, or a Gerstner-style geometry wave. A change to World Position Offset can move silhouettes. A panned surface pattern leaves the mesh silhouette fixed. Inspect the effect from a low angle and in motion.
+
+A Fresnel-style mask responds to the view angle. A physical rim light comes from scene lighting. Rotate the camera, then move the light with the camera fixed, to tell those mechanisms apart. Keep the two comparisons for the [Week 9 material study](/weeks/09/) or [Week 10 profiling](/weeks/10/).
 
 ## Resources
 

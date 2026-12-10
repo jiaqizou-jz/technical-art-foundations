@@ -41,6 +41,7 @@ const contentStatusByWeek = new Map((await getCollection('weeks')).map(({ data }
     <article class="feature-card quick-links">
       <p class="card-kicker">Quick links</p>
       <ul class="clean-list">
+        <li><a href={withBase('/field-guide/', base)}>After the course <span aria-hidden="true">→</span></a></li>
         <li><a href={withBase('/schedule/', base)}>Course schedule <span aria-hidden="true">→</span></a></li>
         <li><a href={withBase('/resources/', base)}>Software & resources <span aria-hidden="true">→</span></a></li>
         <li><a href={withBase('/policies/', base)}>Course policies <span aria-hidden="true">→</span></a></li>
@@ -95,8 +96,8 @@ const contentStatusByWeek = new Map((await getCollection('weeks')).map(({ data }
     } else if (todayKey > finalDate) {
       if (label) label.textContent = 'Course complete';
       if (title) title.textContent = 'Thanks for a great semester.';
-      if (summary) summary.textContent = 'Review the schedule and course resources any time.';
-      if (link) { link.textContent = 'Review schedule'; link.setAttribute('href', `${base}/schedule/`.replace(/\/+/g, '/')); }
+      if (summary) summary.textContent = 'Revisit the course workflows, download practice projects, and prepare your own handoff.';
+      if (link) { link.textContent = 'Open the course reference'; link.setAttribute('href', `${base}/field-guide/`.replace(/\/+/g, '/')); }
     } else {
       if (label) label.textContent = `This week · Week ${active.number}`;
       if (title) title.textContent = active.topic;

@@ -1,7 +1,7 @@
 ---
 week: 7
 contentStatus: available
-updatedAt: 2026-11-07
+updatedAt: 2026-12-10
 summary: Use Python inside Unreal, inspect Actors, components, and assets, and improve artist tools through visible state and peer review.
 ---
 
@@ -48,6 +48,14 @@ Review layout, action states, and feedback. In groups of three, rotate owner, te
 > **Inspect → Preview → Apply → Verify**
 >
 > Make the affected objects clear before changing data. Check the actual result, including objects that should remain unchanged. During peer review, observe without coaching and tie feedback to what happened.
+
+## Review an artist tool
+
+Start with a small editor task such as checking selected textures or renaming a known group of assets. Separate discovering the selection, reading data, deciding the action, and writing changes. Preview the actual asset paths and proposed changes. After Apply, re-query the affected assets and report changed, skipped and failed items. Run the tool twice to check that a second run leaves the intended state stable.
+
+During peer review, ask someone who has never used the tool to complete one task from its README. Observe where they pause or misread a control. Record the expected action, what the person actually did, and the effect on the task. Fix one consequential problem and repeat the same attempt. Useful checks include empty selection, a mixed selection, an unavailable dependency, and name collisions. Keep the class examples in their documented host. Unreal Python in this course automates the editor. A gameplay feature needs a runtime implementation.
+
+Download the [Week 7 classroom materials from Schedule](/schedule/#week-07) or use the repository to follow the numbered examples.
 
 ## Resources
 

@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { course } from '../data/course';
+import { withBase } from '../lib/site';
+
+const base = import.meta.env.BASE_URL;
+const paths = [
+  { title: 'Diagnose an asset or pipeline problem', weeks: [1, 2], description: 'Trace the asset from source to engine, isolate one cause and verify the repair after reimport.' },
+  { title: 'Build and review an artist tool', weeks: [3, 4, 7], description: 'Write a rule and a dry run, show the affected data, and observe someone using the tool.' },
+  { title: 'Debug spaces, transforms or deformation', weeks: [5, 6], description: 'Work a small numerical example, then check the transform chain and the surface in motion.' },
+  { title: 'Build and measure a rendering effect', weeks: [8, 9, 10], description: 'Translate a shader, make one controlled visual change and compare it under a representative workload.' },
+  { title: 'Create a procedural system and hand it off', weeks: [11, 12], description: 'Trace a generated point, expose meaningful art controls and test the package from a clean copy.' },
+];
+---
+
+<BaseLayout title="After the Course" description="Technical Art Foundations study paths, public project kits, and a reusable handoff worksheet.">
+  <PageHeader eyebrow="Fall 2026 reference" title="After the Course" description="Revisit a technique, download a practice project, or use the course’s testing and handoff methods on your own work.">
+    <div class="button-row"><a class="button" download href={withBase('/downloads/technical-art-field-notes.md', base)}>Download all 12 weeks as Markdown</a></div>
+  </PageHeader>
+
+  <section class="section-block reveal delay-1" aria-labelledby="workflows">
+    <div class="section-heading"><h2 id="workflows">Find a workflow</h2></div>
+    <div class="resource-grid">
+      {paths.map((path) => (
+        <article class="resource-card">
+          <div><h3>{path.title}</h3><p>{path.description}</p></div>
+          <ul class="clean-list">
+            {course.weeks.filter((week) => path.weeks.includes(week.number)).map((week) => (
+              <li><a class="text-link" href={withBase(`/weeks/${week.slug}/`, base)}>Week {week.number} · {week.topic}</a></li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-block prose reveal delay-2" aria-labelledby="study-materials">
+    <h2 id="study-materials">Study and practice materials</h2>
+    <p>These course materials are public and open without a Duke account. The exercise downloads list the engine versions and dependencies they were tested with.</p>
+    <ul>
+      <li><a href="https://github.com/anthonymonteagudo/maya-week05-math-visualizer">Week 5 Maya Math Visualizer</a> for vectors, spaces, rotations and a two-joint arm.</li>
+      <li><a href="https://github.com/anthonymonteagudo/Week07-Unreal-Tooling/tree/main/StudentMaterials">Week 7 student materials</a> for Unreal Python examples and tool peer review.</li>
+      <li><a href="https://anthonymonteagudo.github.io/Week08-Shaders/">Week 8 web classroom</a> with slides and examples in GLSL, HLSL and Unreal.</li>
+      <li><a href="https://github.com/anthonymonteagudo/Week09-Gallery/releases/tag/week09-gallery-2026-10-29-v2">Week 9 gallery release</a> with a project, slides and a cheat sheet.</li>
+      <li><a href="https://anthonymonteagudo.github.io/Week10-Profiling/">Week 10 student materials</a> with a profiling study guide, lab and project links.</li>
+      <li><a href="https://github.com/anthonymonteagudo/Week11-PCG/releases/tag/v1.0.4">Week 11 PCG release</a> with an offline slide reader, procedural environment examples and the trail lab.</li>
+    </ul>
+    <p>Materials labeled Canvas on the <a href={withBase('/schedule/', base)}>course schedule</a> require course access. Look for the public practice steps in the week pages and the <a href={withBase('/resources/', base)}>software and documentation links</a> when revisiting the material.</p>
+  </section>
+
+  <section class="section-block prose reveal delay-2" aria-labelledby="portfolio-handoff">
+    <h2 id="portfolio-handoff">Portfolio and handoff</h2>
+    <ol>
+      <li><strong>Define the task.</strong> Name the intended artist, technical constraint and smallest useful result. Describe how you will tell whether it works.</li>
+      <li><strong>Show the system.</strong> Follow one input through the rule, calculation or graph to an observable output. Explain a decision and the tradeoff it made.</li>
+      <li><strong>Show your evidence.</strong> Record one representative use and one boundary case. Include expected and actual results. For an A/B comparison, hold the setup constant and state what changed.</li>
+      <li><strong>Leave a working example.</strong> Pin the release or commit. List tested versions, dependencies and setup. Have someone open a fresh copy, follow the README and tell you where they get stuck.</li>
+      <li><strong>Credit the work.</strong> Identify your contribution, collaborators, reusable assets and code, references, and any AI assistance. Check licenses and permissions before making the project public.</li>
+    </ol>
+    <p><a class="button" download href={withBase('/downloads/technical-art-handoff-worksheet.md', base)}>Download the editable worksheet</a></p>
+    <p>See the <a href={withBase('/assignments/final-project-submission-and-peer-review/', base)}>archived final project brief</a> for the original course deliverables and rubric.</p>
+  </section>
+</BaseLayout>

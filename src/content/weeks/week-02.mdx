@@ -1,7 +1,7 @@
 ---
 week: 2
 contentStatus: available
-updatedAt: 2026-09-08
+updatedAt: 2026-12-10
 summary: Investigate assets, pipelines, and validation through evidence, diagnosis, action, and verification.
 ---
 
@@ -40,3 +40,17 @@ Use the walkthrough documents to investigate an exhibit. Record the evidence, di
 Create a small Technical Art Museum exhibit around a production problem. Make the asset or workflow understandable to another investigator, provide enough evidence to begin a diagnosis, and include a verification path instead of presenting an unsupported fix.
 
 The official prompts, rubrics, and submission destinations remain in Canvas. This wiki does not reproduce student work or private course activity.
+
+## Diagnose an asset at the handoff
+
+Use a duplicate prop and keep an unchanged baseline. Follow the editable source, the exported data, and the imported asset. Record units, pivot, material slots, texture interpretation, collision, and any settings an artist can change in the engine. After one deliberate source edit, reimport and check both the edited property and data that should survive.
+
+| Symptom | First comparison |
+| --- | --- |
+| The prop floats or snaps off grid | Compare the source origin, exported pivot, and pivot used in the level. Check units with a measured object. |
+| Light catches an unexpected seam | Inspect vertex normals and triangulation, then compare with the normal map disabled. Check the imported tangent and normal settings. |
+| An edge bleeds into a neighboring UV island at a distance | Compare the top mip with lower mips and inspect UV padding. A geometry LOD changes triangles. A texture mip changes texture resolution. |
+| A transparent card sorts strangely | Compare Masked and Translucent in the same view. Masked clips pixels at a threshold. Translucent blends layers and has different sorting and cost. |
+| The mesh looks correct but blocks a passage | View collision and test the actual player or trace channel. Compare the visual mesh with its collision representation. |
+
+Try the investigation on a simple cube, card, or doorway you make yourself. Record the symptom, hypothesis, single change, expected result and actual result. The [museum investigation brief](/assignments/lab-2-museum-investigation-document/) and [exhibit brief](/assignments/week-2-create-your-own-museum-exhibit/) show how the course used this evidence.

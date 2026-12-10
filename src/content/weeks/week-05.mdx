@@ -1,7 +1,7 @@
 ---
 week: 5
 contentStatus: available
-updatedAt: 2026-11-07
+updatedAt: 2026-12-10
 summary: Explore how vectors, coordinate spaces, transforms, and rotations support Technical Art through interactive Maya experiments.
 ---
 
@@ -39,3 +39,12 @@ Track local and world coordinates, compare transform order, and inspect parent-c
 > **Predict → Change → Observe → Explain**
 >
 > Change one input at a time. Identify the coordinate space and units, compare the result with your prediction, and explain what changed or stayed the same.
+
+## Worked examples to keep
+
+- **Direction and distance.** From S = (1, 2, 0) to E = (4, 6, 0), E − S = (3, 4, 0). Its length is 5 and its unit direction is (0.6, 0.8, 0). Coincident points give zero distance and no defined unit direction. A tool should handle that case.
+- **Closest point on a segment.** For point W and segment S to E, set d = E − S. Calculate t = dot(W − S, d) / dot(d, d), clamp t to 0–1 for a segment, then return S + t × d. If the segment has zero length, return S. Test a point beyond each end and a point in the middle.
+- **Space and order.** In a column-vector convention, a child’s world transform is the parent’s world transform times its local transform. To bring a world point back to parent space, use the inverse parent transform. Maya API conventions depend on how you represent and multiply the data. Test a translated point and a direction vector with known values. Points pick up translation. Directions do not.
+- **Rotation in motion.** Compare the start pose, midpoint, and end pose of an Euler interpolation and a spherical quaternion interpolation. Test a turn near a wraparound. Record the rotation order and the path you see.
+
+Apply the same dot-product reasoning to a [directional shader mask](/weeks/08/) or the [PCG slope test](/weeks/11/).

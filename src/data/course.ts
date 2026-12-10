@@ -1,7 +1,5 @@
 import type { CourseData } from '../types/course';
 
-const comingSoon = [{ label: 'Course materials', status: 'coming-soon' as const }];
-
 export const course: CourseData = {
   meta: {
     code: 'GAMEDSGN 590',
@@ -9,7 +7,7 @@ export const course: CourseData = {
     term: 'Fall 2026',
     startDate: '2026-09-03',
     endDate: '2026-12-04',
-    finalDate: '2026-12-10',
+    finalDate: '2026-12-03',
     meetingTime: 'Thursdays, 4:30–7:00 PM ET',
     location: 'Teer 106',
     instructionMode: 'In person',
@@ -169,7 +167,22 @@ export const course: CourseData = {
       chapter: 'tools-pipeline',
       topic: 'Applied Math II / Introduction to Technical Animation',
       presenter: 'Xicheng Wang',
-      materials: comingSoon,
+      materials: [
+        {
+          label: 'Maya Math Visualizer · Arm mode',
+          status: 'published',
+          kind: 'external',
+          href: 'https://github.com/anthonymonteagudo/maya-week05-math-visualizer',
+          type: 'starter-files',
+        },
+        {
+          label: 'Unreal Engine Animation Blueprints',
+          status: 'published',
+          kind: 'external',
+          href: 'https://dev.epicgames.com/documentation/en-us/unreal-engine/animation-blueprints-in-unreal-engine',
+          type: 'reading',
+        },
+      ],
       slug: '06',
     },
     {
@@ -247,6 +260,13 @@ export const course: CourseData = {
           href: 'https://github.com/anthonymonteagudo/Week08-Shaders/archive/refs/heads/main.zip',
           type: 'starter-files',
         },
+        {
+          label: 'Week 8 slides and speaker notes',
+          status: 'published',
+          kind: 'external',
+          href: 'https://anthonymonteagudo.github.io/Week08-Shaders/docs/slides/',
+          type: 'slides',
+        },
       ],
       slug: '08',
     },
@@ -284,6 +304,13 @@ export const course: CourseData = {
           href: 'https://github.com/anthonymonteagudo/Week09-Gallery/releases/download/week09-gallery-2026-10-29-v2/Week09-Gallery-Project.zip',
           type: 'starter-files',
         },
+        {
+          label: 'Week 9 slides and shader cheat sheet',
+          status: 'published',
+          kind: 'external',
+          href: 'https://github.com/anthonymonteagudo/Week09-Gallery/releases/tag/week09-gallery-2026-10-29-v2',
+          type: 'slides',
+        },
       ],
       slug: '09',
     },
@@ -320,6 +347,13 @@ export const course: CourseData = {
           href: 'https://github.com/anthonymonteagudo/Week10-Profiling/releases/tag/week10-ue57-comparison-demos-v2',
           type: 'starter-files',
         },
+        {
+          label: 'Week 10 student guide and walkthrough',
+          status: 'published',
+          kind: 'external',
+          href: 'https://anthonymonteagudo.github.io/Week10-Profiling/',
+          type: 'reading',
+        },
       ],
       slug: '10',
     },
@@ -328,7 +362,29 @@ export const course: CourseData = {
       date: '2026-11-12',
       chapter: 'production',
       topic: 'Procedural Content Generation and Scalability',
-      materials: comingSoon,
+      materials: [
+        {
+          label: 'Week 11 student kit and release notes',
+          status: 'published',
+          kind: 'external',
+          href: 'https://github.com/anthonymonteagudo/Week11-PCG/releases/tag/v1.0.4',
+          type: 'starter-files',
+        },
+        {
+          label: 'Public slide reader source',
+          status: 'published',
+          kind: 'external',
+          href: 'https://github.com/anthonymonteagudo/Week11-PCG/tree/main/Slides',
+          type: 'slides',
+        },
+        {
+          label: 'Epic PCG documentation',
+          status: 'published',
+          kind: 'external',
+          href: 'https://dev.epicgames.com/documentation/en-us/unreal-engine/procedural-content-generation-framework-in-unreal-engine',
+          type: 'reading',
+        },
+      ],
       slug: '11',
     },
     {
@@ -337,12 +393,12 @@ export const course: CourseData = {
       chapter: 'production',
       topic: 'Production Systems and Maintainability',
       presenter: 'Xicheng Wang',
-      materials: comingSoon,
+      materials: [],
       slug: '12',
     },
   ],
   finals: {
-    date: '2026-12-10',
+    date: '2026-12-03',
     topic: 'Final Project Presentations',
   },
   staff: [

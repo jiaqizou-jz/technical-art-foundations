@@ -1,10 +1,29 @@
 ---
 week: 12
-contentStatus: not-published
-updatedAt: 2026-11-07
-summary: Conclude the course with the topic of production systems and maintainability at team scale.
+contentStatus: partial
+updatedAt: 2026-12-10
+summary: Make a production workflow usable by the next person by packaging a small example, documenting dependencies, and testing the handoff from a clean copy.
 ---
 
-## Production Systems and Maintainability
+## Production systems and maintainability
 
-Materials for this week have not been published in Canvas.
+A useful handoff lets another person open the same version, run a representative task, diagnose common failures and continue the work. Identify the owner of each source file or graph. Record what the project generates, what another system owns and what needs to persist when inputs change.
+
+| For the next person | What they need |
+| --- | --- |
+| Artist | Starting asset or map, task steps, editable controls, expected result and recovery steps |
+| Technical artist | Source entry point, required versions and plugins, data and naming contracts, test fixtures and known limits |
+| Producer or reviewer | The production problem, measurable success criteria, current scope, and the tradeoffs behind a decision |
+
+## Test a handoff
+
+1. Package a small example with a stable revision or release. List engine and tool versions, dependencies, licenses, installation steps and the exact starting point.
+2. Extract or clone into a new folder. Have someone use the README to produce the main result. Observe where help is needed and correct the missing instructions or dependencies.
+3. Try a realistic bad input and repeat the successful workflow after a reset or reimport. Record expected and actual results. Keep the project in a usable state if a step fails.
+4. Capture the result and one meaningful comparison for the breakdown. Name the boundary of the test so a future user knows what remains to check.
+
+## Review the handoff from three perspectives
+
+Ask an artist to attempt the workflow, a technical peer to trace one decision and a production peer to identify what the approach saves or makes more reliable. Record one observed success, one failure or uncertainty, and the change you would test next. Use a meaningful test to decide whether refactoring, documentation or a new feature would help most.
+
+Use the [portfolio and handoff guide](/field-guide/#portfolio-handoff) and its editable worksheet for future work. The [archived final project brief](/assignments/final-project-submission-and-peer-review/) records how this course asked students to deliver and explain a project.

@@ -38,7 +38,7 @@ const assignments = (await getCollection('assignments'))
   <div class="week-detail-grid reveal delay-2">
     <article class="prose"><Content components={mdxComponents} /></article>
     <aside class="week-aside">
-      <div class="sticky-card"><p class="eyebrow">Materials</p><MaterialsList materials={week.materials} /></div>
+      {week.materials.length > 0 && <div class="sticky-card"><p class="eyebrow">Materials</p><MaterialsList materials={week.materials} /></div>}
       <div class="sticky-card">
         <p class="eyebrow">Assignments</p>
         {assignments.length > 0
