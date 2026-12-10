@@ -1,0 +1,35 @@
+<div>
+<h2>
+<strong>  Week 10: Profiling, Performance &amp; Optimization</strong>
+</h2>
+<p>Explore how <strong>profiling and controlled experiments guide optimization decisions</strong>. Investigate the cost of geometry, materials, textures, lighting, and effects, then test one focused change in an Unreal environment. Evaluate both performance and visual quality.</p>
+<h3><strong> Slides &amp; Class Materials</strong></h3>
+<ul>
+<li><a href="https://github.com/anthonymonteagudo/Week10-Profiling/releases/download/week10-teaching-materials-v2/Week10-Teaching-Kit.zip"><strong>Download Week 10 Teaching Kit (.zip)</strong></a> — Slide deck, lab worksheet, setup instructions, study guide, and visual references.</li>
+<li><a href="https://github.com/anthonymonteagudo/Week10-Profiling"><strong>GitHub: Week 10 Profiling</strong></a> — Course materials, instructions, and updates.</li>
+<li><a href="https://github.com/anthonymonteagudo/Week10-Profiling/releases/tag/week10-ue57-optimization-lab-v4"><strong>Download the UE 5.7 Optimization Lab</strong></a> — Starter project and tools; obtain the free Fab environment separately using the setup instructions.</li>
+<li><a href="https://github.com/anthonymonteagudo/Week10-Profiling/releases/tag/week10-ue57-comparison-demos-v2"><strong>Material, Debris &amp; Niagara Comparison Projects</strong></a> — Supporting instructor-led demonstrations.</li>
+</ul>
+<p>Extract the teaching kit and open <strong>START-HERE.html</strong>. Follow the included setup instructions before opening the lab. The teaching kit and Unreal projects are separate downloads.</p>
+<h3><strong> Learning Objectives</strong></h3>
+<ul>
+<li>Relate frame time to a target frame rate and distinguish CPU and GPU timing leads.</li>
+<li>Use profiling tools to investigate a suspected bottleneck.</li>
+<li>Explain how asset representations and rendering choices affect cost and quality.</li>
+<li>Design a controlled before-and-after comparison with repeatable conditions.</li>
+<li>Support an optimization decision with measurements, visual checks, and stated limitations.</li>
+</ul>
+<h3><strong> Getting Started</strong></h3>
+<p>Open the furnished lounge lab using the supplied setup instructions. Create a working copy of <strong>Lounge_Unoptimized</strong> and preserve the reference maps. Choose a repeatable camera view or route, let loading and shader compilation settle, and record a baseline before changing anything.</p>
+<h3><strong> In-Class Activities</strong></h3>
+<p><strong>Profiling Walkthrough</strong><br/>
+    Use <code>stat unit</code>, GPU statistics, and Unreal Insights to investigate where time is spent. Distinguish timing evidence from resource counts and diagnostic visualizations.</p>
+<p><strong>Optimization Examples</strong><br/>
+    Examine geometry and visibility, textures and materials, lighting and shadows, and particle effects. Discuss what each change saves, what it costs, and when it is appropriate.</p>
+<p><strong>Controlled Comparison Lab</strong><br/>
+    Predict the effect of one reversible change, measure it against the baseline, and check the result from two views. Record test conditions, repeated timings, visual differences, and whether the evidence supports keeping the change.</p>
+<div>
+<p><strong>Predict → Measure → Change → Compare</strong></p>
+<p>Keep hardware, resolution, quality settings, camera, and workload consistent. Repeat the unchanged baseline to understand normal variation, and disable diagnostic overlays before timing. A smaller asset or lower counter does not automatically mean a faster frame. An inconclusive result is valid when you explain what the evidence shows.</p>
+</div>
+</div>

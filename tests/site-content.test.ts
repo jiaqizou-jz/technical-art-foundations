@@ -3,6 +3,7 @@ import { access, readFile, readdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { course } from '../src/data/course';
+import { canvas } from '../src/data/canvas';
 
 const root = resolve(import.meta.dirname, '..');
 const weeksDirectory = resolve(root, 'src/content/weeks');
@@ -26,18 +27,9 @@ const readWeekFrontmatter = async (filename: string) => {
 };
 
 describe('new public course content', () => {
-  it('includes a policies page grounded in the syllabus', async () => {
-    const source = await readFile(resolve(root, 'src/pages/policies.astro'), 'utf8');
-    for (const phrase of [
-      'Attendance & Participation',
-      'Collaboration & Attribution',
-      'Academic Integrity',
-      'Generative AI',
-      'Accessibility',
-      'Student Support',
-    ]) {
-      expect(source).toContain(phrase);
-    }
+  it('carries the published syllabus page and original syllabus document', () => {
+    expect(canvas.syllabusHtml).toContain('View Technical Art Fall 2026 Syllabus');
+    expect(canvas.syllabusHtml).toMatch(/https:\/\/canvas\.duke\.edu\/courses\/87130\/files\/\d+/);
   });
 
   it('publishes useful static teaching sections for every released week', async () => {
@@ -110,15 +102,11 @@ describe('new public course content', () => {
     expect(await readWeek(12)).toContain('Test a handoff');
   });
 
-  it('uses the Canvas Week 1 slides without local PDF or thumbnail links', async () => {
-    const [weekOne, labOne] = await Promise.all([
-      readWeek(1),
-      readFile(resolve(root, 'src/content/assignments/lab-1-think-like-a-technical-artist.mdx'), 'utf8'),
-    ]);
-
-    expect(weekOne).not.toContain(weekOneSlides);
-    expect(labOne).toContain(weekOneSlides);
-    expect(labOne).not.toContain('/materials/week-01-intro-to-tech-art');
+  it('links original slides and newly posted PDFs without mirroring course files', () => {
+    expect(canvas.modules.find((module) => module.week === 1)?.slides[0].url).toBe(weekOneSlides);
+    expect(canvas.modules.find((module) => module.week === 4)?.slides[0].url).toContain('/files/5761118');
+    expect(canvas.modules.find((module) => module.week === 6)?.slides[0].url).toContain('/files/5761119');
+    expect(canvas.modules.find((module) => module.week === 12)?.slides[0].url).toContain('/files/5838012');
   });
 
   it('publishes exactly one content entry for each week', async () => {
@@ -151,42 +139,23 @@ describe('new public course content', () => {
     });
   });
 
-  it('filters unpublished assignments before rendering week assignment links', async () => {
-    const source = await readFile(resolve(root, 'src/pages/weeks/[slug].astro'), 'utf8');
-    const publishedFilter = '.filter(({ data }) => data.published && data.week === week.number)';
-    const staticPaths = source.slice(source.indexOf('export async function getStaticPaths'), source.indexOf('const { entry, week }'));
-
-    expect(source).toContain("getCollection('weeks')");
-    expect(source).toContain("getCollection('assignments')");
-    expect(staticPaths).not.toContain('published');
-    expect(source).toContain(publishedFilter);
-    expect(source).toContain('<AssignmentList');
-    expect(source).toContain('<WeekPager');
-    expect(source).toContain('<Content components={mdxComponents} />');
-    expect(source.indexOf(publishedFilter)).toBeLessThan(source.indexOf('<AssignmentList'));
+  it('uses the 14 published modules in order and preserves repeated module items', () => {
+    expect(canvas.modules.map(({ slug }) => slug)).toEqual([
+      'begin-here', ...Array.from({ length: 12 }, (_, index) => `week-${String(index + 1).padStart(2, '0')}`), 'final-project',
+    ]);
+    const weekTwo = canvas.modules.find((module) => module.week === 2)!;
+    expect(weekTwo.items.filter(({ title }) => title === 'Museum Walkthrough Documents').map(({ id }) => id)).toEqual(['997793', '1009012']);
+    expect(canvas.modules.flatMap(({ items }) => items)).toHaveLength(33);
+    expect(JSON.stringify(canvas)).not.toContain('Lab 1 - Instructor Outline');
   });
 
-  it('links all weeks and displays collection-backed states across course maps', async () => {
-    const [overview, schedule, topics, weekCard] = await Promise.all([
-      readFile(resolve(root, 'src/pages/index.astro'), 'utf8'),
-      readFile(resolve(root, 'src/pages/schedule.astro'), 'utf8'),
-      readFile(resolve(root, 'src/pages/topics.astro'), 'utf8'),
-      readFile(resolve(root, 'src/components/WeekCard.astro'), 'utf8'),
-    ]);
-
-    for (const source of [overview, schedule, topics]) {
-      expect(source).toContain("getCollection('weeks')");
-      expect(source).toContain('contentStatus');
-      expect(source).not.toContain('linkedWeeks');
+  it('links every mirrored Canvas page to a known module and its original URL', () => {
+    expect(canvas.pages).toHaveLength(16);
+    for (const page of canvas.pages) {
+      expect(canvas.modules.some(({ slug }) => slug === page.module)).toBe(true);
+      expect(page.url).toMatch(/^https:\/\/canvas\.duke\.edu\/courses\/87130\//);
+      expect(page.html.trim()).not.toBe('');
     }
-
-    expect(overview).not.toContain('course.weeks.slice');
-    expect(schedule).toContain('course.weeks.map');
-    expect(topics).toContain('weeks.map');
-    expect(weekCard).toContain('Available');
-    expect(weekCard).toContain('Partial');
-    expect(weekCard).toContain('Not published');
-    expect(weekCard).toContain('/weeks/${week.slug}/');
   });
 
   it('uses shared material and pager components without stale Week 1 sidebar copy', async () => {
@@ -204,32 +173,18 @@ describe('new public course content', () => {
     expect(sources[2]).toContain('week + 1');
   });
 
-  it('stacks narrow Schedule material links without changing Week material lists', async () => {
-    const [schedule, styles, weekPage] = await Promise.all([
-      readFile(resolve(root, 'src/pages/schedule.astro'), 'utf8'),
-      readFile(resolve(root, 'src/styles/global.css'), 'utf8'),
-      readFile(resolve(root, 'src/pages/weeks/[slug].astro'), 'utf8'),
-    ]);
-
-    expect(schedule).toContain('<div class="schedule-materials">');
-    expect(styles).toMatch(/\.schedule-materials \.materials-list li\s*{[^}]*flex-direction:\s*column;/s);
-    expect(styles).toMatch(/grid-template-columns:\s*7rem minmax\(15rem, 1\.4fr\) minmax\(15rem, 1fr\) minmax\(10\.5rem, \.8fr\);/);
-    expect(weekPage).not.toContain('schedule-materials');
-    expect(weekPage).toContain('<MaterialsList materials={week.materials} />');
+  it('links course-only resources and discussions back to Duke Canvas', () => {
+    const classHelp = canvas.modules[0].items.find((item) => item.kind === 'Discussion')!;
+    expect(classHelp.page).toBeUndefined();
+    expect(classHelp.url).toContain('/modules/items/989313');
+    const answerKey = canvas.modules.find((module) => module.week === 1)!.items.find(({ title }) => title === 'Lab 1 Answer Key')!;
+    expect(answerKey.page).toBeUndefined();
+    expect(answerKey.url).toContain('/modules/items/989316');
   });
 
-  it('verifies all twelve built week routes after the build', async () => {
-    const source = await readFile(resolve(root, 'scripts/verify-build.mjs'), 'utf8');
-
-    expect(source).toContain('expectedWeekStatuses');
-    expect(source).toContain('Array.from({ length: 12 }');
-    expect(source).toContain('rel="prev"');
-    expect(source).toContain('rel="next"');
-    expect(source).toContain('Download Week 1 slides');
-    expect(source).toContain(weekOneSlides);
-    expect(source).toContain('local Week 1 materials');
-    expect(source).toContain('materialHrefs');
-    expect(source).toContain('/resources/#python-automation');
+  it('uses Canvas content for the overview and source-linked board for course resources', () => {
+    expect(canvas.homeHtml).toContain('Welcome to Technical Art');
+    expect(canvas.pages.map(({ slug }) => slug)).toEqual(expect.arrayContaining(['week-1-overview', 'week-4-overview', 'week-6-overview', 'week-12-overview', 'pcg-resources']));
   });
 
   it('anchors every resource category for direct weekly links', async () => {

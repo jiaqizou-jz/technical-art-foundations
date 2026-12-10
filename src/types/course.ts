@@ -87,23 +87,8 @@ export interface ResourceLink {
   availability: 'public' | 'enrolled';
 }
 
-export interface GradingCategory {
-  title: string;
-  weight: number;
-  timing?: string;
-  description: string;
-}
-
-export interface FinalProjectPhase {
-  phase: string;
-  timing: string;
-  weight: number;
-  purpose: string;
-}
-
 export interface CourseData {
   meta: CourseMeta;
-  learningGoals: string[];
   chapters: CourseChapter[];
   weeks: WeekRecord[];
   finals: {
@@ -112,6 +97,4 @@ export interface CourseData {
   };
   staff: StaffMember[];
   resources: ResourceLink[];
-  gradingCategories: GradingCategory[];
-  finalProject: FinalProjectPhase[];
 }

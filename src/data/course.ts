@@ -1,4 +1,11 @@
 import type { CourseData } from '../types/course';
+import { canvas } from './canvas';
+
+const weekTopic = (week: number) => {
+  const module = canvas.modules.find((entry) => entry.week === week);
+  if (!module) throw new Error(`Missing Canvas module for Week ${week}`);
+  return module.title.replace(/^Week \d+ - /, '');
+};
 
 export const course: CourseData = {
   meta: {
@@ -18,13 +25,6 @@ export const course: CourseData = {
       { label: 'Discord', availability: 'enrolled' },
     ],
   },
-  learningGoals: [
-    'Diagnose production problems through constraints, systems, leverage, and throughput.',
-    'Build reusable, artist-facing tools that connect content-creation applications and game engines.',
-    'Apply technical-art principles to animation, shaders, rendering, and procedural content.',
-    'Evaluate quality, performance, and production cost using profiling and controlled experiments.',
-    'Deliver maintainable solutions through testing, documentation, and clear communication.',
-  ],
   chapters: [
     {
       id: 'introduction',
@@ -64,94 +64,41 @@ export const course: CourseData = {
       number: 1,
       date: '2026-09-03',
       chapter: 'introduction',
-      topic: 'Technical Art Foundations',
-      materials: [
-        {
-          label: 'Week 1 slides',
-          status: 'published',
-          kind: 'canvas',
-          href: 'https://canvas.duke.edu/courses/87130/files/5370548?wrap=1',
-          type: 'slides',
-        },
-      ],
+      topic: weekTopic(1),
+      materials: [],
       slug: '01',
     },
     {
       number: 2,
       date: '2026-09-10',
       chapter: 'introduction',
-      topic: 'Assets, Pipelines & Validation',
-      materials: [
-        {
-          label: 'Technical Art Museum walkthrough documents',
-          status: 'published',
-          kind: 'canvas',
-          href: 'https://canvas.duke.edu/courses/87130/files/folder/Tech%20Art%20Museum%20Walkthrough%20Documents',
-          type: 'reading',
-        },
-      ],
+      topic: weekTopic(2),
+      materials: [],
       slug: '02',
     },
     {
       number: 3,
       date: '2026-09-17',
       chapter: 'tools-pipeline',
-      topic: 'Python & Automation Fundamentals',
-      materials: [
-        {
-          label: 'Week 3 slides',
-          status: 'published',
-          kind: 'canvas',
-          href: 'https://canvas.duke.edu/courses/87130/files/5463221?wrap=1',
-          type: 'slides',
-        },
-      ],
+      topic: weekTopic(3),
+      materials: [],
       slug: '03',
     },
     {
       number: 4,
       date: '2026-09-24',
       chapter: 'tools-pipeline',
-      topic: 'Editor Tool Development',
+      topic: weekTopic(4),
       presenter: 'Xicheng Wang',
-      materials: [
-        {
-          label: 'Supplementary Maya USD video',
-          status: 'published',
-          kind: 'canvas',
-          href: 'https://canvas.duke.edu/courses/87130/files/5507556?wrap=1',
-          type: 'video',
-        },
-        {
-          label: 'USD loader starter script',
-          status: 'published',
-          kind: 'canvas',
-          href: 'https://canvas.duke.edu/courses/87130/files/5493618?wrap=1',
-          type: 'starter-files',
-        },
-        {
-          label: 'UFE cheat sheet',
-          status: 'published',
-          kind: 'canvas',
-          href: 'https://canvas.duke.edu/courses/87130/files/5493684?wrap=1',
-          type: 'starter-files',
-        },
-      ],
+      materials: [],
       slug: '04',
     },
     {
       number: 5,
       date: '2026-10-01',
       chapter: 'tools-pipeline',
-      topic: 'Applied Math I',
+      topic: weekTopic(5),
       materials: [
-        {
-          label: 'Week 5 slides',
-          status: 'published',
-          kind: 'canvas',
-          href: 'https://canvas.duke.edu/courses/87130/files/5726367?wrap=1',
-          type: 'slides',
-        },
         {
           label: 'Maya Math Visualizer repository',
           status: 'published',
@@ -165,7 +112,7 @@ export const course: CourseData = {
       number: 6,
       date: '2026-10-08',
       chapter: 'tools-pipeline',
-      topic: 'Applied Math II / Introduction to Technical Animation',
+      topic: weekTopic(6),
       presenter: 'Xicheng Wang',
       materials: [
         {
@@ -189,22 +136,8 @@ export const course: CourseData = {
       number: 7,
       date: '2026-10-15',
       chapter: 'tools-pipeline',
-      topic: 'Python in Unreal & Tool Review',
+      topic: weekTopic(7),
       materials: [
-        {
-          label: 'Week 7 slides',
-          status: 'published',
-          kind: 'canvas',
-          href: 'https://canvas.duke.edu/courses/87130/files/5726356?wrap=1',
-          type: 'slides',
-        },
-        {
-          label: 'Teaching-assistant presentation',
-          status: 'published',
-          kind: 'canvas',
-          href: 'https://canvas.duke.edu/courses/87130/files/5726365?wrap=1',
-          type: 'slides',
-        },
         {
           label: 'Week 7 Unreal Tooling repository',
           status: 'published',
@@ -225,22 +158,8 @@ export const course: CourseData = {
       number: 8,
       date: '2026-10-22',
       chapter: 'rendering',
-      topic: 'Rendering & Shaders',
+      topic: weekTopic(8),
       materials: [
-        {
-          label: 'Week 8 slides',
-          status: 'published',
-          kind: 'canvas',
-          href: 'https://canvas.duke.edu/courses/87130/files/5726351?wrap=1',
-          type: 'slides',
-        },
-        {
-          label: 'Ned’s guest slides: Rasterization',
-          status: 'published',
-          kind: 'canvas',
-          href: 'https://canvas.duke.edu/courses/87130/files/5726674?wrap=1',
-          type: 'slides',
-        },
         {
           label: 'Week 8 Shaders repository',
           status: 'published',
@@ -274,23 +193,9 @@ export const course: CourseData = {
       number: 9,
       date: '2026-10-29',
       chapter: 'rendering',
-      topic: 'Advanced Shaders & Material Systems',
+      topic: weekTopic(9),
       presenter: 'Luke Schloemer and Laura Reyes',
       materials: [
-        {
-          label: 'Week 9 slides',
-          status: 'published',
-          kind: 'canvas',
-          href: 'https://canvas.duke.edu/courses/87130/files/5726362?wrap=1',
-          type: 'slides',
-        },
-        {
-          label: 'Undead Labs guest deck',
-          status: 'published',
-          kind: 'canvas',
-          href: 'https://canvas.duke.edu/courses/87130/files/5726359?wrap=1',
-          type: 'slides',
-        },
         {
           label: 'Week 9 Gallery repository',
           status: 'published',
@@ -318,7 +223,7 @@ export const course: CourseData = {
       number: 10,
       date: '2026-11-05',
       chapter: 'rendering',
-      topic: 'Profiling, Performance & Optimization',
+      topic: weekTopic(10),
       materials: [
         {
           label: 'Week 10 Profiling repository',
@@ -361,7 +266,7 @@ export const course: CourseData = {
       number: 11,
       date: '2026-11-12',
       chapter: 'production',
-      topic: 'Procedural Content Generation and Scalability',
+      topic: weekTopic(11),
       materials: [
         {
           label: 'Week 11 student kit and release notes',
@@ -391,7 +296,7 @@ export const course: CourseData = {
       number: 12,
       date: '2026-11-19',
       chapter: 'production',
-      topic: 'Production Systems and Maintainability',
+      topic: weekTopic(12),
       presenter: 'Xicheng Wang',
       materials: [],
       slug: '12',
@@ -500,22 +405,5 @@ export const course: CourseData = {
 
     { label: 'Canvas', category: 'course-link', kind: 'canvas', description: 'Official prompts, rubrics, submissions, modules, and recordings.', availability: 'enrolled', href: 'https://canvas.duke.edu/courses/87130/modules' },
     { label: 'Discord', category: 'course-link', kind: 'external', description: 'Use the individual staff usernames listed on Staff & Hours until the course server link is published.', availability: 'enrolled' },
-  ],
-  gradingCategories: [
-    { title: 'Art Pipeline Documentation and Improvement Proposal', weight: 5, description: 'Document a production workflow and propose a focused improvement.' },
-    { title: 'Midterm Project: Technical Art Tool', weight: 20, description: 'Build an artist-facing tool through three progressive milestones.' },
-    { title: 'Rendering Investigation', weight: 15, description: 'Investigate rendering, materials, and performance through controlled experiments.' },
-    { title: 'Final Technical Art Project', weight: 40, description: 'Deliver and communicate a maintainable solution to a production problem.' },
-    { title: 'Professionalism, Attendance, and Studio Practice', weight: 10, description: 'Contribute responsibly to the shared studio environment.' },
-    { title: 'Reflection Journal', weight: 5, description: 'Record observations, evidence, decisions, and learning.' },
-    { title: 'Post-Assessment', weight: 5, description: 'Reflect on technical-art growth across the term.' },
-  ],
-  finalProject: [
-    { phase: 'Proposal', timing: 'Week 9', weight: 5, purpose: 'Define the production problem, goals, scope, and constraints.' },
-    { phase: 'Proof of Concept + Scope Lock', timing: 'Week 10', weight: 5, purpose: 'Prove feasibility, identify risks, and lock scope.' },
-    { phase: 'Project Draft', timing: 'Week 11', weight: 5, purpose: 'Develop a functional draft and document the process.' },
-    { phase: 'Peer Review', timing: 'Week 11', weight: 5, purpose: 'Gather feedback and identify final revisions.' },
-    { phase: 'Final Project + Portfolio Breakdown', timing: 'Week 12', weight: 12, purpose: 'Deliver and document the completed Technical Art solution.' },
-    { phase: 'Final Presentation', timing: 'Week 12', weight: 8, purpose: 'Communicate the problem, approach, results, and lessons learned.' },
   ],
 };

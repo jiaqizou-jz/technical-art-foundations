@@ -3,60 +3,27 @@ import { getCollection } from 'astro:content';
 import AssignmentList from '../components/AssignmentList.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
-import { course } from '../data/course';
-import { withBase } from '../lib/site';
+import { canvas, canvasCourse } from '../data/canvas';
 
-const groups = [
-  { id: 'assignments', title: 'Assignments' },
-  { id: 'journals', title: 'Journals' },
-  { id: 'midterm', title: 'Midterm' },
-  { id: 'rendering', title: 'Rendering' },
-  { id: 'final-project', title: 'Final Project' },
-] as const;
-const assignments = (await getCollection('assignments'))
-  .filter(({ data }) => data.published);
+const assignments = await getCollection('assignments');
+const byId = new Map(assignments.filter(({ data }) => data.published).map((entry) => [entry.id, entry]));
 ---
 
-<BaseLayout title="Assignments" description="Public assignment overview and final project milestones for Technical Art Foundations.">
-  <PageHeader eyebrow="Assessment" title="Assignments" description="Find complete assignment instructions, requirements, and rubrics here. Use Canvas to submit your work." />
+<BaseLayout title="Assignments" description="The published Canvas assignment list, instructions, rubrics, dates, and points.">
+  <PageHeader eyebrow="Fall 2026" title="Assignments" description="Browse the published assignments in Canvas order and open each item for its instructions, due date, points, and rubric.">
+    <div class="button-row"><a class="button secondary" href={`${canvasCourse}/assignments`}>Open Canvas assignments ↗</a></div>
+  </PageHeader>
 
-  <p><a class="text-link" href={withBase('/field-guide/#portfolio-handoff', import.meta.env.BASE_URL)}>Reuse the project handoff worksheet →</a></p>
+  <nav class="canvas-jump" aria-label="Jump to assignment group">
+    {canvas.assignmentGroups.map((group) => <a href={`#${group.id}`}>{group.title}</a>)}
+  </nav>
 
-  <section class="section-block reveal delay-1">
-    <div class="section-heading"><div><p class="eyebrow">Grade distribution</p><h2>Work that follows production practice.</h2></div><span class="total-badge">100%</span></div>
-    <div class="assignment-grid">
-      {course.gradingCategories.map((assignment) => (
-        <article class="assignment-card"><strong>{assignment.weight}%</strong><div><h3>{assignment.title}</h3><p>{assignment.description}</p></div></article>
-      ))}
-    </div>
-  </section>
-
-  <section class="section-block reveal delay-2">
-    <div class="section-heading"><div><p class="eyebrow">40% of course grade</p><h2>Final project structure</h2></div></div>
-    <div class="phase-list">
-      {course.finalProject.map((phase, index) => (
-        <article class="phase-row"><span class="phase-index">{String(index + 1).padStart(2, '0')}</span><div><p class="phase-meta">{phase.timing} · {phase.weight}%</p><h3>{phase.phase}</h3><p>{phase.purpose}</p></div></article>
-      ))}
-    </div>
-  </section>
-
-  <section class="section-block reveal delay-3">
-    <div class="section-heading"><div><p class="eyebrow">Course work</p><h2>Prompts, rubrics, and evaluation guidance.</h2></div></div>
-    <div class="assignment-groups">
-      {groups.map((group) => {
-        const entries = assignments.filter(({ data }) => data.group === group.id);
-        return (
-          <section id={group.id} class="assignment-group">
-            <h3>{group.title}</h3>
-            {entries.length > 0
-              ? <AssignmentList assignments={entries} />
-              : <p class="small-note">No published entries yet.</p>}
-          </section>
-        );
-      })}
-    </div>
-  </section>
-
-  <aside class="notice-card reveal delay-3"><p class="eyebrow">Official submission system</p><h2>Canvas is the submission destination.</h2><p>Use this wiki to read the full course-authored instructions and requirements. Follow each assignment’s Canvas link when you are ready to submit.</p></aside>
+  <div class="canvas-modules">
+    {canvas.assignmentGroups.map((group) => (
+      <section class="canvas-module" id={group.id} data-canvas-assignment-group={group.id}>
+        <h2>{group.title} <small>{group.weight}% of course grade</small></h2>
+        <AssignmentList assignments={group.assignments.map((id) => byId.get(id)!)} />
+      </section>
+    ))}
+  </div>
 </BaseLayout>
-

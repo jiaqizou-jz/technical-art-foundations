@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { course } from '../src/data/course';
+import { canvas } from '../src/data/canvas';
 import { validateCourseData } from '../src/lib/course-validation';
 import { withBase } from '../src/lib/site';
 
@@ -10,24 +11,11 @@ describe('course data', () => {
     expect(new Set(course.weeks.map((week) => week.number)).size).toBe(12);
   });
 
-  it('records authoritative weekly topics and direct material links', () => {
-    const expected = new Map<number, [string, string[]]>([
-      [1, ['Technical Art Foundations', ['https://canvas.duke.edu/courses/87130/files/5370548?wrap=1']]],
-      [2, ['Assets, Pipelines & Validation', ['https://canvas.duke.edu/courses/87130/files/folder/Tech%20Art%20Museum%20Walkthrough%20Documents']]],
-      [3, ['Python & Automation Fundamentals', ['https://canvas.duke.edu/courses/87130/files/5463221?wrap=1']]],
-      [4, ['Editor Tool Development', ['https://canvas.duke.edu/courses/87130/files/5507556?wrap=1', 'https://canvas.duke.edu/courses/87130/files/5493618?wrap=1', 'https://canvas.duke.edu/courses/87130/files/5493684?wrap=1']]],
-      [5, ['Applied Math I', ['https://canvas.duke.edu/courses/87130/files/5726367?wrap=1', 'https://github.com/anthonymonteagudo/maya-week05-math-visualizer']]],
-      [6, ['Applied Math II / Introduction to Technical Animation', []]],
-      [7, ['Python in Unreal & Tool Review', ['https://canvas.duke.edu/courses/87130/files/5726356?wrap=1', 'https://canvas.duke.edu/courses/87130/files/5726365?wrap=1', 'https://github.com/anthonymonteagudo/Week07-Unreal-Tooling', 'https://github.com/anthonymonteagudo/Week07-Unreal-Tooling/raw/refs/heads/main/Releases/Week07_Classroom.zip']]],
-      [8, ['Rendering & Shaders', ['https://canvas.duke.edu/courses/87130/files/5726351?wrap=1', 'https://canvas.duke.edu/courses/87130/files/5726674?wrap=1', 'https://github.com/anthonymonteagudo/Week08-Shaders', 'https://anthonymonteagudo.github.io/Week08-Shaders/', 'https://github.com/anthonymonteagudo/Week08-Shaders/archive/refs/heads/main.zip']]],
-      [9, ['Advanced Shaders & Material Systems', ['https://canvas.duke.edu/courses/87130/files/5726362?wrap=1', 'https://canvas.duke.edu/courses/87130/files/5726359?wrap=1', 'https://github.com/anthonymonteagudo/Week09-Gallery', 'https://github.com/anthonymonteagudo/Week09-Gallery/releases/download/week09-gallery-2026-10-29-v2/Week09-Gallery-Project.zip']]],
-      [10, ['Profiling, Performance & Optimization', ['https://github.com/anthonymonteagudo/Week10-Profiling', 'https://github.com/anthonymonteagudo/Week10-Profiling/releases/download/week10-teaching-materials-v2/Week10-Teaching-Kit.zip', 'https://github.com/anthonymonteagudo/Week10-Profiling/releases/tag/week10-ue57-optimization-lab-v4', 'https://github.com/anthonymonteagudo/Week10-Profiling/releases/tag/week10-ue57-comparison-demos-v2']]],
-    ]);
-
-    for (const [number, [topic, hrefs]] of expected) {
-      const week = course.weeks.find((week) => week.number === number)!;
-      expect(week.topic).toBe(topic);
-      expect(week.materials.flatMap(({ href }) => href ?? [])).toEqual(expect.arrayContaining(hrefs));
+  it('uses the Canvas module title for every weekly link', () => {
+    for (const week of course.weeks) {
+      const module = canvas.modules.find((entry) => entry.week === week.number);
+      expect(module?.title).toBe(`Week ${week.number} - ${week.topic}`);
+      expect(module?.slides.length).toBeGreaterThan(0);
     }
   });
 
@@ -51,13 +39,10 @@ describe('course data', () => {
     }
   });
 
-  it('credits Ned on the Week 8 rasterization deck', () => {
-    const week = course.weeks.find(({ number }) => number === 8)!;
-
-    expect(week.materials).toContainEqual(expect.objectContaining({
-      label: 'Ned’s guest slides: Rasterization',
-      kind: 'canvas',
-      href: 'https://canvas.duke.edu/courses/87130/files/5726674?wrap=1',
+  it('credits Ned on the original Week 8 rasterization deck', () => {
+    expect(canvas.modules.find(({ week }) => week === 8)?.slides).toContainEqual(expect.objectContaining({
+      title: expect.stringContaining('Ned'),
+      url: 'https://canvas.duke.edu/courses/87130/files/5726674?wrap=1',
     }));
   });
 
@@ -208,7 +193,7 @@ describe('course data', () => {
   });
 
   it('separates grading categories from assignment entries', () => {
-    expect(course.gradingCategories).toHaveLength(7);
+    expect(canvas.assignmentGroups).toHaveLength(7);
     expect(course).not.toHaveProperty('assignments');
   });
 
