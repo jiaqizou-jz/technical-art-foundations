@@ -1146,6 +1146,26 @@ a {
 .deck-slide ul { margin: 0; padding: 0; list-style: none; }
 .deck-slide li { margin-bottom: 0.3rem; line-height: 1.55; overflow-wrap: anywhere; }
 
+.lecture-jump { margin-bottom: 0; }
+.lecture-notes { max-width: 65rem; }
+.lecture-notes h2 { margin-bottom: 0.8rem; }
+.lecture-notes h2,
+.lecture-takeaway h3,
+#module-items,
+#practice-notes,
+#deck-text { scroll-margin-top: 5rem; }
+.lecture-source { color: var(--muted); font-size: 0.85rem; }
+.lecture-grid { display: grid; gap: 0.8rem 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
+.lecture-takeaway { border-top: 1px solid var(--line); padding: 0.9rem 0; }
+.lecture-takeaway h3 { font-size: 1.18rem; margin-bottom: 0.5rem; }
+.lecture-takeaway p { margin-bottom: 0.45rem; line-height: 1.6; }
+.lecture-citations,
+.lecture-related ul { display: flex; flex-wrap: wrap; gap: 0.45rem 1rem; padding: 0; margin: 0; list-style: none; }
+.lecture-citations { font-size: 0.8rem; color: var(--muted); }
+.lecture-related { border-top: 1px solid var(--line); padding-top: 0.9rem; margin-top: 0.5rem; }
+.lecture-related h3 { margin-bottom: 0.4rem; }
+.lecture-related a { font-weight: 700; }
+
 .wiki-search-form { width: min(100%, 36rem); margin-bottom: 1.4rem; }
 .wiki-search-form label { display: block; margin-bottom: 0.45rem; font-weight: 800; }
 .wiki-search-controls { display: flex; flex-wrap: wrap; gap: 0.6rem; }

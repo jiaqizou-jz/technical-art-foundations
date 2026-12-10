@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import LectureNotes from '../../components/LectureNotes.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import { instructorDecks } from '../../data/slides';
 import { withBase } from '../../lib/site';
@@ -20,6 +21,7 @@ export function getStaticPaths() {
 
 const { deck, slides } = Astro.props;
 const base = import.meta.env.BASE_URL;
+const weekPath = withBase(`/weeks/${String(deck.week).padStart(2, '0')}/`, base);
 const sourceLabel = deck.sourceUrl.includes('canvas.duke.edu') ? 'View original in Canvas' : 'View original on GitHub';
 ---
 
@@ -31,6 +33,13 @@ const sourceLabel = deck.sourceUrl.includes('canvas.duke.edu') ? 'View original 
     </div>
     <p><a href={deck.sourceUrl}>{sourceLabel} ↗</a></p>
   </PageHeader>
+
+  <nav class="canvas-jump lecture-jump" aria-label="On this page">
+    <a href="#lecture-notes">Lecture takeaways</a>
+    <a href="#deck-text">Slide text</a>
+    <a href={weekPath}>Week {deck.week} course page</a>
+  </nav>
+  <LectureNotes week={deck.week} inDeck />
 
   <section class="section-block deck-text" aria-labelledby="deck-text">
     <h2 id="deck-text">Slide text</h2>

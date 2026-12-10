@@ -39,6 +39,8 @@ for (const module of canvas.modules) {
   }
   if (!module.week) continue;
   const page = await read(`weeks/${module.slug.slice(-2)}/index.html`);
+  assert(page.includes('id="lecture-notes"'), `Missing lecture takeaways on Week ${module.week}`);
+  assert(page.includes('id="related-weeks"'), `Missing related topics on Week ${module.week}`);
   assert.deepEqual([...page.matchAll(/data-canvas-item="([^"]+)"/g)].map(([, id]) => id), module.items.map(({ id }) => id));
   assert(module.slides.length > 0, `Week ${module.week} needs a slides link`);
   for (const { url } of module.slides) {
@@ -64,6 +66,8 @@ for (const [slug, deck] of Object.entries(decks)) {
   const page = await read(`slides/${slug}/index.html`);
   assert(page.includes(`href="${href}"`));
   assert(page.includes(`href="${escapeAttribute(deck.sourceUrl)}"`));
+  assert(page.includes('id="lecture-notes"'));
+  assert.match(page, /href="#slide-\d+"/);
   assert.match(page, /<h3 id="slide-\d+"/);
 }
 for (const { url } of canvas.modules.flatMap(({ slides }) => slides)) {
