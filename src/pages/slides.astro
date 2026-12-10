@@ -10,7 +10,7 @@ const base = import.meta.env.BASE_URL;
 ---
 
 <BaseLayout title="Slides" description="Lecture and guest slides for all 12 weeks of Technical Art Foundations.">
-  <PageHeader eyebrow="Fall 2026" title="Slides" description="Open the lecture and guest decks by week. Links marked Duke Canvas require course access." />
+  <PageHeader eyebrow="Fall 2026" title="Slides" description="Download Anthony Monteagudo’s decks or open a title to read the slide text. Decks marked Duke Canvas require course access." />
   <nav class="canvas-jump" aria-label="Jump to slides by week">
     {weeks.map(({ slug, week }) => <a href={`#${slug}`}>Week {week}</a>)}
   </nav>

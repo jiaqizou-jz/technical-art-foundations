@@ -1,5 +1,7 @@
 ---
 import { canvasCourse, type CanvasLink } from '../data/canvas';
+import { deckBySource } from '../data/slides';
+import { withBase } from '../lib/site';
 
 interface Props {
   slides: CanvasLink[];
@@ -9,10 +11,25 @@ const { slides } = Astro.props;
 ---
 
 <ul class="canvas-items canvas-slide-list">
-  {slides.map(({ title, url }) => (
-    <li data-slide-url={url}>
-      <a href={url}>{title.replace(/^Download\s+/, '')}</a>
-      <span class="canvas-item-kind">{url.startsWith(canvasCourse) ? 'Duke Canvas' : 'Public'}</span>
-    </li>
-  ))}
+  {slides.map(({ title, url }) => {
+    const deck = deckBySource.get(url);
+    const label = title.replace(/^Download\s+/, '');
+    return (
+      <li data-slide-url={url}>
+        {deck ? (
+          <>
+            <a href={withBase(deck.path, import.meta.env.BASE_URL)}>{label}</a>
+            <a class="slide-download-link" href={deck.downloadUrl} aria-label={`Download Week ${deck.week} slides, ${deck.format}, ${deck.size}`}>
+              Download {deck.format} <span>· {deck.size}</span>
+            </a>
+          </>
+        ) : (
+          <>
+            <a href={url}>{label}</a>
+            <span class="canvas-item-kind">{url.startsWith(canvasCourse) ? 'Duke Canvas' : 'Public guest deck'}</span>
+          </>
+        )}
+      </li>
+    );
+  })}
 </ul>

@@ -7,6 +7,9 @@ const root = resolve(import.meta.dirname, '..');
 const dist = resolve(root, 'dist');
 const base = '/technical-art-foundations';
 const canvas = JSON.parse(await readFile(resolve(root, 'src/data/canvas-course.json'), 'utf8'));
+const decks = JSON.parse(await readFile(resolve(root, 'src/data/slide-downloads.json'), 'utf8'));
+const deckBySource = new Map(Object.entries(decks).map(([slug, deck]) => [deck.sourceUrl, slug]));
+const release = 'https://github.com/jiaqizou-jz/technical-art-foundations/releases/download/fall-2026-instructor-slides';
 const read = (name) => readFile(resolve(dist, name), 'utf8');
 const escapeAttribute = (text) => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;');
 const assignmentUrl = (slug) => `${base}/assignments/${slug}/`;
@@ -14,7 +17,8 @@ const weekUrl = (week) => `${base}/weeks/${String(week).padStart(2, '0')}/`;
 
 const expectedRoutes = [
   'index.html', 'schedule/index.html', 'assignments/index.html', 'policies/index.html', 'topics/index.html',
-  'resources/index.html', 'staff/index.html', 'field-guide/index.html', 'slides/index.html', '404.html',
+  'resources/index.html', 'staff/index.html', 'field-guide/index.html', 'slides/index.html', 'search/index.html', '404.html',
+  ...Object.keys(decks).map((slug) => `slides/${slug}/index.html`),
   ...canvas.modules.filter((module) => module.week).map((module) => `weeks/${module.slug.slice(-2)}/index.html`),
   ...canvas.pages.map(({ slug }) => `canvas-pages/${slug}/index.html`),
   ...canvas.assignmentGroups.flatMap(({ assignments }) => assignments.map((slug) => `assignments/${slug}/index.html`)),
@@ -37,7 +41,12 @@ for (const module of canvas.modules) {
   const page = await read(`weeks/${module.slug.slice(-2)}/index.html`);
   assert.deepEqual([...page.matchAll(/data-canvas-item="([^"]+)"/g)].map(([, id]) => id), module.items.map(({ id }) => id));
   assert(module.slides.length > 0, `Week ${module.week} needs a slides link`);
-  for (const { url } of module.slides) assert(page.includes(`href="${escapeAttribute(url)}"`), `Missing slides on Week ${module.week}`);
+  for (const { url } of module.slides) {
+    const slug = deckBySource.get(url);
+    const href = slug ? `${base}/slides/${slug}/` : url;
+    assert(page.includes(`href="${escapeAttribute(href)}"`), `Missing slides on Week ${module.week}`);
+    if (slug) assert(page.includes(`href="${release}/${decks[slug].file}"`), `Missing download on Week ${module.week}`);
+  }
   if (module.week > 1) assert(page.includes(`href="${weekUrl(module.week - 1)}" rel="prev"`));
   if (module.week < 12) assert(page.includes(`href="${weekUrl(module.week + 1)}" rel="next"`));
 }
@@ -47,6 +56,25 @@ assert.deepEqual(
   [...slidesPage.matchAll(/data-slide-url="([^"]+)"/g)].map(([, url]) => url.replaceAll('&amp;', '&')),
   canvas.modules.flatMap(({ slides }) => slides.map(({ url }) => url)),
 );
+assert.equal(deckBySource.size, Object.keys(decks).length, 'Each instructor deck needs a distinct Canvas source');
+for (const [slug, deck] of Object.entries(decks)) {
+  const href = `${release}/${deck.file}`;
+  assert.match(deck.sha256, /^[0-9a-f]{64}$/);
+  assert(slidesPage.includes(`href="${href}"`), `Missing download for ${slug}`);
+  const page = await read(`slides/${slug}/index.html`);
+  assert(page.includes(`href="${href}"`));
+  assert(page.includes(`href="${escapeAttribute(deck.sourceUrl)}"`));
+  assert.match(page, /<h3 id="slide-\d+"/);
+}
+for (const { url } of canvas.modules.flatMap(({ slides }) => slides)) {
+  if (!deckBySource.has(url)) assert(slidesPage.includes(`href="${escapeAttribute(url)}"`), `Missing contributor link ${url}`);
+}
+const searchPage = await read('search/index.html');
+assert(!searchPage.includes('data-pagefind-body'));
+assert((await read('index.html')).includes(`action="${base}/search/"`));
+await access(resolve(dist, 'pagefind/pagefind.js'));
+const searchIndex = JSON.parse(await read('pagefind/pagefind-entry.json'));
+assert.equal(searchIndex.languages.en.page_count, expectedRoutes.length - 2);
 
 const assignmentsPage = await read('assignments/index.html');
 assert.deepEqual([...assignmentsPage.matchAll(/data-canvas-assignment-group="([^"]+)"/g)].map(([, id]) => id), canvas.assignmentGroups.map(({ id }) => id));
@@ -75,6 +103,7 @@ assert(!fieldNotes.includes('](/'));
 
 const allPages = new Map(await Promise.all(expectedRoutes.map(async (route) => [resolve(dist, route), await read(route)])));
 for (const [path, page] of allPages) {
+  assert(page.includes(`href="${base}/search/"`), `Missing site search on ${path}`);
   assert(!page.includes('Lab 1 - Instructor Outline'), `Unpublished instructor outline in ${path}`);
   for (const [, targetValue] of page.matchAll(/(?:href|src)="([^"]+)"/g)) {
     const target = targetValue.replaceAll('&amp;', '&');

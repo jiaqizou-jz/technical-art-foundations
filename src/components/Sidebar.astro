@@ -29,6 +29,10 @@ const isActive = (href: string) => {
     <span>Foundations</span>
   </a>
 
+  <a class="site-search-link" href={withBase('/search/', base)} aria-current={isActive('/search/') ? 'page' : undefined}>
+    Search the wiki
+  </a>
+
   <nav class="desktop-nav" aria-label="Primary navigation">
     {nav.map((item) => (
       <a class:list={['nav-link', { active: isActive(item.href) }]} href={withBase(item.href, base)} aria-current={isActive(item.href) ? 'page' : undefined}>
@@ -45,6 +49,7 @@ const isActive = (href: string) => {
 
 <header class="mobile-header">
   <a class="mobile-brand" href={withBase('/', base)}>TECH <span>ART</span></a>
+  <a class="site-search-link" href={withBase('/search/', base)} aria-label="Search the wiki" aria-current={isActive('/search/') ? 'page' : undefined}>Search</a>
   <details class="mobile-menu">
     <summary>Menu</summary>
     <nav aria-label="Mobile navigation">

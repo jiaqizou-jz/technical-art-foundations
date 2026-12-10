@@ -1,0 +1,1133 @@
+[
+  {
+    "number": 1,
+    "lines": [
+      "Game Assets, Pipelines, and Validation",
+      "Week 2",
+      "inspect, explain, repair, verify"
+    ]
+  },
+  {
+    "number": 2,
+    "lines": [
+      "Week 2 Learning Goals",
+      "Identify the data behind an asset",
+      "Trace changes from Maya into Unreal",
+      "Use controlled comparisons to investigate failures",
+      "Document a result other people can reproduce"
+    ]
+  },
+  {
+    "number": 3,
+    "lines": [
+      "Agenda",
+      "4:30 - 5:15",
+      "Lecture 1 - Introduction to Game Assets",
+      "5:15 - 5:30",
+      "Lab 1 - Tech Art Museum Introduction",
+      "5:30 - 5:45",
+      "Break",
+      "5:45 - 6:15",
+      "Lecture 2 - Anatomy of Game Assets",
+      "6:30 - 6:50",
+      "Lab 2: Museum Repair",
+      "6:50 - 6:55",
+      "Assignment 2 Overview",
+      "6:55 - 7:00",
+      "Week 1 Answer Key Review"
+    ]
+  },
+  {
+    "number": 4,
+    "lines": [
+      "What Is a Game Asset?",
+      "Geometry describes shape",
+      "Textures store sampled data",
+      "Materials use inputs to describe surfaces",
+      "Settings affect results in engine"
+    ]
+  },
+  {
+    "number": 5,
+    "lines": [
+      "Anatomy of a Mesh",
+      "Positions and connections form the surface",
+      "Normals affect shading directions",
+      "UVs provide coordinates for texture lookup",
+      "Material assignments, transforms, and pivots connect it to the scene"
+    ]
+  },
+  {
+    "number": 6,
+    "lines": [
+      "A Polygon Mesh Is Structured Data",
+      "VERTEX",
+      "A position in space",
+      "EDGE",
+      "A connection between vertices",
+      "FACE",
+      "An ordered boundary",
+      "Attributes add information used by downstream tools.",
+      "Images: CGTyphoon · terminology cross-checked with Autodesk Maya documentation"
+    ]
+  },
+  {
+    "number": 7,
+    "lines": [
+      "A Polygon Mesh Is Structured Data",
+      "VERTEX",
+      "A position in space",
+      "EDGE",
+      "A connection between vertices",
+      "FACE",
+      "An ordered boundary",
+      "Attributes add information used by downstream tools.",
+      "Images: CGTyphoon · terminology cross-checked with Autodesk Maya documentation"
+    ]
+  },
+  {
+    "number": 9,
+    "lines": [
+      "GEOMETRY",
+      "Where the points are",
+      "TOPOLOGY",
+      "How components connect",
+      "EDITING",
+      "Moving a point changes shape",
+      "Splitting, merging, or adding faces changes structure",
+      "Geometry and Topology"
+    ]
+  },
+  {
+    "number": 10,
+    "lines": [
+      "Topology Depends on the Asset's Job",
+      "STATIC PROP",
+      "Silhouette & shading",
+      "SUBDIVISION",
+      "Predictable smoothing",
+      "DEFORMATION",
+      "Required bends and volume",
+      "BAKE / RETOPOLOGY",
+      "A stable surface for transferred detail"
+    ]
+  },
+  {
+    "number": 11,
+    "lines": [
+      "Silhouette",
+      "Additional segments round the outline",
+      "Shading",
+      "A bevel creates a highlight that reveals the edge",
+      "Subdivision",
+      "Holding edges control how quickly the surface turns",
+      "Bevels, Shading, and Silhouette"
+    ]
+  },
+  {
+    "number": 12,
+    "lines": [
+      "Normals: Directions Used for Shading",
+      "A normal is a direction vector",
+      "Face orientation follows the face’s vertex order",
+      "Shading normals control the lighting transition",
+      "Hard and soft edges can shade differently with the same outline",
+      "Face Normals",
+      "Which side faces outward?",
+      "Vertex Normals",
+      "How does shading transition across connected faces?",
+      "Soft Edge",
+      "Hard Edge"
+    ]
+  },
+  {
+    "number": 13,
+    "lines": [
+      "Unclosed boundary or hole",
+      "Ambiguous surface connectivity",
+      "Duplicate face",
+      "Z-fighting",
+      "Geometry Faults and Their Symptoms",
+      "Reversed faces",
+      "Faces point the wrong direction",
+      "Hidden geometry inside the mesh"
+    ]
+  },
+  {
+    "number": 14,
+    "lines": [
+      "Scene Context",
+      "Transform",
+      "Pivot",
+      "Naming"
+    ]
+  },
+  {
+    "number": 15,
+    "lines": [
+      "Research Behind 3D Assets",
+      "Optional reading: Heckbert’s Survey of Texture Mapping",
+      "Mapping determines where surfacedata is evaluated",
+      "Filtering matters when many texelscontribute to a small image"
+    ]
+  },
+  {
+    "number": 16,
+    "lines": [
+      "Art Fundamentals",
+      "For Technical Artists",
+      "OBSERVATION",
+      "SILHOUETTE",
+      "SHAPE & FORM"
+    ]
+  },
+  {
+    "number": 17,
+    "lines": [
+      "ObservationBefore Interpretation",
+      "ARTIST LENS",
+      "Describe the visible shape, value, and motion",
+      "Separate what you see from what you infer",
+      "​",
+      "TECHNICAL LENS​",
+      "Choose a comparison that could test the inference",
+      "VFX & Breakdown by CGHow"
+    ]
+  },
+  {
+    "number": 18,
+    "lines": [
+      "SilhouetteDefines Objects",
+      "ARTIST LENS",
+      "The silhouette is the outer contour of the object.",
+      "A strong silhouette makes the form readable even without surface detail.",
+      "​",
+      "TECHNICAL LENS​",
+      "Geometry supports silhouette first.",
+      "Add edge density where the contour changes; spend less where its flat."
+    ]
+  },
+  {
+    "number": 19,
+    "lines": [
+      "Shape & Form Before Topology",
+      "ARTIST LENS",
+      "Contour and surface lines make a flat drawing feel volumetric.",
+      "​",
+      "TECHNICAL LENS​",
+      "Edge flow, normals, and UVs describe how the surface bends, shades, and receives detail.​"
+    ]
+  },
+  {
+    "number": 22,
+    "lines": [
+      "BONUS: Colorand Readability",
+      "ARTIST LENS",
+      "Palette creates hierarchy, mood, and association.",
+      "​",
+      "TECHNICAL LENS​",
+      "Luminance, display conditions, contrast, and accessibility constrain readability.",
+      "Case study: Daniel Candil / A Crowd of Monsters, GDC 2016 – Dominating 256 Shades of Grey"
+    ]
+  },
+  {
+    "number": 24,
+    "lines": [
+      "Creative Process: Generate, Evaluate, Iterate",
+      "1. GENERATE",
+      "Make alternatives.",
+      "Follow associations.Defer judgement.",
+      "2. EVALUATE",
+      "Compare to intent, audience, constraints, and evidence.",
+      "3. ITERATE",
+      "Test. Learn. Select. Change the idea or change the system.",
+      "AI can accelerate generation. Artists and engineers still define the target, judge the result, and take responsibility for the choice."
+    ]
+  },
+  {
+    "number": 25,
+    "lines": [
+      "The Asset Pipeline",
+      "Define the intent",
+      "Author source data",
+      "Export a representation",
+      "Import and configure the engine asset",
+      "Verify, revise, and repeat"
+    ]
+  },
+  {
+    "number": 26,
+    "lines": [
+      "Starting the Pipeline Walkthrough"
+    ]
+  },
+  {
+    "number": 27,
+    "lines": [
+      "Pipeline pt. 0: Requirements and Constraints",
+      "Define...​",
+      "Goal​",
+      "Scope​",
+      "Technical Limitations​",
+      "4k texture set ​",
+      ">20k triangle budget​",
+      "Deadlines​"
+    ]
+  },
+  {
+    "number": 28,
+    "lines": [
+      "Pipeline pt. 1:",
+      "Reference",
+      "Collect multiple angles and close-up details",
+      "Answer shape and material questions",
+      "Record dimensions",
+      "Separate confirmed facts from assumptions"
+    ]
+  },
+  {
+    "number": 30,
+    "lines": [
+      "HANDOFF 1:",
+      "Reference to Blockout"
+    ]
+  },
+  {
+    "number": 31,
+    "lines": [
+      "Pipeline Pt. 2:",
+      "Blockout - Scale, Orientation, Pivot",
+      "Establish real-world scale",
+      "Place pivot for required use",
+      "Solve proportion and silhouette with primitives",
+      "Represent moving or separate parts",
+      "Test proportion and orientation in Unreal early"
+    ]
+  },
+  {
+    "number": 33,
+    "lines": [
+      "HANDOFF 2:",
+      "Blockout to Highpoly"
+    ]
+  },
+  {
+    "number": 34,
+    "lines": [
+      "Pipeline pt. 3:",
+      "Modeling Highpoly",
+      "Geometry controls silhouette and true depth",
+      "Baked detail adds form without changing the outline",
+      "Textures and materials handle shallow, repeatable detail",
+      "Frequent revisions favor non-destructive choices"
+    ]
+  },
+  {
+    "number": 37,
+    "lines": [
+      "HANDOFF 3:",
+      "Highpoly to Lowpoly"
+    ]
+  },
+  {
+    "number": 38,
+    "lines": [
+      "Pipeline pt. 4:",
+      "Low-poly",
+      "Preserve silhouette at the intended camera distance",
+      "Keep enough geometry for stable shading",
+      "Reuse blockout or high-poly forms when practical",
+      "Spend triangles where they change what the player sees"
+    ]
+  },
+  {
+    "number": 39,
+    "lines": [
+      "Geometry Budget",
+      "More triangles help only while the silhouette improves",
+      "Small curves tolerate simplification before major contours",
+      "Budget decisions depend on camera distance and platform",
+      "Compare versions in motion and under production lighting"
+    ]
+  },
+  {
+    "number": 40,
+    "lines": [
+      "Game-ready Topology",
+      "Keep edges that support silhouette, shading or deformation",
+      "Align hard edges with UV decisions",
+      "Use triangles deliberately and control final triangulation",
+      "Judge topology by the asset's downstream needs"
+    ]
+  },
+  {
+    "number": 42,
+    "lines": [
+      "LODs",
+      "Instance: repeat one mesh with different transforms",
+      "LOD: swap to a cheaper representation as it gets smaller onscreen",
+      "Together, manage repeated content and per-object detail",
+      "Verify in the capstone camera; profile the real cost later"
+    ]
+  },
+  {
+    "number": 43,
+    "lines": [
+      "LOD Selection in Unreal",
+      "LOD0 keeps the source detail.",
+      "Lower LODs may be authored or generated.",
+      "Unreal switches by projected screen size.",
+      "Judge the transition in the target camera."
+    ]
+  },
+  {
+    "number": 45,
+    "lines": [
+      "Pipeline pt. 5:",
+      "UV Layout",
+      "Start from texture count, resolution and texel-density needs",
+      "Place seams where the surface can unfold cleanly",
+      "Match hard-edge and bake requirements",
+      "Use a checker texture to expose distortion"
+    ]
+  },
+  {
+    "number": 46,
+    "lines": [
+      "Texel Density and UV Distortion",
+      "World size and UV coverage determine sampled detail",
+      "A checker reveals uneven scale and stretching",
+      "Judge sharpness at the intended viewing distance"
+    ]
+  },
+  {
+    "number": 47,
+    "lines": [
+      "Trim Sheets, Tileables, and Reuse",
+      "A tileable image repeats surface detail",
+      "A trim sheet provides reusable bands or regions",
+      "Overlapping UVs can be intentional for the declared use"
+    ]
+  },
+  {
+    "number": 48,
+    "lines": [
+      "HANDOFF 4"
+    ]
+  },
+  {
+    "number": 49,
+    "lines": [
+      "Pipeline pt. 7:",
+      "Baking",
+      "A bake transfers selected information to a target representation",
+      "A normal-map bake stores direction information for shading",
+      "The bake and runtime surface must agree on relevant assumptions"
+    ]
+  },
+  {
+    "number": 50,
+    "lines": [
+      "Pipeline pt. 8:",
+      "Texturing for Material Identity",
+      "Build material identity from reference",
+      "Establish base color, roughness and metallic response first",
+      "Use masks and layers to keep revisions controllable",
+      "Check the asset in Unreal throughout texturing"
+    ]
+  },
+  {
+    "number": 51,
+    "lines": [
+      "HANDOFF 5"
+    ]
+  },
+  {
+    "number": 52,
+    "lines": [
+      "Maya to Unreal: What Leaves the Scene?",
+      "Export the intended objects and required relationships",
+      "Confirm units, orientation, normals, UVs, and material regions",
+      "Record the file and settings used for this handoff"
+    ]
+  },
+  {
+    "number": 53,
+    "lines": [
+      "Asset Maturity Is Proven in Engine",
+      "Not present: no usable asset in the build",
+      "Proxy: rough form supports gameplay tests",
+      "First pass: recognizable, but quality or data remains unresolved",
+      "Shippable: passes the minimum visual and technical checks",
+      "Final: approved in representative lighting and gameplay",
+      "Completion Gates:",
+      "In engine",
+      "Final material",
+      "Initial lighting",
+      "Animation check when relevant",
+      "A polished source file can still be an unfinished game asset."
+    ]
+  },
+  {
+    "number": 55,
+    "lines": [
+      "Pipeline Review",
+      "What does the next stage need?",
+      "Which data leaves the current tool?",
+      "What gets converted, generated or discarded?",
+      "How will the team validate the result?"
+    ]
+  },
+  {
+    "number": 56,
+    "lines": [
+      "Inspect More Models!",
+      "Toggle Hidden Channels",
+      "Sketchfab Model Inspector",
+      "Toggle geometry, wireframe, UVs, normals, and material channels.",
+      "Question: what changed when the final beauty render disappeared?"
+    ]
+  },
+  {
+    "number": 58,
+    "lines": [
+      "Diagnosing a pipeline failure",
+      "Start with the observed difference",
+      "Inspect the data that could explain it",
+      "Find the earliest stage demonstrated to be wrong",
+      "Name the next test when the cause is still uncertain",
+      "Requirement → Source asset → Export → Interchange file → Engine import → Engine setup"
+    ]
+  },
+  {
+    "number": 59,
+    "lines": [
+      "Lab 1: Tech Art Museum Exploration",
+      "25 min",
+      "Explore the Exhibits",
+      "Describe the difference"
+    ]
+  },
+  {
+    "number": 60,
+    "lines": [
+      "Welcome to the Technical Art Museum!Your Observation Record:",
+      "Exhibit and visible symptom",
+      "Expected result and comparison evidence",
+      "Earliest confirmed incorrect stage",
+      "Next inspection if the cause is uncertain",
+      "Symptom → Evidence → Earliest incorrect stage"
+    ]
+  },
+  {
+    "number": 61,
+    "lines": [
+      "Student Museum Observation Sheet",
+      "Exhibit #",
+      "Describe Visible symptom",
+      "Compare Correct & Incorrect",
+      "Inspect Available Evidence",
+      "Name Earliest Incorrect Stage"
+    ]
+  },
+  {
+    "number": 62,
+    "lines": [
+      "Trace the Earliest Confirmed Difference",
+      "Possible",
+      "Origins:",
+      "Source",
+      "Export",
+      "File",
+      "Import",
+      "Engine Setup",
+      "Compare a property across the stages",
+      "Treat uninspected stages as unresolved"
+    ]
+  },
+  {
+    "number": 63,
+    "lines": [
+      "Museum Observations",
+      "Name one symptom and its evidence",
+      "Separate the observation from the suspected cause",
+      "Choose a useful next inspection"
+    ]
+  },
+  {
+    "number": 64,
+    "lines": [
+      "Break",
+      "15 min"
+    ]
+  },
+  {
+    "number": 65,
+    "lines": [
+      "Lecture 2:",
+      "Asset Data",
+      "• Metadata • Textures • Materials • Skeletons"
+    ]
+  },
+  {
+    "number": 66,
+    "lines": [
+      "Wait a minute..."
+    ]
+  },
+  {
+    "number": 67,
+    "lines": [
+      "What have we been \"handing off\"?"
+    ]
+  },
+  {
+    "number": 68,
+    "lines": [
+      "metadata",
+      "• Data • Interpretation • Sampling"
+    ]
+  },
+  {
+    "number": 69,
+    "lines": [
+      "Metadata and Asset Data",
+      "Asset data: positions, UVs, pixels, and other usable content",
+      "Metadata: information that describes or identifies content",
+      "Configuration: choices that affect how tools interpret or build it"
+    ]
+  },
+  {
+    "number": 70,
+    "lines": [
+      "Where Asset Information Lives",
+      "Source",
+      "Geometry",
+      "UVs",
+      "Materials",
+      "Relationships",
+      "The problem may not live in the mesh or texture itself. It may live in export, import, engine settings, or pipeline metadata.",
+      "Interchange File",
+      "Exported representation",
+      "FBX / TGA / PNG / etc.",
+      "Engine Asset",
+      "Import Settings",
+      "References",
+      "Compression / LOD / Collision",
+      "Production System",
+      "Ownership",
+      "Validation",
+      "Source/Reimport Path"
+    ]
+  },
+  {
+    "number": 71,
+    "lines": [
+      "What Changes During Import?",
+      "SOURCE ASSET",
+      "Units, Hierarchy, Transforms, UV sets, Material Assignments",
+      "FILE",
+      "portable representation of the exported data",
+      "EXPORT",
+      "Selected objects, scale conversion",
+      "Included attributes",
+      "ENGINE ASSET",
+      "references, overrides, generated data, reimport state",
+      "IMPORT",
+      "normals, material creation, collision, LOD, texture settings"
+    ]
+  },
+  {
+    "number": 72,
+    "lines": [
+      "OBJ, FBX, and USD: Different Interchange Models",
+      "FBX",
+      "a baked scene snapshot",
+      "Node hierarchy with transforms, units, up-axis",
+      "Multiple UV sets, material slots, and vertex colors",
+      "Skeletons, skin weights, blend shapes, and animation",
+      "One file, one version of the truth",
+      "USD",
+      "a composed scene description",
+      "Typed prims describe meshes, materials, cameras, and lights",
+      "Layers carry opinions; the strongest layer wins",
+      "References, payloads, and variants assemble scenes from parts",
+      "Edits are non-destructive; the source asset stays authoritative",
+      "OBJ",
+      "a single surface, in text",
+      "Positions, UVs, normals, and faces in plain text",
+      "Materials sit in a separate .mtl using a pre-PBR model",
+      "No hierarchy, animation, skinning, or declared units",
+      "Reliable for one static mesh; nothing else survives",
+      "Exporter and importer support still determine the result"
+    ]
+  },
+  {
+    "number": 73,
+    "lines": [
+      "Correct Appearances Can Hide Bad Data",
+      "A generated replacement can make a result look acceptable",
+      "An override can change one placed object",
+      "Verification must inspect the intended source of the behavior",
+      "Validate source data and importer state, not only the final pixels."
+    ]
+  },
+  {
+    "number": 74,
+    "lines": [
+      "Metadata can inspect...",
+      "Identity and source",
+      "Structure and surface data",
+      "Dependencies and overrides",
+      "Import/build configuration",
+      "Verification status and unresolved questions",
+      "Game Art Project Management Tools handle metadata"
+    ]
+  },
+  {
+    "number": 75,
+    "lines": [
+      "textures",
+      "• Data • Interpretation • Sampling"
+    ]
+  },
+  {
+    "number": 76,
+    "lines": [
+      "Anatomy of a Texture",
+      "Pixels and channels store values",
+      "The intended role determines how those values are interpreted",
+      "UVs and sampling determine where values are read",
+      "Compression and mip settings affect the usable result"
+    ]
+  },
+  {
+    "number": 77,
+    "lines": [
+      "Texture Dimensions and Texel Count",
+      "Doubling dimensions gives four times as many texels",
+      "Memory also depends on format, mips, and platform",
+      "512 × 512",
+      "262,144 (4× texels)",
+      "1024 × 1024",
+      "1,048,576 (16× texels)",
+      "256 × 256",
+      "65,536 (1× texels)"
+    ]
+  },
+  {
+    "number": 79,
+    "lines": [
+      "Color Data and Numerical Data",
+      "A color texture needs the intended color interpretation",
+      "A roughness or mask channel stores numerical control data",
+      "Compression must also suit the channel’s role",
+      "Inspect both the texture and its material use"
+    ]
+  },
+  {
+    "number": 80,
+    "lines": [
+      "Mipmaps and Small Screen Detail",
+      "A mip chain contains filtered versions at smaller sizes",
+      "Sampling uses detail appropriate to the screen",
+      "footprint",
+      "Filtering helps reduce shimmer when patterns become small"
+    ]
+  },
+  {
+    "number": 81,
+    "lines": [
+      "Inspecting Mips in Unreal",
+      "Compare source, preview, and allowed dimensions",
+      "Inspect the mip chain and selected preview level",
+      "Check group, bias, and streaming state when relevant",
+      "Retest at the camera distance that showed the problem"
+    ]
+  },
+  {
+    "number": 83,
+    "lines": [
+      "Texel Density and World Scale",
+      "Example: a 1 m surface spans 512 texels → 512 texels/m",
+      "The same coverage across 2 m gives 256 texels/m",
+      "Compare actual UV coverage and physical size"
+    ]
+  },
+  {
+    "number": 84,
+    "lines": [
+      "Texel Density Is a Budget Decision",
+      "Start from the intended camera and asset role",
+      "Keep comparable areas consistent where needed",
+      "Document justified exceptions and reuse",
+      "Recheck the result after scale or UV changes",
+      "REUSE VOCABULARY",
+      "Atlas = regions in one image",
+      "Array = indexed texture layers"
+    ]
+  },
+  {
+    "number": 85,
+    "lines": [
+      "Symptom",
+      "First Checks",
+      "Blurry at distance",
+      "Mip chain, texture group, LOD bias, streaming",
+      "Shimmering",
+      "Mips, filtering, high-frequency detail",
+      "Wrong brightness or color",
+      "sRGB/color-space setting, channel meaning",
+      "Block artifacts",
+      "Compression format and channel content",
+      "Normal map looks inverted",
+      "Normal-map import type and channel convention",
+      "Uneven sharpness",
+      "UV scale and texel density",
+      "Bleeding between regions",
+      "Padding and mip behavior",
+      "Texture Triage"
+    ]
+  },
+  {
+    "number": 86,
+    "lines": [
+      "materials",
+      "• Inputs • Logic • Parameters • Assignment"
+    ]
+  },
+  {
+    "number": 87,
+    "lines": [
+      "Anatomy of a Material",
+      "A material describes how a surface interacts with light and should be rendered.",
+      "Coordinates guide texture sampling",
+      "Samples, constants, and parameters feed material logic",
+      "A Material Instance can override exposed values",
+      "Assignment connects a Material or Instance to mesh regions"
+    ]
+  },
+  {
+    "number": 89,
+    "lines": [
+      "Shaders: Instructions Used in Rendering",
+      "A shader is a program used by the rendering system",
+      "Inputs are processed to produce outputs",
+      "Unreal’s Material graph describes surface calculations visually",
+      "A material can use constants or procedures without an image texture"
+    ]
+  },
+  {
+    "number": 90,
+    "lines": [
+      "Materials and Material Instances",
+      "PARENT MATERIAL",
+      "Defines the graph and exposed  parameters.",
+      "CHILD INSTANCE",
+      "Supplies selected overrides.",
+      "Different instances can share the same parent",
+      "Images: Epic Games, Unreal Engine documentation - Creating and Using Material Instances.",
+      "An assignment determines which object uses which result."
+    ]
+  },
+  {
+    "number": 91,
+    "lines": [
+      "Base Color, Roughness, and Metallic",
+      "Base Color supplies a color input to the surface model",
+      "Roughness changes the spread of reflections",
+      "Metallic changes the material model’s metal/nonmetal response",
+      "Interpret each control under consistent lighting"
+    ]
+  },
+  {
+    "number": 92,
+    "lines": [
+      "Normal Maps in Unreal",
+      "A normal map supplies directions used for surface shading",
+      "It can add apparent detail without changing the mesh outline",
+      "The texture interpretation and material connection must agree",
+      "Check the result under more than one light direction"
+    ]
+  },
+  {
+    "number": 93,
+    "lines": [
+      "Alpha and Blend Modes",
+      "Alpha is a channel whose meaning must be specified",
+      "Opaque draws an opaque surface",
+      "Masked keeps or discards samples using a cutoff",
+      "Translucent supports partial transparency through the chosen setup"
+    ]
+  },
+  {
+    "number": 94,
+    "lines": [
+      "Observing a Material Response",
+      "Inspect base color separately from illumination",
+      "Compare highlight shape under known lighting",
+      "Use grazing views to reveal reflection changes",
+      "Judge the complete material in its intended context",
+      "Physically Based Shading at Disney by Brent Burley, Walt Disney Animation Studios"
+    ]
+  },
+  {
+    "number": 95,
+    "lines": [
+      "The Graph and Generated Shader Code",
+      "Unreal translates material expressions into shader code",
+      "The generated-code view is useful for inspection",
+      "Compilation details and custom code are later topics"
+    ]
+  },
+  {
+    "number": 96,
+    "lines": [
+      "Symptom",
+      "First checks",
+      "Default gray or missing material",
+      "Material assignment and missing references",
+      "Wrong texture appears",
+      "Instance parameters and texture slots",
+      "Surface is too shiny or flat",
+      "Roughness input and instance override",
+      "Material is invisible",
+      "Blend mode, opacity/mask, normals, two-sided setting",
+      "Normal detail looks wrong",
+      "Normal texture import and material connection",
+      "One asset differs from its peers",
+      "Material instance overrides",
+      "Reimport breaks the material",
+      "Importer behavior and generated assignments",
+      "Material Triage"
+    ]
+  },
+  {
+    "number": 97,
+    "lines": [
+      "skeletons",
+      "• mesh • joints • weights • motion"
+    ]
+  },
+  {
+    "number": 98,
+    "lines": [
+      "Anatomy of a Skeletal Asset",
+      "Joints form a hierarchy of transforms",
+      "Skin weights describe how vertices follow those transforms",
+      "A bind/reference relationship connects the mesh and joints",
+      "Animation changes the pose over time"
+    ]
+  },
+  {
+    "number": 99,
+    "lines": [
+      "Skeletal Handoffs and Deformation Checks",
+      "Joint motion and surface following can fail independently",
+      "Morph targets supply another kind of shape change",
+      "Export the intended deformation and animation data",
+      "Verify the required motion in Unreal"
+    ]
+  },
+  {
+    "number": 100,
+    "lines": [
+      "A Small Math Model of Skinning",
+      "Two joints produce two candidate positions for the same vertex",
+      "Example: p′ = 0.75 pA + 0.25 pB",
+      "The weights describe how those candidate positions are combined",
+      "The full transform chain depends on the bind relationship"
+    ]
+  },
+  {
+    "number": 101,
+    "lines": [
+      "Technical Documentation"
+    ]
+  },
+  {
+    "number": 102,
+    "lines": [
+      "Reusable Verification Rules",
+      "Record the intended state",
+      "Name the inspection that checks it",
+      "Capture the result and exceptions",
+      "Repeat or automate only when the rule is understood",
+      "Asset Role",
+      "Expected Setting",
+      "Observed Setting",
+      "Results",
+      "Reason"
+    ]
+  },
+  {
+    "number": 103,
+    "lines": [
+      "Reading to Answer a Specific Question",
+      "Name the property or behavior you need to understand",
+      "Find the relevant source and version",
+      "Turn the explanation into a test"
+    ]
+  },
+  {
+    "number": 104,
+    "lines": [
+      "Checking a Documentation Claim",
+      "Confirm the application, version, and workflow",
+      "Locate the setting’s inputs and effects",
+      "Test the claim on a small controlled example"
+    ]
+  },
+  {
+    "number": 105,
+    "lines": [
+      "A Documented Test: Expected Result and Failure",
+      "State what the sample is testing",
+      "Show the expected result",
+      "Show a recognizable failure",
+      "Explain how to interpret the difference"
+    ]
+  },
+  {
+    "number": 106,
+    "lines": [
+      "What Kind of Records Are Needed?",
+      "BUG REPORT",
+      "Reproduce an observed failure",
+      "Best evidence: steps, environment, expected result, observed result",
+      "TROUBLESHOOTING GUIDE",
+      "Helps a reader isolate a known class of problem",
+      "Best evidence: symptoms, checks, likely causes, verified remedies",
+      "PIPELINE STANDARD",
+      "Define a rule and how to check it",
+      "Best evidence: rule, rationale, examples, validation method, owner"
+    ]
+  },
+  {
+    "number": 107,
+    "lines": [
+      "Visual Documentation of a Style by Sue Nichols",
+      "THE PROBLEM",
+      "A large team needed to reproduce the highly personal drawing style of Chris Sanders.",
+      "THE DOCUMENTATION",
+      "Nichols studied recurring shapes and visual weight.",
+      "She converted observation into examples and repeatableguidelines.",
+      "Artists gained a shared vocabulary for review.",
+      "Good documentation identifies the observable properties that define “correct.”"
+    ]
+  },
+  {
+    "number": 108,
+    "lines": [
+      "Lab 2: Museum Repair",
+      "30 min",
+      "Work on a prepared group example",
+      "Complete and document one investigation before starting another"
+    ]
+  },
+  {
+    "number": 109,
+    "lines": [
+      "Choose and Own an Investigation",
+      "Work in the groups of 4-5",
+      "Choose from the prepared repair exhibits",
+      "Assign roles",
+      "Finish one well-supported investigation before moving on"
+    ]
+  },
+  {
+    "number": 110,
+    "lines": [
+      "The Repair and Verification Loop",
+      "Reproduce the original symptom",
+      "Inspect and state a testable hypothesis",
+      "Change one relevant variable",
+      "Refresh or reimport as needed",
+      "Retest the original failure and record the result",
+      "A visible change is not enough. Verification must answer the original problem."
+    ]
+  },
+  {
+    "number": 111,
+    "lines": [
+      "The Debugging Loop"
+    ]
+  },
+  {
+    "number": 114,
+    "lines": [
+      "Lab 2 Turn-In: Your Group’s Investigation Record (Google Doc)",
+      "ONE SHARED DOCUMENT PER GROUP",
+      "One shared Google Doc for the group",
+      "Identify each attempted exhibit and its expected result",
+      "Record evidence, diagnosis, action, and verification",
+      "Include limits and the next action if blocked",
+      "PURPOSE",
+      "Leave a trail another person can follow.",
+      "A blocked repair still counts when the diagnosis, evidence, uncertainty, and next step are clear."
+    ]
+  },
+  {
+    "number": 116,
+    "lines": [
+      "What Makes Strong Documentation?",
+      "Another person can reproduce the starting condition",
+      "Evidence supports the stated conclusion",
+      "Verification tests the original problem",
+      "Uncertainty and the next action are clear"
+    ]
+  },
+  {
+    "number": 117,
+    "lines": [
+      "Week 2 Assignment: Create Your Own Museum Exhibit",
+      "YOUR EXHIBIT",
+      "One idea a visitor can see",
+      "Correct and Incorrect, one property apart",
+      "Show the data, not just the render",
+      "Repair it on camera, then re-test",
+      "Another dev should be able to reset it and follow along",
+      "TURN IN",
+      "Video - 2 to 4 minutes",
+      "Document - PDF, labelled screenshots"
+    ]
+  },
+  {
+    "number": 118,
+    "lines": [
+      "Week 1 Lab 1 Answer Review",
+      "Strong answers connect five questions:",
+      "What is the production problem?",
+      "What evidence would you inspect?",
+      "Which intervention fits the evidence?",
+      "How would you prove the impact?",
+      "What tradeoff did you accept?",
+      "Review two cases. Keep the full key as a reference."
+    ]
+  },
+  {
+    "number": 119,
+    "lines": [
+      "Week 3 Preview: From Manual Check to Tool",
+      "We will...",
+      "Declare the intended role and expected state",
+      "Read the asset’s observed state",
+      "Report pass, fail, or review with a reason",
+      "Automate the repeated check after the rule is understood",
+      "WEEK 2:  Fi xdata by hand",
+      "WEEK 3: Encode repeated checks"
+    ]
+  },
+  {
+    "number": 120,
+    "lines": [
+      "Further Exploration",
+      "VIEW",
+      "Babylon Sandbox",
+      "UNWRAP",
+      "UV Game",
+      "VALIDATE",
+      "Khronos glTF Validator"
+    ]
+  }
+]

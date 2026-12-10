@@ -1,0 +1,1170 @@
+[
+  {
+    "number": 1,
+    "lines": [
+      "Welcome to tech art!"
+    ]
+  },
+  {
+    "number": 2,
+    "lines": [
+      "Course info",
+      "Dates",
+      "9/03/2026 - 12/04/2026",
+      "Meets",
+      "Thursdays, 4:30PM - 7:00PM",
+      "Instruction Mode",
+      "In Person",
+      "Room",
+      "Teer 106"
+    ]
+  },
+  {
+    "number": 3,
+    "lines": [
+      "Technical art foundations",
+      "Week 1",
+      "September 3, 2026"
+    ]
+  },
+  {
+    "number": 4,
+    "lines": [
+      "Week 1 GOAL",
+      "Convey the role of Technical Art in production.",
+      "Learn how to analyze real production problems through:",
+      "constraints",
+      "systems",
+      "leverage",
+      "throughput"
+    ]
+  },
+  {
+    "number": 5,
+    "lines": [
+      "Today's Agenda | 4:30–7:00 PM, September 3",
+      "Time",
+      "Topic",
+      "4:30–5:10",
+      "Welcome, Student Introductions & Instructor Demos",
+      "5:10–5:20",
+      "Course Groundwork",
+      "5:20–5:45",
+      "Technical Art in Production: Roles, Paths & Specializations",
+      "5:45–5:55",
+      "Break",
+      "5:55–6:25",
+      "The Four Lenses & Production Case Studies",
+      "6:25–6:55",
+      "Lab 1: Investigating a Production Problem",
+      "6:55–7:00",
+      "Journal Entry 1 & Wrap-Up"
+    ]
+  },
+  {
+    "number": 6,
+    "lines": [
+      "Meet your instructors"
+    ]
+  },
+  {
+    "number": 7,
+    "lines": [
+      "Anthony monteagudo",
+      "Technical Artist",
+      "Tools & pipelines",
+      "Art workflows",
+      "I enjoy",
+      "Drawing",
+      "Hiking",
+      "Cooking",
+      "anthony.monteagudo@duke.edu (Discord: anthonymonte)"
+    ]
+  },
+  {
+    "number": 8,
+    "lines": [
+      "Anthony's video game journey"
+    ]
+  },
+  {
+    "number": 9,
+    "lines": [
+      "Anthony's Favorite games"
+    ]
+  },
+  {
+    "number": 10,
+    "lines": [
+      "A little about me"
+    ]
+  },
+  {
+    "number": 11,
+    "lines": [
+      "Project – thumbnail batch tool"
+    ]
+  },
+  {
+    "number": 12,
+    "lines": [
+      "Project – animation library tool"
+    ]
+  },
+  {
+    "number": 13,
+    "lines": [
+      "Project – golf course GENERATOR"
+    ]
+  },
+  {
+    "number": 14,
+    "lines": [
+      "https://anthonymonteagudo.netlify.app/",
+      "portfolio:"
+    ]
+  },
+  {
+    "number": 15,
+    "lines": [
+      "Xicheng wang",
+      "Technical Artist",
+      "I’m into hiking, game development, video games, and exploring ai and computer graphics."
+    ]
+  },
+  {
+    "number": 16,
+    "lines": [
+      "projects",
+      "https://sssgems-webgl.netlify.app/"
+    ]
+  },
+  {
+    "number": 17,
+    "lines": [
+      "projects"
+    ]
+  },
+  {
+    "number": 18,
+    "lines": [
+      "projects"
+    ]
+  },
+  {
+    "number": 19,
+    "lines": [
+      "projects"
+    ]
+  },
+  {
+    "number": 23,
+    "lines": [
+      "Zoey Liu",
+      "Teaching assistant",
+      "Project-Ai FAce capture​"
+    ]
+  },
+  {
+    "number": 24,
+    "lines": [
+      "Joe",
+      "Teaching assistant",
+      "Project-game and animaiton"
+    ]
+  },
+  {
+    "number": 25,
+    "lines": [
+      "Office hours",
+      "Anthony Monteagudo",
+      "Monday - 6:00 PM – 7:00 PM EST (Virtual)",
+      "Xicheng Wang",
+      "Wednesday - 11:00 AM – 12:00 PM EST (Virtual)",
+      "Jiaqi - TBD",
+      "Zoey - TBD",
+      "Also feel free to reach out to us directly on Discord or Canvas!"
+    ]
+  },
+  {
+    "number": 26,
+    "lines": [
+      "Introduce yourselves!",
+      "Briefly tell us about yourself. Tell us your...",
+      "Name",
+      "Background",
+      "Favorite game",
+      "What do you hope to accomplish in Tech Art?"
+    ]
+  },
+  {
+    "number": 27,
+    "lines": [
+      "class overview",
+      "Course structure and learning goals",
+      "Assignments and final project",
+      "Software expectations",
+      "Collaboration, source control, documentation, and AI-use expectations"
+    ]
+  },
+  {
+    "number": 28,
+    "lines": [
+      "Course structure",
+      "Ch. 1: Introduction to Technical Art",
+      "Ch. 2:",
+      "Tools & Pipeline",
+      "Ch. 3:",
+      "Shaders & Rendering",
+      "Ch. 4:",
+      "Large Scale Production"
+    ]
+  },
+  {
+    "number": 29,
+    "lines": [
+      "Guest speakers",
+      "Week 6 – Abe (Black Pony Immersive, ex-Ubisoft, ex-PlayStation)",
+      "Week 8 – Ned (GOLF+)",
+      "Week 9 – Luke and Laura (Undead Labs)",
+      "Week 11 – Amritha (Rocksteady, ex-Amazon)",
+      "Week 12 – Samantha (Lightspeed LA)",
+      "...and more pending!"
+    ]
+  },
+  {
+    "number": 30,
+    "lines": [
+      "Learning goals",
+      "By the end of this course, you will be able to:",
+      "Diagnose production problems through: Constraints, Systems, Leverage, and Throughput",
+      "Build reusable, artist-facing tools that connect content-creation applications and game engines",
+      "Apply technical-art principles to animation, shaders, rendering, and procedural content",
+      "Evaluate quality, performance, and production cost using profiling and controlled experiments",
+      "Deliver maintainable solutions through testing, documentation, and clear communication"
+    ]
+  },
+  {
+    "number": 31,
+    "lines": [
+      "Assignment grade distribution"
+    ]
+  },
+  {
+    "number": 32,
+    "lines": [
+      "Final Project Structure",
+      "40% of Course Grade",
+      "Phase",
+      "Timing",
+      "Weight",
+      "Purpose",
+      "Proposal",
+      "Week 9",
+      "5%",
+      "Define the production problem, goals, scope, and constraints",
+      "Proof of Concept + Scope Lock",
+      "Week 10",
+      "Prove feasibility, identify risks, and lock scope",
+      "Project Draft",
+      "Week 11",
+      "Develop a functional draft and document the process",
+      "Peer Review",
+      "Gather feedback and identify final revisions",
+      "Final Project + Portfolio Breakdown",
+      "Week 12",
+      "12%",
+      "Deliver and document the completed Technical Art solution",
+      "Final Presentation",
+      "8%",
+      "Communicate the problem, approach, results, and lessons learned",
+      "Total",
+      "40%"
+    ]
+  },
+  {
+    "number": 34,
+    "lines": [
+      "How we'll work in this course",
+      "Collaborate responsibly",
+      "Learn from others, but submit work that clearly reflects your contribution unless group work is approved.",
+      "Work non-destructively",
+      "Keep files organized and use version control when appropriate.",
+      "Document for the next person",
+      "Make your decisions and tools understandable, maintainable, and transferable.",
+      "Use AI transparently",
+      "Follow each assignment’s rules, disclose permitted use, and verify the output."
+    ]
+  },
+  {
+    "number": 35,
+    "lines": [
+      "software",
+      "Required:",
+      "Maya 2027",
+      "Unreal Engine 5",
+      "Visual Studio Code",
+      "Programming Language: Python, HLSL",
+      "Optional:",
+      "Houdini, Substance 3D, Blender, ZBrush"
+    ]
+  },
+  {
+    "number": 36,
+    "lines": [
+      "01 What is technical art?"
+    ]
+  },
+  {
+    "number": 37,
+    "lines": [
+      "What is technical art?",
+      "Connecting creative goals to production reality"
+    ]
+  },
+  {
+    "number": 38,
+    "lines": [
+      "Technical art connects...art — engineering — production",
+      "Understands how content is created",
+      "Diagnoses where production workflows break",
+      "Builds systems that help teams deliver reliable content"
+    ]
+  },
+  {
+    "number": 39,
+    "lines": [
+      "Technical art is bigger than its flashiest work",
+      "Particles and shaders are Technical Art.",
+      "They are not all of Technical Art.",
+      "Tools / Pipelines / Rigging / Validation / Optimization / Support / Systems",
+      "If you only look at the final pixels, you can miss most of the job."
+    ]
+  },
+  {
+    "number": 40,
+    "lines": [
+      "Technical art exists because production has gaps",
+      "Technical Artists work in the gaps between...",
+      "Artistic goals",
+      "Technical systems",
+      "Production reality",
+      "Game Production",
+      "Team",
+      "Tech Artists"
+    ]
+  },
+  {
+    "number": 41,
+    "lines": [
+      "Who is the technical artist?",
+      "Can step into multiple disciplines...",
+      "Broad capability does not mean unlimited ownership.",
+      "Art",
+      "Engineering",
+      "Production",
+      "Prototype",
+      "Debug",
+      "Define requirements",
+      "Repair",
+      "Automate",
+      "Improve handoffs",
+      "Implement",
+      "Build Tools",
+      "Manage dependencies"
+    ]
+  },
+  {
+    "number": 42,
+    "lines": [
+      "Role in production: reduce friction",
+      "FRICTION is...",
+      "Broken or inconsistent assets",
+      "Repetitive, error-prone work",
+      "Unreliable handoffs between applications and teams",
+      "Rendering, animation, and performance bottlenecks"
+    ]
+  },
+  {
+    "number": 43,
+    "lines": [
+      "What kinds of problems do they solve?",
+      "Broken assets and inefficient pipelines",
+      "Repetitive error-prone workflows",
+      "Rendering, animation, and performance bottlenecks"
+    ]
+  },
+  {
+    "number": 44,
+    "lines": [
+      "Support the person. Improve the system.",
+      "Start with the immediate blocker.",
+      "Get the artist moving again.",
+      "Gearbox Studio Québec — New Tales from the Borderlands,",
+      "Automated Cinematic Pipeline. Marion Guignolle, GDC 2023"
+    ]
+  },
+  {
+    "number": 45,
+    "lines": [
+      "Support the person. Improve the system.",
+      "Start with the immediate blocker.",
+      "Look for recurring friction.",
+      "One problem... or a pattern?",
+      "Gearbox Studio Québec — New Tales from the Borderlands,",
+      "Automated Cinematic Pipeline. Marion Guignolle, GDC 2023"
+    ]
+  },
+  {
+    "number": 46,
+    "lines": [
+      "Support the person. Improve the system.",
+      "Start with the immediate blocker.",
+      "Look for recurring friction.",
+      "Turn the fix into a reusable workflow.",
+      "Solve it ONCE.",
+      "Gearbox Studio Québec — New Tales from the Borderlands,",
+      "Automated Cinematic Pipeline. Marion Guignolle, GDC 2023"
+    ]
+  },
+  {
+    "number": 47,
+    "lines": [
+      "Support the person. Improve the system.",
+      "Start with the immediate blocker.",
+      "Look for recurring friction.",
+      "Turn the fix into a reusable workflow.",
+      "Measure whether the production improved.",
+      "Did the intervention help?",
+      "Gearbox Studio Québec — New Tales from the Borderlands,",
+      "Automated Cinematic Pipeline. Marion Guignolle, GDC 2023"
+    ]
+  },
+  {
+    "number": 48,
+    "lines": [
+      "conclusion",
+      "Put out the fire!"
+    ]
+  },
+  {
+    "number": 49,
+    "lines": [
+      "conclusion",
+      "Put out the fire",
+      "Fireproof the pipeline"
+    ]
+  },
+  {
+    "number": 50,
+    "lines": [
+      "Tech art is built on repeatable habits",
+      "Stay curious",
+      "Reframe & zoom out",
+      "Test assumptions",
+      "Leave breadcrumbs",
+      "Communicate early",
+      "Tools change. Strong habits persist."
+    ]
+  },
+  {
+    "number": 51,
+    "lines": [
+      "Questions – a tech artist's best tool",
+      "The 5 Why's",
+      "What outcome do we actually need?",
+      "What evidence do we have?",
+      "Who and what are connected?",
+      "What constraints matter?",
+      "How will we know the situation improved?",
+      "Be a “Yes, if…” person"
+    ]
+  },
+  {
+    "number": 52,
+    "lines": [
+      "Leave breadcrumbs for your team",
+      "Record reproduceable steps",
+      "Document decisions and failed attempts",
+      "Share evidence early",
+      "Make the next investigation easier",
+      "Media Molecule — Dreams bug-reporting & replay tools, Amy Phillips, GDC 2018"
+    ]
+  },
+  {
+    "number": 53,
+    "lines": [
+      "You do not need to know everything",
+      "Build enough understanding to move forward",
+      "Recognize when deeper expertise is needed",
+      "Test what you think you know",
+      "Teach back what you discover",
+      "“What I cannot create, I do not understand.” — Richard Feynman"
+    ]
+  },
+  {
+    "number": 54,
+    "lines": [
+      "Hard Skills",
+      "Tools and scripting",
+      "Math and rendering",
+      "Content software and game engines",
+      "Communication and collaboration",
+      "Systems thinking",
+      "Documentation and teaching",
+      "Soft Skills"
+    ]
+  },
+  {
+    "number": 56,
+    "lines": [
+      "Technical Art Specializations"
+    ]
+  },
+  {
+    "number": 57,
+    "lines": [
+      "Specializations are simply a direction",
+      "They are not an entry requirement",
+      "First, learn to investigate production problems.",
+      "Then  decide where your strengths, interests, and a team's needs meet."
+    ]
+  },
+  {
+    "number": 59,
+    "lines": [
+      "Builds artist-facing tools, validators, importers, exporters, and batch processes.",
+      "Connects DCC applications, game engines, source control, and production data"
+    ]
+  },
+  {
+    "number": 60,
+    "lines": [
+      "Creates rigs, deformation systems, retargeting workflows, and animation tools",
+      "Supports character pipelines, skinning, facial systems, cloth, hair, and runtime animation"
+    ]
+  },
+  {
+    "number": 61,
+    "lines": [
+      "Develops reusable materials, shaders, lighting features, and rendering effects",
+      "Balances visual quality, artist control, and GPU cost"
+    ]
+  },
+  {
+    "number": 62,
+    "lines": [
+      "Creates particles, destruction, fluids, weather, and other real-time effects",
+      "Builds cinematic, simulation, camera, and virtual-production workflows"
+    ]
+  },
+  {
+    "number": 63,
+    "lines": [
+      "Generates terrain, foliage, buildings,roads, and environment variation ​",
+      "Creates art-directable systems usingHoudini, PCG, rules, attributes, andconstraints​"
+    ]
+  },
+  {
+    "number": 64,
+    "lines": [
+      "Supports interface art, animation, shaders, layout systems, and asset pipelines",
+      "Ensures UI scales correctly across resolutions, platforms, languages, and performance targets"
+    ]
+  },
+  {
+    "number": 65,
+    "lines": [
+      "Profiles CPU, GPU, memory, shaders, assets, and rendering workloads",
+      "Establishes budgets, identifies bottlenecks, and develops scalable content solutions"
+    ]
+  },
+  {
+    "number": 66,
+    "lines": [
+      "Sets technical direction, standards, priorities, and cross-team strategy",
+      "Evaluates new technology, prototypes solutions, mentors teams, and communicates production risks"
+    ]
+  },
+  {
+    "number": 68,
+    "lines": [
+      "Differences in seniority levels",
+      "Level",
+      "Primary Focus",
+      "Junior",
+      "Uses established tools and workflows to produce content and resolve issues.",
+      "Mid-Level",
+      "Develops production tools and improves artist workflows.",
+      "Senior",
+      "Designs pipelines, evaluates technical approaches, and solves complex cross-disciplinary problems.",
+      "Lead",
+      "Establishes direction, reviews work, coordinates teams, and communicates production needs to leadership."
+    ]
+  },
+  {
+    "number": 69,
+    "lines": [
+      "Tech art skills transfer",
+      "GAMES",
+      "Tools Programmer",
+      "Technical Designer",
+      "Graphics",
+      "FILM & ANIMATION",
+      "Pipeline TD",
+      "Character TD",
+      "FX TD",
+      "Lighting TD",
+      "Virtual Production",
+      "SERIOUS",
+      "Digital Twins",
+      "Simulation/Training",
+      "XR",
+      "Visualization",
+      "Creative Technology",
+      "Search for the problems and skills, not just title."
+    ]
+  },
+  {
+    "number": 70,
+    "lines": [
+      "How other disciplines work with tech artists",
+      "Artists and Designers bring...",
+      "Intent, quality goals, and workflow friction.",
+      "Engineers bring...",
+      "System boundaries, dependencies, and technical constraints.",
+      "Production and QA bring...",
+      "Priority, evidence, and validation.",
+      "Everyone helps investigate, test, document."
+    ]
+  },
+  {
+    "number": 71,
+    "lines": [
+      "Pre-assessment data"
+    ]
+  },
+  {
+    "number": 75,
+    "lines": [
+      "Road to Tech art",
+      "Many different paths!"
+    ]
+  },
+  {
+    "number": 76,
+    "lines": [
+      "Different Starts, Shared Practice",
+      "Your background influences what you notice first... not where you belong."
+    ]
+  },
+  {
+    "number": 77,
+    "lines": [
+      "There Is More Than One Way to Be a Tech Artist",
+      "Art & Animation",
+      "Visual judgment and craft",
+      "Content and artist workflows",
+      "Form, motion, readability, and quality",
+      "Design, QA, Production & Generalists",
+      "Player and production context",
+      "Testing and edge cases",
+      "Priorities, handoffs, and communication",
+      "Programming & Systems",
+      "Logic and debugging",
+      "Tools and automation",
+      "Dependencies, data, and failure states",
+      "Shared Technical Art Practice",
+      "Investigate • Translate • Prototype • Validate"
+    ]
+  },
+  {
+    "number": 78,
+    "lines": [
+      "A shared Production vocabulary",
+      "Asset",
+      "DCC",
+      "Engine",
+      "Pipeline/",
+      "Workflow",
+      "Constraint",
+      "Handoff",
+      "Content used by a project.",
+      "Software used to create content.",
+      "Where content is assembled, tested, and ran.",
+      "How work moves to a usable result.",
+      "A limit requirement.",
+      "Where work, data, or responsibility moves."
+    ]
+  },
+  {
+    "number": 79,
+    "lines": [
+      "Investigate before you know the answer",
+      "What should happen?",
+      "What actually happens?",
+      "Who or what is affected?",
+      "Where does the problem first appear?",
+      "What evidence would test an assumption?",
+      "Useful questions are already Tech Art work."
+    ]
+  },
+  {
+    "number": 80,
+    "lines": [
+      "The Four lenses",
+      "Constraints",
+      "Leverage",
+      "Systems",
+      "Throughput"
+    ]
+  },
+  {
+    "number": 81,
+    "lines": [
+      "Constraints",
+      "Systems",
+      "Leverage",
+      "Throughput",
+      "What limits the solution?",
+      "What people, assets, tools, and dependencies are connected?",
+      "Can solving this once benefit many people or assets?",
+      "Does the solution help the team produce more reliable work faster?",
+      "Defining the four lenses"
+    ]
+  },
+  {
+    "number": 82,
+    "lines": [
+      "Constraints define the solution space",
+      "What cannot change?",
+      "What is limited?",
+      "What tradeoffs are acceptable?",
+      "Platform, Schedule, Performance, Quality, Tools, Team Skills"
+    ]
+  },
+  {
+    "number": 83,
+    "lines": [
+      "Constraints define the solution space",
+      "What cannot change?",
+      "What is limited?",
+      "What tradeoffs are acceptable?",
+      "Platform, Schedule, Performance, Quality, Tools, Team Skills"
+    ]
+  },
+  {
+    "number": 84,
+    "lines": [
+      "Systems REVEAL WHERE FRICTION LIVES",
+      "People, assets, tools, data,  dependencies, handoffs",
+      "Look closely at the boundaries."
+    ]
+  },
+  {
+    "number": 85,
+    "lines": [
+      "Systems REVEAL WHERE FRICTION LIVES",
+      "People, assets, tools, data,  dependencies, handoffs",
+      "Look closely at the boundaries."
+    ]
+  },
+  {
+    "number": 86,
+    "lines": [
+      "Leverage TURNS ONE FIX INTO MANY BENEFITS",
+      "Can the intervention be reused?",
+      "Can it prevent recurrence?",
+      "Standardize,  template, automate,  validate, document"
+    ]
+  },
+  {
+    "number": 87,
+    "lines": [
+      "Leverage TURNS ONE FIX INTO MANY BENEFITS",
+      "Can the intervention be reused?",
+      "Can it prevent recurrence?",
+      "Standardize,  template, automate,  validate, document"
+    ]
+  },
+  {
+    "number": 88,
+    "lines": [
+      "Throughput IS RELIABLE FLOW, NOT JUST SPEED",
+      "Less rework",
+      "Fewer handoffs",
+      "Faster feedback",
+      "More predictable results",
+      "Measure / time / errors / retries / iteration"
+    ]
+  },
+  {
+    "number": 89,
+    "lines": [
+      "Throughput IS RELIABLE FLOW, NOT JUST SPEED",
+      "Less rework",
+      "Fewer handoffs",
+      "Faster feedback",
+      "More predictable results",
+      "Measure / time / errors / retries / iteration"
+    ]
+  },
+  {
+    "number": 90,
+    "lines": [
+      "BReak"
+    ]
+  },
+  {
+    "number": 91,
+    "lines": [
+      "Technical Art case studies",
+      "Real Production Examples"
+    ]
+  },
+  {
+    "number": 92,
+    "lines": [
+      "the process",
+      "Introduce the case",
+      "Describe the scenario",
+      "Define the problem",
+      "Constraints",
+      "Systems",
+      "Leverage",
+      "Throughput",
+      "Retrospective"
+    ]
+  },
+  {
+    "number": 93,
+    "lines": [
+      "Case study 1:remedy's environment pipeline",
+      "A working pipeline with friction",
+      "Control and CrossFire 2",
+      "Northlight Engine"
+    ]
+  },
+  {
+    "number": 94,
+    "lines": [
+      "Scenario: modular sets crossed same boundary repeatedly",
+      "Assembled in 3ds Max",
+      "Exported meshes and configured collisions and materials in OmniTool",
+      "Reassembled and tested in World Editor",
+      "Repeat loop whenever modules changed"
+    ]
+  },
+  {
+    "number": 95,
+    "lines": [
+      "Define the Problem: Repetition had become normal",
+      "Observed Friction",
+      "Duplicate assembly and configuration",
+      "Repeated collision and material setup",
+      "Context switching and synchronization risk",
+      "Desired Outcome",
+      "Transfer assembled sets predictably with less repeated work",
+      "A workflow can function and still conceal friction."
+    ]
+  },
+  {
+    "number": 96,
+    "lines": [
+      "Constraint: what must a workable direction respect?",
+      "Proprietary Northlight technology",
+      "Limited tools-programmer availability",
+      "Multiple projects and shared workflows",
+      "Existing 3ds Max investment",
+      "Experienced artists with established practices"
+    ]
+  },
+  {
+    "number": 97,
+    "lines": [
+      "Systems:revealed more than a dcc problem",
+      "People: Level Artists, Technical Artists, ToolsProgrammers",
+      "Tools: 3ds Max, Maya, Perforce, Omni Tool,World Editor",
+      "Data: FBX files, Transforms, Collisions,Materials, Versions",
+      "Feedback: Conversations, Prototypes, bug reports",
+      "Remedy Ping TA Tool"
+    ]
+  },
+  {
+    "number": 98,
+    "lines": [
+      "Leverage:Reuse existing capability instead of rebuilding it",
+      "Transfer modular layouts through shared instance data.",
+      "Reuse Omni Tool and tested engine APIs.",
+      "Improve asset discovery with thumbnails and drag-and-drop.",
+      "Apply the improvements across artists, assets, and projects."
+    ]
+  },
+  {
+    "number": 99,
+    "lines": [
+      "Throughput: shorten the complete feedback loop",
+      "Configure assets earlier.",
+      "Reference and reload engine data inside Maya.",
+      "Reduce unnecessary DCC-to-engine switching.",
+      "Bring artist feedback into development sooner."
+    ]
+  },
+  {
+    "number": 100,
+    "lines": [
+      "Retrospective:direction is not the path",
+      "Initial Direction",
+      "Move to Maya",
+      "Build a separate Maya asset browser",
+      "New Evidence",
+      "Syncing assets still unresolved.",
+      "In-engine asset browser already existed",
+      "Immediate problem was missing thumbnails",
+      "Updated Direction",
+      "Connect Omni Tool and engine APIs to Maya",
+      "Thumbnails and drag-and-drop tools",
+      "Reuse the Omni Tool and engine capabilities,",
+      "Transfer lightweight data from Maya",
+      "Shorten the setup–test–revision loop"
+    ]
+  },
+  {
+    "number": 101,
+    "lines": [
+      "Case study 2: resident evil 7",
+      "A capture technology became useful as part of a larger production system"
+    ]
+  },
+  {
+    "number": 103,
+    "lines": [
+      "Scenario:photorealism raised the cost of asset creation",
+      "RE7 pursued photoreal visuals and full VR support.",
+      "Conventional production methods were too slow and costly at the required fidelity.",
+      "Capcom developed RE Engine alongside the game."
+    ]
+  },
+  {
+    "number": 104,
+    "lines": [
+      "Define the Problem: Create usable realism faster",
+      "Observed Friction",
+      "High-fidelity manual asset creation required substantial time and labor.",
+      "Desired Outcome",
+      "Establish a strong realistic baseline.",
+      "Preserve Resident Evil art direction.",
+      "Produce data that could reliably reach the engine.",
+      "Central Question",
+      "How could Capcom increase asset quality without simply multiplying manual work?"
+    ]
+  },
+  {
+    "number": 105,
+    "lines": [
+      "Constraints:Capture shifted work rather than eliminating it",
+      "Quality: photorealism still needed character and art direction.",
+      "Production: studio equipment, actors, casting, makeup, and costumes.",
+      "Technical: captured data still required processing, materials, deformation, and engine integration.",
+      "Runtime: the result had to support VR and performance requirements."
+    ]
+  },
+  {
+    "number": 106,
+    "lines": [
+      "People crossed traditional disciplinary boundaries.",
+      "Technical Artists connected experimental capture to repeatable asset production.",
+      "Systems:Photogrammetry Connected Physical and Digital Production"
+    ]
+  },
+  {
+    "number": 107,
+    "lines": [
+      "Leverage:Standardize the Starting Point",
+      "A standardized capture setup produced consistent starting data.",
+      "Multi-angle data could be generated in one capture session.",
+      "The shared pipeline allowed artists to focus on refinement, direction, and integration."
+    ]
+  },
+  {
+    "number": 108,
+    "lines": [
+      "Throughput:Measure Time to an Engine-Ready Asset",
+      "Capture accelerated baseline creation.",
+      "Predictable processing and integration protected that gain.",
+      "Faster feedback in RE Engine left more time for refinement.",
+      "Useful metric: time from physical subject to validated in-engine asset."
+    ]
+  },
+  {
+    "number": 109,
+    "lines": [
+      "Retrospective:the technology wasn't the whole solution",
+      "Capture alone was insufficient.",
+      "Upstream planning determined what entered the pipeline.",
+      "Downstream processing made the data usable.",
+      "The production system made photogrammetry repeatable."
+    ]
+  },
+  {
+    "number": 110,
+    "lines": [
+      "Different interventions, same reasoning",
+      "Remedy",
+      "Resident Evil 7",
+      "Production problem",
+      "Repeated cross-tool work",
+      "Scaling photoreal asset creation",
+      "Intervention",
+      "Connect and reuse existing systems",
+      "Build a capture-centered pipeline",
+      "Shared lesson",
+      "Evidence before implementation"
+    ]
+  },
+  {
+    "number": 111,
+    "lines": [
+      "The Four Lenses Guide the Analysis; the Cycle Organizes the Response",
+      "ANALYZE WITH",
+      "Constraints • Systems • Leverage • Throughput",
+      "↓",
+      "RECORD WITH",
+      "Problem → Investigate → Intervention → Impact → Tradeoff",
+      "Printed handout note: “Technical Art Lens” refers to this response cycle."
+    ]
+  },
+  {
+    "number": 112,
+    "lines": [
+      "Lab 1: think like a technical artist​",
+      "Investigating Real",
+      "Production Examples"
+    ]
+  },
+  {
+    "number": 115,
+    "lines": [
+      "Lab 1 group:10-15 min."
+    ]
+  },
+  {
+    "number": 116,
+    "lines": [
+      "Share and discussion",
+      "Groups briefly explain their reasoning",
+      "Compare different valid approaches",
+      "Tech Art problems rarely have one answer!"
+    ]
+  },
+  {
+    "number": 118,
+    "lines": [
+      "Problem 1 reveal – beamng.drive",
+      "Standardize names, scale, pivots",
+      "Validate before export/import",
+      "Catch errors earlier in the pipeline"
+    ]
+  },
+  {
+    "number": 120,
+    "lines": [
+      "Problem 2 reveal – horizon zero dawn",
+      "Profile before cutting content",
+      "Reduce detail with distance",
+      "Preserve the visual target"
+    ]
+  },
+  {
+    "number": 122,
+    "lines": [
+      "Problem 3 reveal – far cry primal",
+      "Design animation for reuse",
+      "Retarget across proportions",
+      "Automate repeatable cleanup"
+    ]
+  },
+  {
+    "number": 124,
+    "lines": [
+      "Problem 4 reveal – THE ORDER: 1886",
+      "Separate shared from unique",
+      "Build reusable material templates",
+      "Inherit instead of rebuild"
+    ]
+  },
+  {
+    "number": 126,
+    "lines": [
+      "Problem 5 reveal – far cry 5",
+      "Automate scale, not art direction",
+      "Expose meaningful controls",
+      "Allow local overrides"
+    ]
+  },
+  {
+    "number": 128,
+    "lines": [
+      "Problem 6 reveal – titanfall 2",
+      "Treat memory as a budget",
+      "Prioritize visible detail",
+      "Stream resolution dynamically"
+    ]
+  },
+  {
+    "number": 130,
+    "lines": [
+      "Problem 7 reveal – unreal normal map pipeline",
+      "Find where the data changes",
+      "Test one variable at a time",
+      "Standardize export/import settings"
+    ]
+  },
+  {
+    "number": 132,
+    "lines": [
+      "Problem 8 reveal – riot games",
+      "Functionality isn't enough",
+      "Design for artist trust",
+      "Observe, test, iterate"
+    ]
+  },
+  {
+    "number": 133,
+    "lines": [
+      "Assignment 1:technical art observation entry",
+      "Real Production Examples"
+    ]
+  },
+  {
+    "number": 134,
+    "lines": [
+      "Journal Entry 1: Observe the Tech Art Behind a Game",
+      "Introduce",
+      "Your background or interests and one of your favorite games.",
+      "Observe",
+      "Choose one feature, effect, asset, system, workflow, or production challenge from your favorite game.",
+      "Analyze",
+      "Explain where Tech Art may be involved.",
+      "Use at least two of the Four Lenses.",
+      "Investigate",
+      "What would you research, measure, test, or ask before reaching a conclusion?",
+      "Assignment details",
+      "Due: Wednesday, September 9",
+      "200–300 words",
+      "Or: 2–4 annotated screenshots with brief captions",
+      "10 points",
+      "Approximately 30–45 minutes",
+      "Full prompt and rubric on Canvas",
+      "You do not need to reverse-engineer the “correct” solution. Make a focused observation, explain your reasoning, and identify what you would investigate next."
+    ]
+  },
+  {
+    "number": 135,
+    "lines": [
+      "Thank you",
+      "Anthony Monteagudo",
+      "anthony.monteagudo@duke.edu"
+    ]
+  }
+]

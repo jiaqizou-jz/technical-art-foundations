@@ -1,0 +1,1119 @@
+[
+  {
+    "number": 1,
+    "lines": [
+      "APPLIED MATH I",
+      "For Technical Artists",
+      "WEEK 5"
+    ]
+  },
+  {
+    "number": 2,
+    "lines": [
+      "Goal",
+      "Understand foundational math used by Technical Artists.",
+      "Know where to apply vectors, spaces, transforms, and rotations.",
+      "Find direction and distance between objects.",
+      "How to utilize dot and cross products.",
+      "Trace points through transforms.",
+      "QUESTIONWhat should change?",
+      "CALCULATION",
+      "What do the numbers represent?",
+      "EXPERIMENT",
+      "Does the result match?"
+    ]
+  },
+  {
+    "number": 3,
+    "lines": [
+      "agenda",
+      "4:30 – 4:35",
+      "Why Technical Artists Need Math",
+      "4:35 – 4:55",
+      "Vectors",
+      "4:55 – 5:20",
+      "Dot & Cross Products",
+      "5:20 – 5:45",
+      "Lab 1 – Visualizer I",
+      "5:45 – 6:00",
+      "Break",
+      "6:00 – 6:20",
+      "Coordinate Spaces, Matrices & Hierarchies",
+      "6:20 – 6:35",
+      "Rotations & Interpolation",
+      "6:35 – 6:50",
+      "Lab 2 – Visualizer II",
+      "6:50 – 7:00",
+      "Wrap-Up, Midterm Discussion"
+    ]
+  },
+  {
+    "number": 4,
+    "lines": [
+      "Math answers practical questions",
+      "How do we move toward a target at a chosen speed?",
+      "Direction × Speed × Time",
+      "Which surfaces face upward?",
+      "Surface direction · Reference Direction",
+      "Where is this object's corner in world space?",
+      "Local point × World Matrix"
+    ]
+  },
+  {
+    "number": 8,
+    "lines": [
+      "Vectors"
+    ]
+  },
+  {
+    "number": 9,
+    "lines": [
+      "Vector definitions",
+      "Position",
+      "Coordinates relative to an origin",
+      "Displacement",
+      "Change from one position to another",
+      "Direction",
+      "Which way; often represented by a unit vector",
+      "Velocity",
+      "Displacement per unit time",
+      "Normal",
+      "A direction perpendicular to a surface"
+    ]
+  },
+  {
+    "number": 10,
+    "lines": [
+      "Positions & displacement",
+      "position",
+      "displacement",
+      "Tells us where a point is.",
+      "Tells us how to travel between points.",
+      "Both can have three components.",
+      "Their meanings differ.",
+      "S =",
+      "Start position",
+      "E = Destination position",
+      ".",
+      "a = E – S",
+      "position +displacement = position"
+    ]
+  },
+  {
+    "number": 11,
+    "lines": [
+      "Position",
+      "Point A = (1,2,0) cm (in world space).",
+      "1 along X",
+      "2 along Y",
+      "0 along Z",
+      "A position needs an origin, axes, and units.",
+      "origin and axes give numbers meaning.",
+      "Origin + Axes + Units"
+    ]
+  },
+  {
+    "number": 12,
+    "lines": [
+      "direction",
+      "A direction tells us which way a vector points.",
+      "Vectors (3, 4, 0) and (6, 8, 0) point the same direction.",
+      "The second vector is twice as long.",
+      "Does moving the drawn arrow change its direction?",
+      "Same direction. Different length."
+    ]
+  },
+  {
+    "number": 13,
+    "lines": [
+      "Surface normals",
+      "A surface normal points perpendicular to a surface.",
+      "It describes a direction, not a position.",
+      "Which way should this face point?",
+      "Green Normal:",
+      "Perpendicular to the surface"
+    ]
+  },
+  {
+    "number": 14,
+    "lines": [
+      "Vector components",
+      "v = (3, 4, 0)",
+      "X Component: 3 along X",
+      "Y Component: 4 along Y",
+      "Z Component: 0 along Z",
+      "The component steps combine into a vector.",
+      "Component steps construct the diagonal vector.",
+      "x     y    z"
+    ]
+  },
+  {
+    "number": 15,
+    "lines": [
+      "subtraction",
+      "Displacement = Destination − Start",
+      "B = (4, 6, 0), A = (1, 2, 0)",
+      "B − A = ...",
+      "= (4, 6, 0) − (1, 2, 0)",
+      "= (4 – 1, 6 – 2, 0 – 0)",
+      "= (3, 4, 0)",
+      "What does A − B represent?",
+      "The displacement points from A to B."
+    ]
+  },
+  {
+    "number": 16,
+    "lines": [
+      "addition",
+      "Point + Displacement = New Point",
+      "Start at A = (1, 2, 0)",
+      "Add Displacement (3, 4, 0)",
+      "(1, 2, 0) + (3, 4, 0) = (4, 6, 0)",
+      "Arrive at B = (4, 6, 0)"
+    ]
+  },
+  {
+    "number": 17,
+    "lines": [
+      "magnitude",
+      "‖v‖ means the length of v",
+      "‖v‖ = √(vₓ² + vᵧ² + v_z²)",
+      "‖(3,4,0)‖ = √(9 + 16)",
+      "= 5",
+      "Distance between points A to B = ‖B − A‖",
+      "The right triangle exposes the length calculation."
+    ]
+  },
+  {
+    "number": 18,
+    "lines": [
+      "normalization",
+      "Divide by the vector's length",
+      "v̂ = v / ‖v‖, when ‖v‖ > 0",
+      "(3, 4, 0) / 5 = (0.6, 0.8, 0)",
+      "Same direction, length 1",
+      "A zero vector has no direction to normalize."
+    ]
+  },
+  {
+    "number": 19,
+    "lines": [
+      "Scalar multiplication",
+      "k v = (k vₓ, k vᵧ, k v_z)",
+      "2v = 2(3, 4, 0) = (6, 8, 0)",
+      "2v doubles every component.",
+      "−v reverses the direction.",
+      "A positive scalar changes length while keeping direction."
+    ]
+  },
+  {
+    "number": 20,
+    "lines": [
+      "VelocitY &elapsed time",
+      "velocity = displacement / elapsed time",
+      "position_next = position + velocity × Δt",
+      "Units: distance per second.",
+      "Constant velocity: v = (3,0,0) cm/s.",
+      "p_next = p + v Δt",
+      "Δt is the elapsed time in seconds.",
+      "Equal time steps produce equal displacements at constant velocity."
+    ]
+  },
+  {
+    "number": 21,
+    "lines": [
+      "direction toward a target",
+      "d = target position − object position",
+      "u = d / ‖d‖, if ‖d‖ > 0 (length is nonzero).",
+      "Use u for movement, character, light, camera aim direction, etc.",
+      "Use ‖d‖ to measure distance.",
+      "One direction alone does not determine roll.",
+      "The direction points toward the target; its length measures distance."
+    ]
+  },
+  {
+    "number": 22,
+    "lines": [
+      "Visualizer introduction"
+    ]
+  },
+  {
+    "number": 23,
+    "lines": [
+      "Meet the visualizer",
+      "S is the start point.",
+      "E is the end point.",
+      "World space (cm)",
+      "a = E - S",
+      "Predict. Adjust. Read Results."
+    ]
+  },
+  {
+    "number": 28,
+    "lines": [
+      "Vector investigation",
+      "Move S and E.",
+      "Swap S and E.",
+      "Place E exactly on S.",
+      "Predict, observe, explain. What surprised you?"
+    ]
+  },
+  {
+    "number": 29,
+    "lines": [
+      "Vector investigations",
+      "Swap S and E",
+      "Displacement = (-3, -4, 0)",
+      "Length = 5 cm",
+      "Unit direction = (-0.6, -0.8, 0)",
+      "Place S on E",
+      "Displacement = (0, 0, 0)",
+      "Length = 0 cm",
+      "Unit direction = UNDEFINED: |a| = 0",
+      "Move S and E",
+      "Displacement = (3, -1, 0)",
+      "Length = 3.1623 cm",
+      "Unit direction = (0.9487, -0.3162, 0)"
+    ]
+  },
+  {
+    "number": 30,
+    "lines": [
+      "two connected movements",
+      "a moves from S to E.",
+      "b moves from E to W.",
+      "a + b goes directly from S to W.",
+      "a = E − S = (3,4,0)",
+      "b = W − E = (3,−4, 0)",
+      "a + b = (6,0,0) = W – S",
+      "Move E with S and W fixed. Why does the sum stay the same?"
+    ]
+  },
+  {
+    "number": 31,
+    "lines": [
+      "movement at chosen speed​",
+      "S = (0, 0, 0), E = (3, 4, 0)",
+      "u = (0.6, 0.8, 0)",
+      "Speed = 2 cm/s, Δt = 0.5 s",
+      "Travel = 2 × 0.5 = 1 cm",
+      "Movement = u × 1 = (0.6, 0.8, 0) cm",
+      "New position = S + movement",
+      "= (0.6, 0.8, 0)",
+      "Try “Half the time”: Δt = 0.25 s. What halves?"
+    ]
+  },
+  {
+    "number": 32,
+    "lines": [
+      "Move both points",
+      "Start: S = (0, 0, 0), E = (3, 4, 0)",
+      "Move both by (1, 2, 0):",
+      "S = (1, 2, 0), E = (4, 6, 0)",
+      "a = (4, 6, 0) − (1, 2, 0)",
+      "= (3, 4, 0)",
+      "‖a‖ = 5,   u = (0.6, 0.8, 0)",
+      "Predict which values change before editing the two points."
+    ]
+  },
+  {
+    "number": 34,
+    "lines": [
+      "DIRECTION ≠ DISTANCE",
+      "The displacement to E is 3 cm upward.",
+      "The travel during this time step is 2 cm.",
+      "a = (0, 3, 0),  ‖a‖ = 3 cm",
+      "u = (0, 1, 0)",
+      "Travel = 4 × 0.5 = 2 cm",
+      "Movement = (0, 2, 0) cm",
+      "New position = (1, 3, 0)",
+      "E defines a direction; speed × time determines how far we move."
+    ]
+  },
+  {
+    "number": 36,
+    "lines": [
+      "Vector investigation",
+      "move the start or endpoint.",
+      "Predict which components and lengths change.",
+      "Try the zero-vector example.",
+      "A = B"
+    ]
+  },
+  {
+    "number": 37,
+    "lines": [
+      "Dot product"
+    ]
+  },
+  {
+    "number": 38,
+    "lines": [
+      "Angles & the Unit circle",
+      "On the unit circle: x = cos θ, y = sin θ.",
+      "θ = 0°: (x,y) = (1,0)",
+      "θ = 90° = π/2 radians: (x,y) = (0,1)",
+      "θ = 180° = π radians: (x,y) = (−1,0)",
+      "cos²θ + sin²θ = 1",
+      "Python sin/cos use radians."
+    ]
+  },
+  {
+    "number": 39,
+    "lines": [
+      "Dot product",
+      "Dot product measures alignment.",
+      "For unit vectors: a · b = cos(θ)",
+      "a · b = ‖a‖ ‖b‖ cos θ",
+      "a · b = ax bx + ay by + az bz",
+      "For non-zero inputs:​"
+    ]
+  },
+  {
+    "number": 42,
+    "lines": [
+      "Angle: remove the lengths",
+      "Divide out the two lengths to isolate angle.",
+      "θ compares the arrow directions, with tails imagined together.",
+      "First check ‖a‖ > 0 and ‖b‖ > 0.",
+      "c = (a · b) / (‖a‖ ‖b‖)",
+      "θrad = acos(clamp(c, −1, 1))",
+      "θdeg = θrad × 180 / π",
+      "If either vector has zero length, the angle is undefined."
+    ]
+  },
+  {
+    "number": 43,
+    "lines": [
+      "Projection onto a direction",
+      "Let u be a unit guide direction.",
+      "k=v·u is a signed amount.",
+      "p=ku is the projected vector.",
+      "For v=(3,4,0), u=(1,0,0): p=(3,0,0).",
+      "The projected vector lies on the guide; the dashed residual is perpendicular."
+    ]
+  },
+  {
+    "number": 44,
+    "lines": [
+      "Worked projection: locating H",
+      "g = W − S; require ‖g‖ > 0",
+      "u = g / ‖g‖",
+      "k = (E − S) · u = 3 cm   [signed scalar]",
+      "ku = (3,0,0)                    [displacement]",
+      "H = S + ku = (3,0,0)     [position]",
+      "r = E − H = (0,4,0)",
+      "r · u = 0: residual is perpendicular."
+    ]
+  },
+  {
+    "number": 46,
+    "lines": [
+      "Facing check with dot",
+      "Forward f=(1,0,0).",
+      "Unit target direction u=(0.6,0.8,0).",
+      "f·u = 0.6, so the target is in front.",
+      "Dot alone does not test visibility.",
+      "Aligned, perpendicular, and opposed unit directions."
+    ]
+  },
+  {
+    "number": 47,
+    "lines": [
+      "Material graph: directional mask",
+      "N and L must be directions in the same space.",
+      "m = max(dot(normalize(N),normalize(L)),0).",
+      "Display m as an unlit grayscale mask.",
+      "Predict the result for aligned, perpendicular, and opposed inputs."
+    ]
+  },
+  {
+    "number": 48,
+    "lines": [
+      "Material graph: dot in unreal engine",
+      "PixelNormalWS supplies N in world space.",
+      "Use U=(0,0,1) for Unreal’s Z-up axis.",
+      "Normalize N, take DotProduct with U, then Saturate.",
+      "Preview through Unlit Emissive Color.",
+      "N = VertexNormalWS; V = CameraVectorWS",
+      "f = clamp(N · V, 0, 1)",
+      "rim = (1 − f)³",
+      "Facing camera → dark; grazing angle → bright."
+    ]
+  },
+  {
+    "number": 49,
+    "lines": [
+      "A mask can become a material blend",
+      "A = rock color; B = snow color.",
+      "Use the facing mask m as Lerp’s Alpha.",
+      "Color = (1−m)A + mB.",
+      "If the top appears rocky, which two Lerp inputs might be reversed?",
+      "m=0: all A",
+      "m=1: all B",
+      "m=0.25: 75% A + 25% B",
+      "Scalar example: 0.75×0.2 + 0.25×0.8 = 0.35"
+    ]
+  },
+  {
+    "number": 50,
+    "lines": [
+      "cross product"
+    ]
+  },
+  {
+    "number": 51,
+    "lines": [
+      "Cross product",
+      "a × b is perpendicular to both inputs when nonzero.",
+      "Swapping a and b reverses c.",
+      "Parallel inputs produce zero.",
+      "Returns a vector",
+      "c = a × b",
+      "-c = b × a",
+      "c · a = 0,   c · b = 0",
+      "Visualizer: 07 · Cross: plane normal"
+    ]
+  },
+  {
+    "number": 52,
+    "lines": [
+      "Right hand rule",
+      "b × a = −(a × b)",
+      "What changes when we swap the inputs?"
+    ]
+  },
+  {
+    "number": 53,
+    "lines": [
+      "Cross product – components",
+      "Use matching component pairs with their signs.",
+      "cx = aybz − azby",
+      "cy = azbx − axbz",
+      "cz = axby − aybx",
+      "‖c‖ = ‖a‖ ‖b‖ sin θ"
+    ]
+  },
+  {
+    "number": 54,
+    "lines": [
+      "Cross-product length is area",
+      "The inputs span a parallelogram.",
+      "a × b = (aᵧb_z − a_zbᵧ, a_zbₓ − aₓb_z, aₓbᵧ − aᵧbₓ)",
+      "‖a×b‖  = ‖a‖ ‖b‖ sin(θ).",
+      "Swapping inputs reverses the result.",
+      "When does the area become zero?",
+      "‖a × b‖ = ‖a‖ ‖b‖ sin θ",
+      "Triangle area = ½‖a × b‖",
+      "07 · Cross: plane normal"
+    ]
+  },
+  {
+    "number": 55,
+    "lines": [
+      "Finding a plane's unit normal",
+      "a = (3, 4, 0)",
+      "b = (3, −4, 0)",
+      "The plane normal is undefined for parallel inputs.",
+      "c = a × b = (0, 0, −24)",
+      "unit normal n = (0, 0, −1)",
+      "07 · Cross: plane normal"
+    ]
+  },
+  {
+    "number": 57,
+    "lines": [
+      "zero cross product",
+      "Zero cross product has no unique normal.",
+      "Parallel & Zero Inputs: a × b = 0",
+      "Do not normalize the zero result.",
+      "What should a tool show instead of an arbitrary normal?"
+    ]
+  },
+  {
+    "number": 59,
+    "lines": [
+      "material graph: displaying a normal",
+      "For two nonparallel surface tangents, n=normalize(t₁×t₂).",
+      "c = tangentU × tangentV, using a common space.",
+      "For nondegenerate tangents: n = normalize(c).",
+      "Normal components can be negative.",
+      "RGB Display Color = 0.5n + 0.5.",
+      "n=(0,1,0) gives RGB=(0.5,1,0.5)."
+    ]
+  },
+  {
+    "number": 60,
+    "lines": [
+      "material graph: cross in unreal engine",
+      "CrossProduct(A, B) returns a perpendicular vector.",
+      "A ≈ (0,1,0), B ≈ (0,0,1) → A×B ≈ (1,0,0).",
+      "The published graph feeds that directly to Base Color → red.",
+      "It does NOT normalize or remap negative values.",
+      "For a general signed-normal display: normalize(c) × 0.5 + 0.5."
+    ]
+  },
+  {
+    "number": 61,
+    "lines": [
+      "LAB pt. 1:Visualizer Playground"
+    ]
+  },
+  {
+    "number": 62,
+    "lines": [
+      "BREAK"
+    ]
+  },
+  {
+    "number": 63,
+    "lines": [
+      "Matrices",
+      "Represent a transformation with numbers."
+    ]
+  },
+  {
+    "number": 66,
+    "lines": [
+      "matrices map basis directions",
+      "Transforms change positions and directions.",
+      "Basis means the local X, Y, and Z directions.",
+      "The matrix describes where those directions land.",
+      "Track where local X, Y, and Z land.",
+      "Other vectors follow from component weights."
+    ]
+  },
+  {
+    "number": 67,
+    "lines": [
+      "Identity matrix",
+      "Identity leaves coordinates unchanged.",
+      "p I = p",
+      "I M = M I = M",
+      "Ex. [1  2  0  1] I = [1  2  0  1]"
+    ]
+  },
+  {
+    "number": 68,
+    "lines": [
+      "Points & directions",
+      "Point:",
+      "[x y z 1]",
+      "Translation changes position.",
+      "Direction:",
+      "[x y z 0]",
+      "Translation leaves vector unchanged.",
+      "Same matrix. Different w."
+    ]
+  },
+  {
+    "number": 69,
+    "lines": [
+      "One matrix, two kinds of input",
+      "Using the same rotated, translated M:",
+      "Point:",
+      "[1  2  0  1] M = [1  1  0  1]",
+      "Direction:",
+      "[1  2  0  0] M = [−2  1  0  0]",
+      "Rotation affects both.",
+      "Translation affects the point only.",
+      "-1"
+    ]
+  },
+  {
+    "number": 71,
+    "lines": [
+      "Coordinate spaces",
+      "What are coordinates relative to?"
+    ]
+  },
+  {
+    "number": 72,
+    "lines": [
+      "A coordinate frame",
+      "Origin: where zero is",
+      "Basis: directions used to measure",
+      "Units: the size of one step"
+    ]
+  },
+  {
+    "number": 73,
+    "lines": [
+      "Coordinates  and basis directions",
+      "A coordinate tells us how much of each basis direction to use.",
+      "Origin: (3, 0, 0)",
+      "Rotation: +90° about Z",
+      "Local (1, 2, 0) → World (1, 1, 0)",
+      "Xf = (0,1,0)",
+      "Yf = (−1,0,0)",
+      "Zf = (0,0,1)",
+      "Pworld = Of + xXf + yYf + zZf",
+      "(3,0,0) + 1(0,1,0) + 2(−1,0,0) = (1,1,0)",
+      "= (-1, 0, 0)",
+      "= (0, 1, 0)"
+    ]
+  },
+  {
+    "number": 74,
+    "lines": [
+      "Camera space",
+      "The camera is the reference frame.",
+      "Moving the camera changes the scene’s camera-space coordinates.",
+      "V = Cworld⁻¹",
+      "pview = pworld V",
+      "Pview = Pworld − C = (3, 2, −6)",
+      "The point can stay still while its view coordinates change.",
+      "For an unrotated, unscaled camera only:",
+      "A stationary world point changes camera-space coordinates when the camera moves."
+    ]
+  },
+  {
+    "number": 75,
+    "lines": [
+      "Camera space",
+      "→ projection"
+    ]
+  },
+  {
+    "number": 77,
+    "lines": [
+      "Tangent space",
+      "T and B lie along the surface.",
+      "N is perpendicular to it.",
+      "d_world = xT + yB + zN",
+      "Which tangent-space component measures “away from the surface”?"
+    ]
+  },
+  {
+    "number": 78,
+    "lines": [
+      "Horizon zero dawn: placement data",
+      "Position",
+      "Where the instance goes",
+      "Normal + Basis",
+      "How its axes point",
+      "Transform",
+      "Places the whole object",
+      "Guerrilla / Jaap van Muijden · GDC 2017 · PDF pp. 30, 32–33"
+    ]
+  },
+  {
+    "number": 79,
+    "lines": [
+      "Move the point or change the frame",
+      "Move the Point",
+      "Its world position changes.",
+      "Keep P fixed. Move the reference. Which numbers change?",
+      "Change the Frame",
+      "The same point gets a different coordinate description."
+    ]
+  },
+  {
+    "number": 80,
+    "lines": [
+      "Choose the frame first",
+      "Express compared inputs in the same frame.",
+      "World",
+      "Compare objects across the scene.",
+      "Local / parent",
+      "Describe an offset from an object.",
+      "Camera",
+      "Describe a point relative to the view.",
+      "Tangent",
+      "Describe a direction along a surface."
+    ]
+  },
+  {
+    "number": 83,
+    "lines": [
+      "Matrix operations"
+    ]
+  },
+  {
+    "number": 84,
+    "lines": [
+      "Multiply a point by a matrix",
+      "p = [3 4 0 1]",
+      "1: x′ = 3(1) + 4(0) + 0(0) + 1(10) = 13",
+      "2: y' = 3(0) + 4(1) + 0(0) + 1(20) = 24",
+      "3: z' = 3(0) + 4(0) + 0(1) + 1(30) = 30",
+      "4: w' = 3(0) + 4(0) + 0(0) + 1(1) = 1",
+      "M",
+      "×",
+      "p' = [13 24 30 1]",
+      "whole row · one column = one output component"
+    ]
+  },
+  {
+    "number": 86,
+    "lines": [
+      "Transforming example object",
+      "Local coordinates use the  object's frame.",
+      "Local coordinates stay fixed.",
+      "World position changes.",
+      "Box:",
+      "object being transformed",
+      "Yellow marker: tracked local corner",
+      "plocal = (0.9, 0.175, 0.5)"
+    ]
+  },
+  {
+    "number": 87,
+    "lines": [
+      "Translation matrix",
+      "Translation adds an offset to a point.",
+      "Translation changes positions, not direction vectors.",
+      "(1+3, 2+0, 0+0) = (4, 2, 0)",
+      "= [4  2  0  1]",
+      "x′ = x + 3"
+    ]
+  },
+  {
+    "number": 88,
+    "lines": [
+      "Object translate",
+      "Translate +3 along world X",
+      "Local corner's coordinates stay fixed, its world position changes.",
+      "plocal = (0.9, 0.175, 0.5)",
+      "pworld = (0.9, 0.175, 0.5)",
+      "pworld = (3.9, 0.175, 0.5)",
+      "Before",
+      "After"
+    ]
+  },
+  {
+    "number": 89,
+    "lines": [
+      "scale matrix",
+      "Scale by 2 doubles the offset from the origin.",
+      "= [2  4  0  1]",
+      "x′ = 2x,  y′ = 2y,  z′ = 2z"
+    ]
+  },
+  {
+    "number": 90,
+    "lines": [
+      "Object scale",
+      "Scale acts relative to an origin or pivot.",
+      "Same pivot at the world origin",
+      "Scale (1, 1, 1)",
+      "World (0.9, 0.175, 0.5)",
+      "Scale (2, 2, 2)",
+      "World (1.8, 0.35, 1)",
+      "Before",
+      "After",
+      "Local point stays (0.9, 0.175, 0.5)"
+    ]
+  },
+  {
+    "number": 91,
+    "lines": [
+      "Scale in motion"
+    ]
+  },
+  {
+    "number": 92,
+    "lines": [
+      "rotation matrix",
+      "Positive rotation turns +X toward +Y.",
+      "x′ = x cos θ − y sin θ",
+      "y′ = x sin θ + y cos θ",
+      "= [0  1  0  1]",
+      "x′ = −y,  y′ = x, z′ = z",
+      "+90° about Z",
+      "+Y",
+      "+X"
+    ]
+  },
+  {
+    "number": 93,
+    "lines": [
+      "Object rotation",
+      "World offsets follow scene axes.",
+      "Local offsets follow object axes.",
+      "Parent rotation: 0°",
+      "Parent rotation: +60° about Z",
+      "Before",
+      "After",
+      "A local axis can point in a different world direction."
+    ]
+  },
+  {
+    "number": 94,
+    "lines": [
+      "Multiply a matrix by a matrix",
+      "[1  2  0  1] (ST) = [5  4  0  1]",
+      "row i of the first matrix · column j of the second gives entry (i, j)"
+    ]
+  },
+  {
+    "number": 96,
+    "lines": [
+      "Transform order matters",
+      "Scale ×2, then translate +3",
+      "[1  0  0  1] ST = [5  0  0  1]",
+      "Translate +3, then scale ×2",
+      "[1  0  0  1] TS = [8  0  0  1]",
+      "Same matrices. Different order. Different result."
+    ]
+  },
+  {
+    "number": 98,
+    "lines": [
+      "Inverse reverses mapping",
+      "Forward",
+      "Local point times M gives world coordinates.",
+      "pworld = plocal M",
+      "Reverse",
+      "Multiply by M⁻¹",
+      "plocal = pworld M⁻¹",
+      "The inverse must exist. A zero scale loses information.",
+      "(1, 2, 0)  →  (4, 2, 0)  →  (1, 2, 0)",
+      "+3 X",
+      "-3 X"
+    ]
+  },
+  {
+    "number": 99,
+    "lines": [
+      "Parent & Child transforms",
+      "The child keeps its local placement.",
+      "Its world placement follows the parent.",
+      "Mchild world = Mchild local Mparent world",
+      "What can stay constant when the parent moves?"
+    ]
+  },
+  {
+    "number": 100,
+    "lines": [
+      "Unreal sockets: props follow bones",
+      "BoneThe moving parent frame",
+      "Socket",
+      "A bone-relative offset",
+      "Mworld = Mlocal Mparent",
+      "What stays local when the parent moves?"
+    ]
+  },
+  {
+    "number": 101,
+    "lines": [
+      "Rotations & interpolation",
+      "Orientation describes how an object is turned.",
+      "Interpolation chooses an intermediate value.",
+      "We will compare the paths between the same poses.",
+      "Start: Identity",
+      "End: XYZ Euler (90°, 90°, 0°)"
+    ]
+  },
+  {
+    "number": 102,
+    "lines": [
+      "Rotation",
+      "order",
+      "Apply +90° about fixed X, then fixed Y.",
+      "Reverse the same two operations.",
+      "The final orientations can differ.",
+      "Fixed axes: X then Y",
+      "Fixed axes: Y then X"
+    ]
+  },
+  {
+    "number": 103,
+    "lines": [
+      "Gimbal lock",
+      "At some Euler configurations, two rotation axes align.",
+      "Two controls then describe the same axis of rotation.",
+      "The object can still occupy that orientation.",
+      "When two rotation axes align, two controls act about the same axis."
+    ]
+  },
+  {
+    "number": 104,
+    "lines": [
+      "Axis-angle rotation",
+      "A rotation can be described by an axis and an angle.",
+      "Use a unit axis u.",
+      "Example: u=(0,0,1), θ=90°.",
+      "The axis stays fixed during the rotation.",
+      "Axis: +Z, out of the screen",
+      "Positive rotation about +Z turns +X toward +Y."
+    ]
+  },
+  {
+    "number": 105,
+    "lines": [
+      "Unit quaternions",
+      "A unit quaternion represents a rotation.",
+      "Component order: (x, y, z, w)",
+      "‖u‖ = 1",
+      "q = (ux sin(θ/2), uy sin(θ/2), uz sin(θ/2), cos(θ/2))",
+      "u = (0,0,1),  θ = 90°,  θ/2 = 45°",
+      "q ≈ (0,0,0.7071,0.7071)",
+      "For a unit quaternion: x² + y² + z² + w² = 1."
+    ]
+  },
+  {
+    "number": 108,
+    "lines": [
+      "Linear interpolation",
+      "Lerp chooses a fraction between two values.",
+      "Duration > 0",
+      "For a fixed duration, t uses t = elapsed / duration",
+      "t = 0: local x = 0",
+      "t = 0.5: local x = 2",
+      "t = 1: local x = 4",
+      "lerp(a,b,t) = (1 − t)a + tb​",
+      "t = clamp(elapsed / duration, 0, 1)​",
+      "At t = 0 we get a. At t = 1 we get b."
+    ]
+  },
+  {
+    "number": 109,
+    "lines": [
+      "Orientation interpolation",
+      "Euler component LERP",
+      "Quaternion SLERP",
+      "Blends three angle values"
+    ]
+  },
+  {
+    "number": 111,
+    "lines": [
+      "Motion warping: animation meets a target",
+      "Warp disabled",
+      "Warp enabled",
+      "Motion warping adjusts root motion during a chosen animation window to meet a target transform.",
+      "Target = position + orientation."
+    ]
+  },
+  {
+    "number": 112,
+    "lines": [
+      "orientation investigation",
+      "Open Spaces & rotations, Orientation interpolation.",
+      "Compare t=0, 0.5, and 1 for both methods.",
+      "Use Play preview to watch the paths.",
+      "The objects’ spacing is for comparison only.",
+      "Start",
+      "Euler Midpoint",
+      "End"
+    ]
+  },
+  {
+    "number": 113,
+    "lines": [
+      "LAB pt. 2:Visualizer Playground"
+    ]
+  },
+  {
+    "number": 114,
+    "lines": [
+      "Midterm project: a maya python tool",
+      "Python Tool",
+      "PySide User Interface",
+      "Maya Python functionality or Maya plugin"
+    ]
+  },
+  {
+    "number": 115,
+    "lines": [
+      "One advanced feature",
+      "USD File Manipulation",
+      "Inspect or change scene data in a USD layer.",
+      "Project Management",
+      "Organize, version, or validate Maya project data.",
+      "Applied Math",
+      "Jiggle, blend shapes, poses, animation, or auto-rigging.",
+      "Procedural Generation",
+      "Create repeatable results from parameters and rules.",
+      "Choose one advanced feature you can demonstrate clearly.",
+      "CHALLENGE YOURSELF!",
+      "These are just suggestions!"
+    ]
+  },
+  {
+    "number": 116,
+    "lines": [
+      "Project example scopes 1:",
+      "Data & procedural tools",
+      "USD Tool",
+      "PySide: prim list + one editable field",
+      "Result: saved override visible in Maya",
+      "Project Manager",
+      "PySide: asset list + version action",
+      "Result: a saved scene and clear status",
+      "Procedural Tool",
+      "PySide: count, spacing, seed + Generate",
+      "Result: repeatable Maya object placement",
+      "These are suggested scopes, not additional required features."
+    ]
+  },
+  {
+    "number": 117,
+    "lines": [
+      "Project example scopes 2:",
+      "Applied math",
+      "Technical Animation",
+      "One jiggle element: damping + stiffness",
+      "Blend-shape Library",
+      "Store, load, and preview a compatible target",
+      "Pose / Animation Tool",
+      "Save controls and restore or blend a pose",
+      "Auto-rigging",
+      "Build one arm with consistent axes and hierarchy",
+      "Name the math you use and the edge case your tool handles."
+    ]
+  },
+  {
+    "number": 118,
+    "lines": [
+      "Provided examples & reference tools",
+      "Provided course examples",
+      "Vector Relationship Visualizer",
+      "Spaces & Rotations Visualizer",
+      "Arm bend-direction exercise",
+      "External workflow references​",
+      "Studio Library",
+      "SHAPES",
+      "mGear",
+      "Prism​",
+      "Additional Videos and Notes will be provided in Canvas  brief.​",
+      "Feel free to borrow clear workflow ideas, but",
+      "define your own manageable scope."
+    ]
+  },
+  {
+    "number": 119,
+    "lines": [
+      "Bonus directions",
+      "A debugging view that explains the calculation",
+      "Saveable presets or reusable data",
+      "Recovery from an invalid or missing input",
+      "A local-space / world-space comparison",
+      "Optional stretch ideas after the requirements are met and functional."
+    ]
+  },
+  {
+    "number": 120,
+    "lines": [
+      "Midterm project pt. 1 – tool proposal",
+      "Week 5 Assignment",
+      "Discussion Post",
+      "Propose your Midterm project idea. Answer:",
+      "Who is the user?",
+      "What problem does the tool solve?",
+      "What will the PySide UI control in Maya?",
+      "Which advanced feature will you implement?",
+      "What is the minimal viable result?",
+      "How will you test it?",
+      "Office hours available to discuss scope and implementation."
+    ]
+  },
+  {
+    "number": 121,
+    "lines": [
+      "Week 5 Assignment",
+      "In-Class Jumpstart"
+    ]
+  }
+]

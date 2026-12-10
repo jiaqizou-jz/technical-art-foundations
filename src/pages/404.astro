@@ -5,7 +5,7 @@ import { withBase } from '../lib/site';
 const base = import.meta.env.BASE_URL;
 ---
 
-<BaseLayout title="Page not found">
+<BaseLayout title="Page not found" searchable={false}>
   <section class="empty-state"><GeometricMark /><p class="eyebrow">404 · Missing handoff</p><h1>This page is outside the pipeline.</h1><p>The link may have moved, or the material may not be published yet.</p><a class="button" href={withBase('/', base)}>Return to course home</a></section>
 </BaseLayout>
 

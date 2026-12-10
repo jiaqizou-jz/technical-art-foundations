@@ -1,0 +1,590 @@
+[
+  {
+    "number": 1,
+    "lines": [
+      "WEEK 9",
+      "Advanced Shaders &",
+      "Material Systems",
+      "Guest Speakers • Shader Assignment • Final Project Planning"
+    ]
+  },
+  {
+    "number": 2,
+    "lines": [
+      "WELCOME • 4:30–4:45",
+      "Agenda",
+      "Time",
+      "Activity",
+      "4:30–4:45",
+      "Welcome, agenda, tech setup",
+      "4:45–6:00",
+      "Guest speakers + Q&A",
+      "6:00–6:15",
+      "Break",
+      "6:15–6:25",
+      "Advanced Material Systems: quick demo walkthrough",
+      "6:25–6:50",
+      "Workshop: independent work on original shader assignment",
+      "6:50–7:00",
+      "Final assignment overview"
+    ]
+  },
+  {
+    "number": 3,
+    "lines": [
+      "4:45–6:00",
+      "Guest Speakers: Luke & Laura",
+      "Take notes! Ask questions!"
+    ]
+  },
+  {
+    "number": 4,
+    "lines": [
+      "6:00–6:15",
+      "Break",
+      "Back at 6:15",
+      "Next: a quick Unreal walkthrough, then your shader lab."
+    ]
+  },
+  {
+    "number": 5,
+    "lines": [
+      "TECH SETUP",
+      "Get ready to work on your shaders!",
+      "Open your shader projects",
+      "Week 9 stations provide additional optional references.",
+      "Use references!",
+      "Gather references from online, or Week 8 & 9 provided materials.",
+      "Optional: Compile them in PureRef.",
+      "Check the shader cheat sheet",
+      "Record the control, its meaning, the visible result, and how to reset it."
+    ]
+  },
+  {
+    "number": 6,
+    "lines": [
+      "PAINTED BLENDING",
+      "Vertex colors and painted weights",
+      "7A",
+      "Station 08 example",
+      "Stored data",
+      "Interpretation",
+      "Weight diagnostic",
+      "Vertex R and G",
+      "Displays saved component paint",
+      "Regular blend",
+      "R = stone; G = sand",
+      "Two painted contributions",
+      "Height blend",
+      "R = blend control",
+      "Weight plus height shapes coverage",
+      "Vertex density limits paint detail; values interpolate between vertices.",
+      "Before painting red, which material connection must you inspect?"
+    ]
+  },
+  {
+    "number": 7,
+    "lines": [
+      "LAB ROUTE B",
+      "Height-based blending",
+      "7B",
+      "Hold fixed",
+      "Saved vertex paint, textures and tiling",
+      "Change",
+      "MI_08_HeightBlend → Blend Contrast: 1 versus 4",
+      "Observe",
+      "Boundary shape and sharpness; unchanged outer geometry",
+      "What evidence would distinguish height blending from displacement?"
+    ]
+  },
+  {
+    "number": 8,
+    "lines": [
+      "PARAMETER SCOPE",
+      "Parameter scope",
+      "Choose the scope first: reusable variant, shared value or per-component data."
+    ]
+  },
+  {
+    "number": 9,
+    "lines": [
+      "LAB ROUTE C",
+      "Shared and per-component controls",
+      "8A",
+      "Test 1 · collection",
+      "SharedRoughness: 0.2 → 0.8; observe all three spheres.",
+      "Reset before Test 2",
+      "Restore the recorded collection value (staged: 0.28).",
+      "Test 2 · component",
+      "Change one mesh component’s RGB data at indices 0–2.",
+      "Would duplicating an instance isolate a collection value?"
+    ]
+  },
+  {
+    "number": 10,
+    "lines": [
+      "PARAMETER BEHAVIOR",
+      "Runtime values and static switches",
+      "8B",
+      "Need",
+      "Mechanism",
+      "Important condition",
+      "Reusable surface variant",
+      "Material instance",
+      "Objects using it share its overrides",
+      "Change a value during play",
+      "Dynamic material instance",
+      "Create, assign, then update that same MID",
+      "Set runtime data",
+      "MPC / primitive data",
+      "Choose shared or component scope",
+      "Choose a graph branch",
+      "Static switch",
+      "Compile-time variant; not runtime interpolation",
+      "UsePackedORM / UseAdvancedUV: static. Sequencer can animate collection values.",
+      "Why is setting a scalar on an unused dynamic instance invisible?"
+    ]
+  },
+  {
+    "number": 11,
+    "lines": [
+      "REFERENCE STATIONS",
+      "Directional coverage and decals",
+      "09 / Directional coverage",
+      "Compare normal and direction",
+      "in the same coordinate space.",
+      "10 / Decal projection",
+      "Check projector bounds and",
+      "receiver response.",
+      "Predict → change one control → compare → reset"
+    ]
+  },
+  {
+    "number": 12,
+    "lines": [
+      "DIRECTIONAL SNOW AND MOSS",
+      "Directional coverage",
+      "9A",
+      "Normalize D. Raising 0–1 coverage to a larger power narrows the mask."
+    ]
+  },
+  {
+    "number": 13,
+    "lines": [
+      "COORDINATES AND MOTION",
+      "UV space and world projection",
+      "9B",
+      "UV coordinates",
+      "The pattern follows the mesh’s UV mapping.",
+      "World projection",
+      "The sampling field stays in world space.",
+      "Movement test",
+      "Translate the object, then inspect whether the pattern follows.",
+      "Should this surface pattern move with the object or remain in the world?"
+    ]
+  },
+  {
+    "number": 14,
+    "lines": [
+      "LAB ROUTE D",
+      "Decal projection and receivers",
+      "9C",
+      "Projector",
+      "Material assignment, direction and volume bounds",
+      "Receiver",
+      "Receives Decals + the material’s Decal Response",
+      "Controlled test",
+      "MI_10_RoughnessDecal: Roughness 0.03 versus 0.8",
+      "Why might a roughness-only decal show no obvious color patch?"
+    ]
+  },
+  {
+    "number": 15,
+    "lines": [
+      "REUSABLE LAYERS",
+      "Material layers and blends",
+      "9D",
+      "Surface layer",
+      "Defines the surface attributes.",
+      "Layer blend",
+      "Defines how the next surface contributes.",
+      "Instance controls",
+      "MI_12_Layers_0/1/2 → Layer Parameters → Transition",
+      "If a parameter name repeats, what else identifies the correct control?"
+    ]
+  },
+  {
+    "number": 16,
+    "lines": [
+      "ART DIRECTION",
+      "Gather reference with a purpose",
+      "9E",
+      "01  Name the question",
+      "What should change: shape, motion, coverage, or reflected light?",
+      "02  Annotate the evidence",
+      "Mark direction, timing, scale and where the effect stops.",
+      "03  Define your target",
+      "Describe one visible result you can test in your scene.",
+      "Observe: a sharper highlight inside the wet area."
+    ]
+  },
+  {
+    "number": 17,
+    "lines": [
+      "FROM OBSERVATION TO IMPLEMENTATION",
+      "Turn the effect into a shader plan",
+      "9G",
+      "Visible cue  →  driving signal  →  output",
+      "Separate surface appearance, vertex motion and particle behavior.",
+      "Burn boundary  →  progress + noise  →  one mask",
+      "Preview the mask alone before connecting the final appearance.",
+      "Use that mask  →  coordinate the response",
+      "Char color + roughness; hot edge + emissive; optional Niagara emission."
+    ]
+  },
+  {
+    "number": 18,
+    "lines": [
+      "ITERATION AND ART JUDGMENT",
+      "Build the smallest convincing version",
+      "9H",
+      "01  Establish the primary read",
+      "Make the main motion or surface change readable before adding detail.",
+      "02  Compare under useful conditions",
+      "Match camera and lighting; test one control and one failure case.",
+      "03  Keep only details that help",
+      "Capture before/after, name the improvement, and explain the tradeoff."
+    ]
+  },
+  {
+    "number": 19,
+    "lines": [
+      "LAB HANDOFF",
+      "LAB: finish your original shader",
+      "01  Choose one finish or fix",
+      "Choose one unfinished feature or problem in your existing shader.",
+      "02  Build and compare",
+      "Make a focused improvement; use a reference route if it helps.",
+      "03  Save and explain",
+      "Capture the result and explain your graph. Keep your finished work."
+    ]
+  },
+  {
+    "number": 20,
+    "lines": [
+      "LAB • 6:25–6:50",
+      "Your shader: result and explanation",
+      "Finish your shader",
+      "Use the existing assignment brief",
+      "Choose a finish or fix",
+      "One missing feature, unclear control or visual issue",
+      "Test the result",
+      "Check the intended view and one useful edge case",
+      "Make the graph readable",
+      "Group logic and label artist-facing controls",
+      "Capture and explain",
+      "Show your result and how the shader produces it",
+      "Save your work",
+      "Keep useful edits; reset temporary reference tests",
+      "Use your actual parameter name, values, and observed result."
+    ]
+  },
+  {
+    "number": 21,
+    "lines": [
+      "SHADER HOMEWORK · SUBMISSION",
+      "Shader homework: what to submit",
+      "11A",
+      "01  A video showcasing your shader/material",
+      "Show it clearly in your scene. Demonstrate the effect and its useful controls.",
+      "02  A breakdown explaining how it works",
+      "Show the graph and walk through the main inputs, masks and logic.",
+      "03  Connect the graph to the visible result",
+      "Explain how key parts produce the effect. Use narration or on-screen annotations."
+    ]
+  },
+  {
+    "number": 22,
+    "lines": [
+      "FINAL ASSIGNMENT · ROUGH OUTLINE · 6:50–6:55",
+      "Final project: exploratory technical art",
+      "Explore and build",
+      "Choose a technical-art question.",
+      "Make a tool, shader, procedural (PCG) system, effect or other exploration. A tool is optional.",
+      "Work solo or in a group",
+      "Scope a small, functional result, as with the midterm.",
+      "For teams, define each person’s contribution.",
+      "Final presentation",
+      "Teach the class and demonstrate your work.",
+      "Explain the concept, experiments, results and limitations.",
+      "Develop a portfolio piece",
+      "Plan a clear breakdown with visuals, your process and evidence.",
+      "Show what you contributed and learned.",
+      "Start with: question → minimum useful result → test → teaching goal"
+    ]
+  },
+  {
+    "number": 23,
+    "lines": [
+      "PROJECT DISCUSSION · 6:55–7:00",
+      "Your project starting point",
+      "Question + smallest useful result",
+      "What will you investigate, and what can you build first?",
+      "Evidence + teaching goal",
+      "How will you test it? What should classmates understand after your demo?",
+      "Roles + portfolio evidence",
+      "Solo or group? Identify contributions and the visuals you need to capture.",
+      "What part of your idea needs help with scope or technical direction?"
+    ]
+  },
+  {
+    "number": 24,
+    "lines": [
+      "REFERENCE • EXPLORE AFTER THE LIVE WALKTHROUGH",
+      "Parameter troubleshooting",
+      "1 / Assignment and override",
+      "Is the duplicate assigned? Is its parameter checkbox enabled?",
+      "2 / Active branch and scope",
+      "Packed mode uses ORM controls. Collection values affect every reader.",
+      "3 / Data and comparison",
+      "Check channels, color space, sampler, camera, light and exposure.",
+      "Explore further: Shader cheat sheet + Lab outline in the Week 9 packet"
+    ]
+  },
+  {
+    "number": 25,
+    "lines": [
+      "OPTIONAL STATION 07 EXTENSION",
+      "Parallax: height changes the texture lookup",
+      "15A",
+      "Station 07: height channel A. Feed Parallax UVs to related texture samples."
+    ]
+  },
+  {
+    "number": 26,
+    "lines": [
+      "OPTIONAL STATION 07 EXTENSION",
+      "Parallax: test depth, then test quality",
+      "ONE CONTROL AT A TIME",
+      "Near Height: 0.00 → 0.04; keep the camera close",
+      "QUALITY HAS A COST",
+      "More steps can reduce artifacts; inspect shallow angles",
+      "CHECK IN THE SCENE",
+      "Test distance, intersections, lighting and the silhouette",
+      "Record the visible benefit, one failure case, and your reset values.",
+      "15B"
+    ]
+  },
+  {
+    "number": 27,
+    "lines": [
+      "OPTIONAL LAB COMPANION",
+      "Lab review: finish your shader",
+      "6:25–6:30 · PREPARE",
+      "Open your shader. Choose one finish or fix.",
+      "6:30–6:45 · TEST",
+      "Build, test and capture your improvement.",
+      "6:45–6:50 · EXPLAIN",
+      "Explain your result; save your work and evidence.",
+      "What is the smallest improvement that makes your shader ready?",
+      "L0"
+    ]
+  },
+  {
+    "number": 28,
+    "lines": [
+      "OPTIONAL LAB COMPANION",
+      "B · Painted height transition",
+      "SET UP",
+      "Station 08 · copy MI_08_HeightBlend",
+      "COMPARE",
+      "Blend Contrast: 1 → 4",
+      "LOOK FOR",
+      "Transition shape; unchanged silhouette",
+      "Is this changing blend coverage or moving vertices?",
+      "LB"
+    ]
+  },
+  {
+    "number": 29,
+    "lines": [
+      "OPTIONAL LAB COMPANION",
+      "C · Shared and per-object controls",
+      "TEST 1 · SHARED",
+      "SharedRoughness: 0.2 → 0.8",
+      "RESET, THEN TEST 2",
+      "Change one component’s RGB data: entries 0–2",
+      "LOOK FOR",
+      "Three surfaces change; then only one changes",
+      "Which object owns each value?",
+      "LC"
+    ]
+  },
+  {
+    "number": 30,
+    "lines": [
+      "OPTIONAL LAB COMPANION",
+      "D · Decal surface response",
+      "SET UP",
+      "Assign a copy of MI_10_RoughnessDecal.",
+      "COMPARE",
+      "Roughness: 0.03 → 0.8",
+      "LOOK FOR",
+      "Changed reflections inside the projection",
+      "Can a decal change a surface without adding a color patch?",
+      "LD"
+    ]
+  },
+  {
+    "number": 31,
+    "lines": [
+      "OPTIONAL LAB COMPANION",
+      "Optional · Parallax depth",
+      "SET UP",
+      "Station 07 · duplicate and assign the POM instance.",
+      "COMPARE CLOSE TO THE SURFACE",
+      "POM | Near Height: 0.00 → 0.04",
+      "LOOK FOR",
+      "View-dependent relief; unchanged mesh silhouette",
+      "What changes when you move sideways—and what does not?",
+      "LE"
+    ]
+  },
+  {
+    "number": 32,
+    "lines": [
+      "OPTIONAL LAB COMPANION",
+      "Lab review: explain your result",
+      "SHOW",
+      "Your shader result + the graph that produces it",
+      "EXPLAIN",
+      "Prediction → observation → reason or limitation",
+      "MAKE IT REPRODUCIBLE",
+      "Readable graph, result capture and a brief explanation",
+      "Can a classmate explain how your shader achieves its effect?",
+      "LF"
+    ]
+  },
+  {
+    "number": 33,
+    "lines": [
+      "OPTIONAL · TEXTURE ORGANIZATION",
+      "Channel packing, atlases and arrays",
+      "Week 10: compare the same visible result, then measure memory and render cost."
+    ]
+  },
+  {
+    "number": 34,
+    "lines": [
+      "OPTIONAL · WATER SHADER REFERENCE",
+      "Flow mask and flow direction",
+      "Texture motion does not move the mesh. Optional water reference."
+    ]
+  },
+  {
+    "number": 35,
+    "lines": [
+      "OPTIONAL · DECAL RECEIVERS",
+      "Custom decal response",
+      "PROJECTED INPUT",
+      "The decal supplies color, normal or roughness data.",
+      "RECEIVER LOGIC",
+      "A surface mask can confine the response to crevices.",
+      "APPLY ONCE",
+      "For manual DBuffer blending: receiver Decal Response = None.",
+      "Actor Receives Decals and material Decal Response are different controls.",
+      "9F"
+    ]
+  },
+  {
+    "number": 36,
+    "lines": [
+      "OPTIONAL · OUTSIDE EXAMPLE",
+      "Snow that remembers contact",
+      "MECHANISM",
+      "A render target stores an interaction mask.",
+      "START SMALL",
+      "One small patch; stamp a footprint mask.",
+      "FINAL-PROJECT STRETCH",
+      "Persistent trails with convincing depth.",
+      "Open the online example ↗",
+      "Borrow a focused idea for the shader you are already making.",
+      "19A"
+    ]
+  },
+  {
+    "number": 37,
+    "lines": [
+      "OPTIONAL · OUTSIDE EXAMPLE",
+      "Grass that bends with the world",
+      "MECHANISM",
+      "Pivot data guides material-driven bending.",
+      "START SMALL",
+      "Mask the roots; animate one grass clump.",
+      "FINAL-PROJECT STRETCH",
+      "Add player interaction and varied motion.",
+      "Open the online example ↗",
+      "Borrow a focused idea for the shader you are already making.",
+      "19B"
+    ]
+  },
+  {
+    "number": 38,
+    "lines": [
+      "OPTIONAL REFERENCE",
+      "Interior depth and glass response",
+      "20A",
+      "Interior mapping",
+      "View direction samples a virtual room on a flat plane.",
+      "Glass layer",
+      "Compare clear, frosted and patterned surfaces over that same room."
+    ]
+  },
+  {
+    "number": 39,
+    "lines": [
+      "OPTIONAL REFERENCE",
+      "A portable ShaderToy example",
+      "20B",
+      "Star Nest",
+      "One Image pass; no textures or feedback buffers.",
+      "UV + time → HLSL Custom node → Emissive",
+      "Compare 8 and 20 steps at the same frozen time."
+    ]
+  },
+  {
+    "number": 40,
+    "lines": [
+      "OPTIONAL REFERENCE",
+      "GLSL → HLSL → Unreal Material",
+      "20C",
+      "01  Recreate the inputs",
+      "fragCoord / iResolution → UV; iTime → Time; mouse → parameters",
+      "02  Translate the operations",
+      "vec3 → float3; mix → lerp; fract → frac; verify mod and matrix order",
+      "03  Compare before adding controls",
+      "Match time, aspect and UV direction. Check output, then profile GPU cost."
+    ]
+  },
+  {
+    "number": 41,
+    "lines": [
+      "OPTIONAL REFERENCE",
+      "Shader ideas to build on",
+      "20D",
+      "Lava",
+      "Crack mask + emissive",
+      "Try a controlled heat pulse.",
+      "Aurora",
+      "Noise + color gradient",
+      "Animate one ribbon.",
+      "VHS",
+      "Screen-space distortion",
+      "Expose one intensity control.",
+      "Vines",
+      "Decal + coverage mask",
+      "Reveal or recolor a patch.",
+      "Outside examples · click an image to explore. Extend your existing shader if it helps."
+    ]
+  }
+]
