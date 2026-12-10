@@ -85,17 +85,20 @@ const expectedWeekStatuses = [
   'Available',
   'Partial',
   'Available',
-  'Not published',
+  'Partial',
   'Available',
   'Available',
   'Available',
   'Available',
-  'Not published',
-  'Not published',
+  'Available',
+  'Partial',
 ];
 const expected = [
   'index.html',
   'schedule/index.html',
+  'field-guide/index.html',
+  'downloads/technical-art-handoff-worksheet.md',
+  'downloads/technical-art-field-notes.md',
   'topics/index.html',
   'assignments/index.html',
   'policies/index.html',
@@ -235,8 +238,8 @@ for (const [index, group] of groupIds.entries()) {
 
 const finalProject = await readFile(resolve(dist, assignmentPath('final-project-submission-and-peer-review')), 'utf8');
 assertIncludes(finalProject, [
-  'The project prompt currently lists December 3; the course schedule lists December 10. Confirm the presentation date in Canvas.',
-  'Hard submission deadline: TBD.',
+  'Fall 2026 presentation date:</strong> Thursday, December 3.',
+  'Fall 2026 project due date:</strong> Wednesday, December 2 at 11:59 PM ET.',
   'Add automated validation:',
 ], 'final project date note and Side Quests');
 
@@ -328,7 +331,8 @@ for (const [index, status] of expectedWeekStatuses.entries()) {
   const expectedAssignmentLinks = sortAssignments(publishedAssignments
     .filter(({ data }) => data.week === week))
     .map(({ slug: assignmentSlug }) => assignmentHref(assignmentSlug));
-  const assignmentLinks = [...html.matchAll(new RegExp(`href="(${base}/assignments/[^/]+/)"`, 'g'))].map(([, href]) => href);
+  const weekAside = html.match(/<aside class="week-aside">(.*?)<\/aside>/)?.[1] ?? '';
+  const assignmentLinks = [...weekAside.matchAll(new RegExp(`href="(${base}/assignments/[^/]+/)"`, 'g'))].map(([, href]) => href);
   if (assignmentLinks.join('\n') !== expectedAssignmentLinks.join('\n')) {
     throw new Error(`Week ${week} has incorrect or unsorted assignment links: ${assignmentLinks.join(', ')}`);
   }
@@ -347,12 +351,15 @@ assertExcludes(weekTwo, ['Materials will be added when they are released'], 'Wee
 
 const expectedWeekContent = new Map([
   [3, ['Learning objectives', 'Setup', 'Topics', 'Lab 3.1: Source Art Management Tool', 'Lab 3.2: UV Density Validator and Automation', 'https://canvas.duke.edu/courses/87130/files/5463221?wrap=1']],
-  [4, ['Partial', 'Maya, USD, and UFE', 'USD Utility Tool', 'https://canvas.duke.edu/courses/87130/files/5507556?wrap=1']],
+  [4, ['Partial', 'Practice with a small stage', 'USD Utility Tool', 'https://canvas.duke.edu/courses/87130/files/5507556?wrap=1']],
   [5, ['Learning objectives', 'In-class activities', 'Predict → Change → Observe → Explain', 'https://canvas.duke.edu/courses/87130/files/5726367?wrap=1']],
+  [6, ['Revisit the arm example', 'Maya constraints']],
   [7, ['Python in Unreal &amp; Tool Review', 'Unreal Engine 5.7.4', 'Inspect → Preview → Apply → Verify', 'https://canvas.duke.edu/courses/87130/files/5726356?wrap=1']],
   [8, ['Rendering &amp; Shaders', 'Learning objectives', 'Activities and labs', 'Code, Nodes &amp; Rendering with Ned', 'During Ned’s guest session', 'Ned’s guest slides: Rasterization', 'https://canvas.duke.edu/courses/87130/files/5726674?wrap=1']],
   [9, ['Advanced Shaders &amp; Material Systems', 'Luke Schloemer', 'Laura Reyes', 'Predict → Change → Compare → Reset']],
   [10, ['Profiling, Performance &amp; Optimization', 'Profiling workflow', 'Controlled comparison lab', 'Predict → Measure → Change → Compare']],
+  [11, ['Reproduce the trail comparison', 'Week 11 student kit and release notes']],
+  [12, ['Test a handoff', 'portfolio and handoff guide']],
 ]);
 
 for (const [week, phrases] of expectedWeekContent) {
@@ -387,6 +394,18 @@ for (const [page, html] of [['assignments', assignments], ['schedule', schedule]
     assertExcludes(html, [slug, data.title], `${page} page`);
   }
 }
+
+const fieldGuide = await readFile(resolve(dist, 'field-guide/index.html'), 'utf8');
+const fieldNotes = await readFile(resolve(dist, 'downloads/technical-art-field-notes.md'), 'utf8');
+assertIncludes(fieldGuide, [
+  `href="${base}/downloads/technical-art-field-notes.md"`,
+  `href="${base}/downloads/technical-art-handoff-worksheet.md"`,
+], 'after-course downloads');
+const offlineWeeks = [...fieldNotes.matchAll(/^## Week (\d+) · /gm)].map(([, week]) => Number(week));
+if (offlineWeeks.length !== 12 || offlineWeeks.some((week, index) => week !== index + 1)) {
+  throw new Error('Offline field notes must include all twelve weeks in order');
+}
+assertExcludes(fieldNotes, ['https://canvas.duke.edu/', '](/'], 'offline field notes');
 
 const policies = await readFile(resolve(dist, 'policies/index.html'), 'utf8');
 for (const heading of ['Attendance & Participation', 'Collaboration & Attribution', 'Generative AI']) {

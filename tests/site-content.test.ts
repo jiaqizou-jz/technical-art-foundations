@@ -16,7 +16,7 @@ const readWeek = (week: number) => readFile(
 const readWeekFrontmatter = async (filename: string) => {
   const source = await readFile(resolve(weeksDirectory, filename), 'utf8');
   const frontmatter = source.split('---')[1].trim();
-  const data = Object.fromEntries(frontmatter.split('\n').map((line) => line.split(/:\s+/, 2)));
+  const data = Object.fromEntries(frontmatter.split(/\r?\n/).map((line) => line.split(/:\s+/, 2)));
 
   return {
     fields: Object.keys(data).sort(),
@@ -104,13 +104,10 @@ describe('new public course content', () => {
     }
   });
 
-  it('keeps unreleased weeks honest and free of invented links', async () => {
-    for (const week of [6, 11, 12]) {
-      const source = await readWeek(week);
-      expect(source).toContain('contentStatus: not-published');
-      expect(source).not.toMatch(/\[[^\]]+\]\([^)]+\)/);
-      expect(source).not.toContain('href=');
-    }
+  it('publishes the Week 11 PCG lab and identifies the scope of the supplemental notes', async () => {
+    expect(await readWeek(6)).toContain('Revisit the arm example');
+    expect(await readWeek(11)).toContain('Reproduce the trail comparison');
+    expect(await readWeek(12)).toContain('Test a handoff');
   });
 
   it('uses the Canvas Week 1 slides without local PDF or thumbnail links', async () => {
@@ -144,13 +141,13 @@ describe('new public course content', () => {
       3: 'available',
       4: 'partial',
       5: 'available',
-      6: 'not-published',
+      6: 'partial',
       7: 'available',
       8: 'available',
       9: 'available',
       10: 'available',
-      11: 'not-published',
-      12: 'not-published',
+      11: 'available',
+      12: 'partial',
     });
   });
 

@@ -1,24 +1,27 @@
 ---
 week: 4
 contentStatus: partial
-updatedAt: 2026-11-07
-summary: Explore Maya USD and UFE as the context for an artist-facing USD Utility Tool; published materials for this week remain partial.
+updatedAt: 2026-12-10
+summary: Inspect a composed USD stage in Maya and design a tool that makes selection, edit targets, and verification visible.
 ---
-
-## Editor Tool Development
-
-The available Canvas material covers a Maya USD workflow, starter scripts, and the USD Utility Tool assignment context. A complete lecture overview is not published, so this page remains intentionally partial.
 
 ## Maya, USD, and UFE
 
-USD represents scenes as composed layers, prims, properties, and references. Maya USD brings that scene model into Maya, while UFE provides a common way to inspect and address objects that do not live in Maya’s native DAG. An editor tool in this context must make the active stage, selected prims, authored layer, and resulting change clear to the artist.
+OpenUSD describes a scene as a **stage** composed from layers. A **prim** is an object or organizational unit addressed by a path such as `/World/Props/Chair`. Layers hold authored opinions. References bring another USD asset into that composed scene. Maya USD brings stages into Maya. UFE (Universal Front End) lets Maya tools address objects outside Maya’s native dependency graph and DAG, including USD prims.
 
-The supplied scripts introduce loading USD content and working with UFE paths and objects. Use the supplementary video for the released walkthrough; no local copy is stored in this wiki.
+Be clear about the Maya object that owns the stage, the selected USD prim path, and the layer receiving an edit. What you see on the composed stage can have opinions from several layers. Editing a value in a new layer can override a source opinion while leaving the referenced asset file intact.
+
+## Practice with a small stage
+
+1. Open a small sample from the Maya and USD resources. Identify the stage, a prim path and the layer where the prim is authored.
+2. Inspect a property and report its composed value. Include the edit target if the tool supports writing.
+3. On a practice copy, change one supported property in a dedicated layer. Reopen the stage to verify the result, check the underlying source asset and confirm the expected change disappears when the override is removed.
+4. Try missing USD content, an empty selection and a native Maya object. Tell the user what they need to select or load before proceeding.
 
 ## Assignment context
 
-The **USD Utility Tool** applies editor-tool thinking to a Maya USD task. Start from a specific user need, expose the relevant state, make the affected scene data visible, and verify the result with representative USD content. The complete prompt, rubric, and submission destination remain in Canvas.
+The [USD Utility Tool brief](/assignments/week-4-usd-utility-tool/) describes the course exercise. The original class starter scripts and supplementary walkthrough require Canvas access.
 
 ## Resources
 
-- [Maya and USD references](/resources/#maya-usd)
+- [Maya, USD, and UFE references and sample scenes](/resources/#maya-usd)

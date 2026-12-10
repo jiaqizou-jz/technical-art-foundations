@@ -1,10 +1,23 @@
 ---
 week: 11
-contentStatus: not-published
-updatedAt: 2026-11-07
-summary: Introduce the course topic of procedural content generation and scalable production workflows.
+contentStatus: available
+updatedAt: 2026-12-10
+summary: Build art-directed procedural environments with Unreal PCG, compare spline and placement rules, and reuse the same graph across biomes.
 ---
 
-## Procedural Content Generation and Scalability
+## Procedural content generation
 
-Materials for this week have not been published in Canvas.
+A procedural tool turns inputs and rules into an editable result. Unreal’s PCG framework (Procedural Content Generation) can sample terrain and splines, store data on points, filter the points and spawn meshes. Trace one candidate from its sampled position through each filter. Debug the point set before looking at the final meshes.
+
+1. **Sample candidates.** Use an open spline for placement along a path or a closed spline to define an area. Project candidate points onto the intended surface.
+2. **Apply placement rules.** Read attributes such as the ground normal or region tag. Use exclusions to reserve path clearance. Use pruning to choose among competing point bounds.
+3. **Add variation.** Use a seed to reproduce different layouts under the same rules and input conditions. Weighted asset choices represent relative chances. Group defaults into graph instances so trees, rocks and scrub can share rules while choosing different meshes and spacing.
+4. **Inspect the output.** Compare instance counts, the visible composition, and generation cost separately from rendering cost. Walk the path at player height and test collision and traversal. Point bounds approximate mesh footprints.
+
+## Reproduce the trail comparison
+
+Download the Week 11 student kit from Materials. It was tested in Unreal Engine 5.7.4 on Windows. Open `Unreal/Week11PCGTrail/Week11PCGTrail.uproject` and choose **Tools → Week 11 PCG Museum → Full trail exercise**. Select `PCG_Scrub` and its PCG component. Set `KeepFraction` from 0.78 to 0.50, keep seed 41 and regenerate. The prepared classroom comparison produced 412 → 268 scrub instances with trees and rocks held constant. Restore 0.78 and regenerate again. The fraction is the chance that a candidate survives a filtering stage. Later rules affect the final number.
+
+For a second experiment, open the slope station. Its cutoff compares the surface normal with world up. A threshold of 0.995 accepts flatter surfaces than 0.975. Change only the cutoff and predict which test surfaces will keep their markers. Then open the modular building example and change the floor count while holding the kit and footprint fixed. Inspect the dependent pieces where walls, floors and roof meet.
+
+The student kit includes the slide reader, Amritha Immaneni’s introductory PCG slides, the museum scenes and the trail exercise. The [project README](https://github.com/anthonymonteagudo/Week11-PCG) lists the complete setup and [Student Lab](https://github.com/anthonymonteagudo/Week11-PCG/blob/main/Student-Lab.md) walks through the parameter test. The supplied examples generate in the editor. Use [Week 10’s measurement method](/weeks/10/) to test a specific workload if you extend them.

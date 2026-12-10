@@ -29,6 +29,8 @@ const resourceHref = (href?: string) => href?.startsWith('/') ? withBase(href, b
 <BaseLayout title="Resources" description="Software and course resource links for Technical Art Foundations.">
   <PageHeader eyebrow="Toolbox" title="Resources" description="Start with the required production stack. Optional tools are welcome when they serve the problem rather than expand the scope." />
 
+  <p><a class="text-link" href={withBase('/field-guide/', base)}>Open the after-course study and download guide →</a></p>
+
   <div class="resource-sections reveal delay-1">
     {categories.map((category) => (
       <section id={category.id} class="resource-section">

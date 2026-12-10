@@ -144,7 +144,7 @@ describe('assignment collection', () => {
       ['week-3-build-a-small-python-tool', ['simple PySide interface', 'representative test', 'outside its scope', 'three submission items']],
       ['week-4-usd-utility-tool', ['usd_loader_starter.py', 'ufe_cheatsheet.py', 'at least two buttons', 'Do not submit the USD scene files']],
       ['journal-entry-1-technical-art-observation', ['200–300 words', 'What did you observe?', 'Where might Technical Art be involved?', 'Why does it matter?', 'What would you investigate further?']],
-      ['final-project-submission-and-peer-review', ['Max group size: 3', 'one Side Quest', '10 minutes', 'All four deliverables', 'Hard submission deadline: TBD', 'December 3', 'December 10', 'Confirm the presentation date in Canvas.', 'Add automated validation']],
+      ['final-project-submission-and-peer-review', ['Max group size: 3', 'one Side Quest', '10 minutes', 'All four deliverables', 'Fall 2026 project due date', 'December 2', 'December 3', 'Add automated validation']],
     ]);
 
     for (const [id, phrases] of expectedPhrases) {

@@ -1,10 +1,28 @@
 ---
 week: 6
-contentStatus: not-published
-updatedAt: 2026-11-07
-summary: Known course topic only; instructional materials have not been published.
+contentStatus: partial
+updatedAt: 2026-12-10
+summary: Review transform chains, FK, IK, and Maya constraints using a two-joint arm and a simple diagnostic sequence.
 ---
 
-## Applied Math II / Introduction to Technical Animation
+## Transform chains and deformation
 
-Materials for this week have not been published in Canvas.
+In a character asset, joint transforms define the pose, skin weights determine how the surface follows that pose, and the animation system determines which motion plays. Inspect these in that order. A correct rest pose can still hide bad weighting at the elbow or a playback issue at the end of a loop.
+
+In **forward kinematics** (FK), rotations along the joint chain determine where the hand ends up. Test it by rotating the shoulder and elbow and watching the hand move. In **inverse kinematics** (IK), a target supplies a desired hand position and the solver computes a joint configuration. A pole vector helps control which way the elbow bends. A target outside the arm’s reach or a nearly straight arm can expose solver, stretch or bend-direction limits.
+
+## Maya constraints
+
+| Constraint | What to inspect |
+| --- | --- |
+| Parent | Translation and orientation follow the driver. Verify the intended offset when the driver moves and rotates. |
+| Point | Position follows the target. Change its orientation and check that the constrained object’s orientation behaves as intended. |
+| Orient | Rotation follows the target. Inspect orientation independently of position. |
+| Aim | An axis points at the target. Inspect both the aim axis and up reference, especially as the target crosses the up direction. |
+| Pole Vector | The target influences the bend direction of an IK chain. Test near extension and on both sides of the intended bend plane. |
+
+## Revisit the arm example
+
+Use the arm mode in the Maya Math Visualizer or a simple two-joint test. Compare a familiar pose and a near-extension pose. Move the FK controls, then move the IK target and pole target. Observe the joints first. If the pose is correct and the mesh folds poorly, inspect weights and topology. If the motion fails after export, inspect the skeleton, clip, import and playback in the receiving engine.
+
+This guide is based on the documented Week 6 topics. For the math behind directions and parent spaces, revisit [Week 5](/weeks/05/).

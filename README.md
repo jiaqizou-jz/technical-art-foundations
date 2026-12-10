@@ -42,6 +42,8 @@ Weekly notes live in `src/content/weeks/week-01.mdx` through `week-12.mdx`.
 - Put primary slides, files, and videos in that week's `materials` list in `src/data/course.ts` so the page shows one canonical link.
 - Link supporting public documentation from the MDX body when it helps the lesson.
 
+The After the Course page groups the study paths and public downloads. Its offline Markdown notes are generated from the same weekly MDX and public material links during the site build. Update the weekly pages to revise both formats.
+
 ### Assignments, labs, and projects
 
 Assignment pages are flat MDX files in `src/content/assignments/`. Copy a nearby entry, give it a lowercase hyphenated filename, and update its frontmatter and body.

@@ -1,7 +1,7 @@
 ---
 week: 10
 contentStatus: available
-updatedAt: 2026-11-07
+updatedAt: 2026-12-10
 summary: Use profiling and controlled comparisons to make evidence-based optimization decisions while evaluating visual and production tradeoffs.
 ---
 
@@ -46,6 +46,22 @@ Predict the effect of one reversible change, measure it against the baseline, an
 > **Predict → Measure → Change → Compare**
 >
 > Keep hardware, resolution, quality settings, camera, and workload consistent. Repeat the unchanged baseline to understand normal measurement variation. A smaller asset or lower counter does not automatically mean a faster frame. An inconclusive result is valid when you explain what the evidence shows.
+
+## Make a performance result reproducible
+
+1. Name a workload and quality requirement. At 60 FPS the total frame has about 16.67 ms. Record the target platform, build, resolution, scalability, camera path and any cap.
+2. Use `stat unit` to find the likely limiting thread or GPU. Capture representative work in Unreal Insights or inspect the relevant GPU passes. Use diagnostic views to form a hypothesis, then return to Lit for comparable timing.
+3. Save A, make one change in B, and warm both. Run A/A to estimate noise. Capture equal workloads in A–B–B–A order. Record total frame time and the timing corresponding to your hypothesis. Report a result within the measured variation as inconclusive.
+4. Compare gameplay and appearance in motion. Keep changes that meet the stated quality requirement and show a repeatable benefit in the measured workload.
+
+| Suspected cost | One change | What to watch |
+| --- | --- | --- |
+| Lighting or Virtual Shadow Maps | Reduce the radius of one decorative light | Shadow work, contact, contrast and fade in motion |
+| Texture memory | Lower one group’s maximum texture size | Streaming and residency, distant legibility, and any visible transition |
+| Material coverage | Reduce masked overdraw in a single effect | Rendered coverage, the relevant GPU pass and the silhouette |
+| Niagara | Compare equivalent CPU and GPU simulations | System and emitter work, frame time and unchanged visual output |
+
+Choose whether to keep or revert the change. Record why. Include a fresh-build check when editor overhead or uncached content may affect the result.
 
 ## Resources
 

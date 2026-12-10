@@ -1092,6 +1092,10 @@ a {
   color: #383934;
 }
 
+.prose :not(pre) > code {
+  overflow-wrap: anywhere;
+}
+
 .prose blockquote {
   margin: 2rem 0;
   border: 1px solid var(--ink);
@@ -1304,7 +1308,7 @@ a {
   .schedule-row > div:nth-child(4) { grid-column: 2; }
   .mobile-label { display: block; margin: 0 0 0.4rem; }
   .schedule-week { grid-row: 1 / span 3; }
-  .week-detail-grid { grid-template-columns: 1fr; }
+  .week-detail-grid { grid-template-columns: minmax(0, 1fr); }
   .week-aside { position: static; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
@@ -1337,6 +1341,10 @@ a {
   .section-heading { align-items: flex-start; flex-direction: column; }
   .site-footer { flex-direction: column; }
   .site-footer p:last-child { text-align: left; }
+}
+
+@media (max-width: 32rem) {
+  .page-header .geometric-mark { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
