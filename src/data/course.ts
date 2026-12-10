@@ -484,7 +484,7 @@ export const course: CourseData = {
 
     { label: 'Ben Cloward', category: 'shaders-materials', kind: 'external', description: 'Shader and material tutorials grounded in real-time production.', availability: 'public', href: 'https://www.youtube.com/@BenCloward' },
     { label: 'The Book of Shaders', category: 'shaders-materials', kind: 'external', description: 'Interactive introduction to fragment shaders and procedural patterns.', availability: 'public', href: 'https://thebookofshaders.com/' },
-    { label: 'Inigo Quilez', category: 'shaders-materials', kind: 'external', description: 'Articles and visual references for rendering mathematics and techniques.', availability: 'public', href: 'https://iquilezles.org/' },
+    { label: 'Inigo Quilez', category: 'shaders-materials', kind: 'external', description: 'Video tutorials on shader programming, distance fields, and creating art with mathematics.', availability: 'public', href: 'https://www.youtube.com/channel/UCdmAhiG8HQDlz8uyekw4ENw' },
     { label: 'Catlike Coding', category: 'shaders-materials', kind: 'external', description: 'Step-by-step rendering, shader, and graphics programming tutorials.', availability: 'public', href: 'https://catlikecoding.com/unity/tutorials/' },
     { label: 'ShaderToy', category: 'shaders-materials', kind: 'external', description: 'Interactive shader experiments with visible source code and parameters.', availability: 'public', href: 'https://www.shadertoy.com/' },
     { label: 'UE5 Materials Udemy', category: 'shaders-materials', kind: 'external', description: 'Optional paid course on Unreal Engine 5 material workflows.', availability: 'public', href: 'https://www.udemy.com/course/unreal-engin5-one-course-solution-for-material/' },

@@ -260,7 +260,7 @@ describe('course data', () => {
       ['Unreal Script Editor', 'https://github.com/leixingyu/unrealScriptEditor'],
       ['Ben Cloward', 'https://www.youtube.com/@BenCloward'],
       ['The Book of Shaders', 'https://thebookofshaders.com/'],
-      ['Inigo Quilez', 'https://iquilezles.org/'],
+      ['Inigo Quilez', 'https://www.youtube.com/channel/UCdmAhiG8HQDlz8uyekw4ENw'],
       ['Catlike Coding', 'https://catlikecoding.com/unity/tutorials/'],
       ['ShaderToy', 'https://www.shadertoy.com/'],
       ['UE5 Materials Udemy', 'https://www.udemy.com/course/unreal-engin5-one-course-solution-for-material/'],
