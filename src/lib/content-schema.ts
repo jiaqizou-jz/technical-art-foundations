@@ -3,8 +3,8 @@ import { z } from 'astro/zod';
 // constants
 
 const contentStatuses = ['available', 'partial', 'not-published'] as const;
-const assignmentGroups = ['assignments', 'journals', 'midterm', 'rendering', 'final-project'] as const;
-const assignmentPhases = ['midterm', 'rendering', 'final-project'] as const;
+const assignmentGroups = ['assignments', 'journals', 'midterm', 'rendering', 'final-project', 'post-assessment', 'professionalism'] as const;
+const assignmentPhases = ['midterm', 'rendering', 'final-project', 'post-assessment', 'professionalism'] as const;
 
 export const assignmentSlugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 

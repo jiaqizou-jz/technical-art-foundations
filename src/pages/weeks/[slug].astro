@@ -1,52 +1,72 @@
 ---
 import { getCollection, render } from 'astro:content';
-import AssignmentList from '../../components/AssignmentList.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import CanvasItems from '../../components/CanvasItems.astro';
+import CanvasSlides from '../../components/CanvasSlides.astro';
 import MaterialsList from '../../components/MaterialsList.astro';
 import { mdxComponents } from '../../components/mdx-components';
 import PageHeader from '../../components/PageHeader.astro';
 import WeekPager from '../../components/WeekPager.astro';
+import { canvas, canvasCourse } from '../../data/canvas';
 import { course } from '../../data/course';
-import { formatCourseDate } from '../../lib/site';
+import { formatCourseDate, withBase } from '../../lib/site';
 
 export async function getStaticPaths() {
   const entries = await getCollection('weeks');
   return entries.map((entry) => {
     const week = course.weeks.find((item) => item.number === entry.data.week);
-    if (!week) throw new Error(`Week ${entry.data.week} exists in content but not course data`);
-    return { params: { slug: week.slug }, props: { entry, week } };
+    const module = canvas.modules.find((item) => item.week === entry.data.week);
+    if (!week || !module) throw new Error(`Course week ${entry.data.week} is missing its module`);
+    return { params: { slug: week.slug }, props: { entry, week, module } };
   });
 }
 
-const { entry, week } = Astro.props;
+const { entry, week, module } = Astro.props;
 const { Content } = await render(entry);
-const chapter = course.chapters.find((item) => item.id === week.chapter)!;
-const statusLabels = {
-  available: 'Available',
-  partial: 'Partial',
-  'not-published': 'Not published',
-} as const;
-const assignments = (await getCollection('assignments'))
-  .filter(({ data }) => data.published && data.week === week.number);
+const base = import.meta.env.BASE_URL;
+const publicMaterials = week.materials;
+const moduleLinks = new Set(module.items.map(({ url }) => url));
+const linkedSlides = module.slides.filter(({ url }) => !moduleLinks.has(url));
+const separateOverview = canvas.pages.find((page) =>
+  page.module === module.slug && /overview/i.test(page.title) && !module.items.some((item) => item.page === page.slug)
+);
 ---
 
-<BaseLayout title={`Week ${week.number}: ${week.topic}`} description={entry.data.summary}>
-  <PageHeader eyebrow={`Week ${week.number} · ${formatCourseDate(week.date)} · Chapter ${chapter.number}`} title={week.topic} description={entry.data.summary} />
-  <div class="week-detail-meta reveal delay-1">
-    <span>{course.meta.meetingTime}</span><span>{course.meta.location}</span><span>{chapter.title}</span><span class="status-label">{statusLabels[entry.data.contentStatus]}</span>
+<BaseLayout title={module.title}>
+  <PageHeader eyebrow={`Week ${week.number} · ${formatCourseDate(week.date)}`} title={module.title.replace(/^Week \d+ - /, '')}>
+    <div class="button-row">
+      {separateOverview && <a class="button" href={withBase(`/canvas-pages/${separateOverview.slug}/`, base)}>{separateOverview.title}</a>}
+      <a class="button secondary" href={`${canvasCourse}/modules`}>Open Canvas ↗</a>
+    </div>
+  </PageHeader>
+
+  <div class:list={['section-block', linkedSlides.length || publicMaterials.length ? 'week-detail-grid' : 'canvas-modules']}>
+    <section class="canvas-module" aria-labelledby="module-items">
+      <h2 id="module-items">Module items</h2>
+      <CanvasItems items={module.items} />
+    </section>
+
+    {(linkedSlides.length > 0 || publicMaterials.length > 0) && (
+      <aside class="week-aside">
+        {linkedSlides.length > 0 && (
+          <section class="canvas-module canvas-week-slides">
+            <h2>Slides</h2>
+            <CanvasSlides slides={linkedSlides} />
+          </section>
+        )}
+        {publicMaterials.length > 0 && (
+          <section class="canvas-module canvas-week-slides">
+            <h2>Public practice materials</h2>
+            <MaterialsList materials={publicMaterials} />
+          </section>
+        )}
+      </aside>
+    )}
   </div>
-  <div class="week-detail-grid reveal delay-2">
-    <article class="prose"><Content components={mdxComponents} /></article>
-    <aside class="week-aside">
-      {week.materials.length > 0 && <div class="sticky-card"><p class="eyebrow">Materials</p><MaterialsList materials={week.materials} /></div>}
-      <div class="sticky-card">
-        <p class="eyebrow">Assignments</p>
-        {assignments.length > 0
-          ? <AssignmentList assignments={assignments} />
-          : <p class="small-note">No published assignments are listed for this week.</p>}
-      </div>
-    </aside>
-  </div>
+
+  <details class="canvas-practice">
+    <summary>Practice notes</summary>
+    <article class="prose canvas-course-content"><Content components={mdxComponents} /></article>
+  </details>
   <WeekPager week={week.number} />
 </BaseLayout>
-

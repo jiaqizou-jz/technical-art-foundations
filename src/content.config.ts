@@ -8,7 +8,7 @@ const weeks = defineCollection({
 });
 
 const assignments = defineCollection({
-  loader: glob({ base: './src/content/assignments', pattern: '*.mdx' }),
+  loader: glob({ base: './src/content/assignments', pattern: '*.md' }),
   schema: assignmentSchema,
 });
 

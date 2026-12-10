@@ -1,0 +1,75 @@
+<div>
+<h2><strong>  Week 3: Python and Automation Fundamentals</strong></h2>
+<p>Week 3 connects <strong>Python fundamentals</strong> to two Technical Art tasks: <strong>organizing source files</strong> and <strong>correcting UV density in Maya</strong>. In both cases, a useful tool identifies its inputs, applies a stated production rule, explains the data it may change, and verifies the result.</p>
+<h3><strong> Learning Objectives</strong></h3>
+<p>By the end of this week, you should be able to:</p>
+<ul>
+<li>Build small Python tools that <strong>organize, validate, and fix assets</strong>.</li>
+<li>Convert production standards into repeatable checks and automation.</li>
+<li>Distinguish Python running in an external interpreter from Python running inside Maya.</li>
+<li>Build a simple PySide interface that provides visible feedback.</li>
+<li>Separate validation from operations that change files or scene data.</li>
+<li>Verify a result and explain what remains outside the tool’s scope.</li>
+</ul>
+<h3><strong> Before Class: Software and Workspace Setup</strong></h3>
+<ol>
+<li><strong>Install and verify your software.</strong><br/>Install and verify Visual Studio Code and Autodesk Maya 2027.</li>
+<li><strong>Add Python support to VS Code.</strong><br/>Install the Microsoft Python extension in VS Code.</li>
+<li><strong>Open the Week 3 workspace.</strong><br/>Open the complete Week 3 workspace folder in VS Code. Keep its folder structure intact.</li>
+<li><strong>Select the Python interpreter.</strong><br/>Select Maya’s <code>mayapy.exe</code> as the Python interpreter. A typical Windows path is <code>C:/Program Files/Autodesk/Maya2027/bin/mayapy.exe</code>.</li>
+<li><strong>Install the Maya module pointer.</strong><br/>Run <code>INSTALL_MAYA_MODULE.py</code> from the workspace root with <code>mayapy</code>.</li>
+<li><strong>Restart Maya.</strong><br/>Restart Maya after installing the module pointer or moving the workspace.</li>
+<li><strong>Verify the environment.</strong><br/>Run <code>step_01_values_and_print.py</code> and confirm that the terminal uses the intended executable.</li>
+</ol>
+<h3><strong> Topics</strong></h3>
+<ul>
+<li>Python values, variables, collections, conditions, loops, and functions</li>
+<li>Errors, tracebacks, and debugging in VS Code</li>
+<li>PySide widgets, layouts, signals, and callbacks</li>
+<li>File paths, JSON rules, and controlled filesystem changes</li>
+<li>Python hosts: ordinary Python, <code>mayapy</code>, and Maya’s Script Editor</li>
+<li>Maya scene inspection and commands</li>
+<li>Validation, preview, controlled changes, verification, and recovery</li>
+</ul>
+<h3><strong> This Week</strong></h3>
+<ol>
+<li>Prepare the Week 3 workspace and verify the Python environment.</li>
+<li>Practice Python fundamentals and build a small PySide interface.</li>
+<li>Complete <strong>Lab 3.1</strong> by validating and organizing the supplied SourceArt files.</li>
+<li>Complete <strong>Lab 3.2</strong> by measuring and correcting the exhibit’s UV density in Maya.</li>
+<li>Begin the <strong>Week 3 assignment</strong>: a small Python tool with a simple PySide UI.</li>
+<li>Start considering a manageable <strong>Midterm Tool</strong> idea. This is an early notice, not a complete specification.</li>
+</ol>
+<h3><strong> Lab 3.1: Source Art Management Tool</strong></h3>
+<p>Use <strong>JSON rules and Python file operations</strong> to identify naming and folder problems, preview proposed destinations, organize known practice assets, and validate the resulting handoff.</p>
+<h3><strong> Lab 3.2: UV Density Validator and Automation</strong></h3>
+<p>Run <strong>Python inside Maya</strong> to inspect an approved reference, record a failing target, predict the required UV scale direction, apply a controlled repair, verify the result, and test recovery with Undo.</p>
+<div>
+<div class="canvas-table-scroll"><table>
+<tbody>
+<tr>
+<td></td>
+<td>
+<p><strong>Separate validation from changes.</strong></p>
+<p>In both labs, identify the inputs and production rule, preview the affected data, apply controlled changes, and verify the result.</p>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<h3><strong> Week 3 Assignment</strong></h3>
+<p>Build a <strong>small Python tool with a simple PySide interface</strong> that automates at least one concrete problem. The tool should make its <strong>input, rule, affected data, and verification</strong> clear. A Week 2 investigation may provide the starting problem.</p>
+<hr/>
+<h3><strong>Lecture Slides</strong></h3>
+<p><a href="https://canvas.duke.edu/courses/87130/files/5463221?wrap=1">Week 3 - Python and Automation Fundamentals - Students.pdf</a></p>
+<h3><strong>Additional Resources</strong></h3>
+<ul>
+<li><a href="https://docs.python.org/3/tutorial/introduction.html">Python Tutorial</a></li>
+<li><a href="https://docs.python.org/3/library/pathlib.html">Python pathlib</a></li>
+<li><a href="https://docs.python.org/3/library/json.html">Python json</a></li>
+<li><a href="https://code.visualstudio.com/docs/python/environments">VS Code Python Environments</a></li>
+<li><a href="https://doc.qt.io/qtforpython-6/tutorials/basictutorial/widgets.html">Qt for Python Widgets</a></li>
+<li><a href="https://help.autodesk.com/cloudhelp/2027/ENU/Maya-Tech-Docs/CommandsPython/index.html">Maya Python Commands</a></li>
+<li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/data-validation-in-unreal-engine">Unreal Engine Data Validation</a></li>
+</ul>
+</div>

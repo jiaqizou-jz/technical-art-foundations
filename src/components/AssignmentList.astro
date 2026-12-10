@@ -1,6 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { formatAssignmentDue, sortAssignments, withBase } from '../lib/site';
+import { formatAssignmentDue, withBase } from '../lib/site';
 
 interface Props {
   assignments: CollectionEntry<'assignments'>[];
@@ -8,27 +8,16 @@ interface Props {
 
 const { assignments } = Astro.props;
 const base = import.meta.env.BASE_URL;
-const sortedAssignments = sortAssignments(assignments);
-const groupLabels = {
-  assignments: 'Assignments',
-  journals: 'Journals',
-  midterm: 'Midterm',
-  rendering: 'Rendering',
-  'final-project': 'Final Project',
-} as const;
 ---
 
-{sortedAssignments.length > 0 && (
-  <ul class="assignment-list">
-    {sortedAssignments.map(({ id, data }) => (
-      <li>
-        <a href={withBase(`/assignments/${id}/`, base)}>{data.title}</a>
-        <p>
-          <span>{formatAssignmentDue(data)}</span>
-          <span>{data.points} {data.points === 1 ? 'point' : 'points'}</span>
-          <span>{groupLabels[data.group]}</span>
-        </p>
-      </li>
-    ))}
-  </ul>
-)}
+<ul class="assignment-list">
+  {assignments.map(({ id, data }) => (
+    <li>
+      <a href={withBase(`/assignments/${id}/`, base)}>{data.title}</a>
+      <p>
+        <span>{formatAssignmentDue(data)}</span>
+        <span>{data.points} {data.points === 1 ? 'point' : 'points'}</span>
+      </p>
+    </li>
+  ))}
+</ul>

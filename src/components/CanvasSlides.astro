@@ -1,0 +1,18 @@
+---
+import { canvasCourse, type CanvasLink } from '../data/canvas';
+
+interface Props {
+  slides: CanvasLink[];
+}
+
+const { slides } = Astro.props;
+---
+
+<ul class="canvas-items canvas-slide-list">
+  {slides.map(({ title, url }) => (
+    <li data-slide-url={url}>
+      <a href={url}>{title.replace(/^Download\s+/, '')}</a>
+      <span class="canvas-item-kind">{url.startsWith(canvasCourse) ? 'Duke Canvas' : 'Public'}</span>
+    </li>
+  ))}
+</ul>

@@ -1,0 +1,582 @@
+{
+  "exportDate": "2026-12-10",
+  "modules": [
+    {
+      "slug": "begin-here",
+      "title": "Begin Here: Getting Started Information",
+      "items": [
+        {
+          "id": "989312",
+          "title": "About Your Instructors",
+          "url": "https://canvas.duke.edu/courses/87130/modules/items/989312",
+          "kind": "Page",
+          "page": "about-your-instructors"
+        },
+        {
+          "id": "989313",
+          "title": "Class Help: Ask a Question about this Course",
+          "url": "https://canvas.duke.edu/courses/87130/modules/items/989313",
+          "kind": "Discussion"
+        }
+      ],
+      "slides": []
+    },
+    {
+      "slug": "week-01",
+      "title": "Week 1 - Technical Art Foundations",
+      "items": [
+        {
+          "id": "989420",
+          "title": "Technical Art Pre-Assessment",
+          "url": "https://canvas.duke.edu/courses/87130/modules/items/989420",
+          "kind": "Assignment",
+          "assignment": "technical-art-pre-assessment"
+        },
+        {
+          "id": "989319",
+          "title": "Lab 1: Think Like a Technical Artist",
+          "url": "https://canvas.duke.edu/courses/87130/modules/items/989319",
+          "kind": "Assignment",
+          "assignment": "lab-1-think-like-a-technical-artist"
+        },
+        {
+          "id": "989316",
+          "title": "Lab 1 Answer Key",
+          "url": "https://canvas.duke.edu/courses/87130/modules/items/989316",
+          "kind": "Page"
+        },
+        {
+          "id": "989318",
+          "title": "Journal Entry 1: Technical Art Observation",
+          "url": "https://canvas.duke.edu/courses/87130/modules/items/989318",
+          "kind": "Discussion",
+          "assignment": "journal-entry-1-technical-art-observation"
+        }
+      ],
+      "slides": [
+        {
+          "title": "Week 1 - Intro to Tech Art (student slides with notes)",
+          "url": "https://canvas.duke.edu/courses/87130/files/5370548?wrap=1"
+        }
+      ],
+      "week": 1
+    },
+    {
+      "slug": "week-02",
+      "title": "Week 2 - Assets, Pipelines, and Validation",
+      "items": [
+        {
+          "id": "997793",
+          "title": "Museum Walkthrough Documents",
+          "url": "https://canvas.duke.edu/courses/87130/modules/items/997793",
+          "kind": "Page",
+          "page": "museum-walkthrough-documents"
+        },
+        {
+          "id": "997905",
+          "title": "Lab 2 - Museum Investigation Document",
+          "url": "https://canvas.duke.edu/courses/87130/modules/items/997905",
+          "kind": "Assignment",
+          "assignment": "lab-2-museum-investigation-document"
+        },
+        {
+          "id": "997907",
+          "title": "Week 2 Assignment - Create Your Own Museum Exhibit",
+          "url": "https://canvas.duke.edu/courses/87130/modules/items/997907",
+          "kind": "Assignment",
+          "assignment": "week-2-create-your-own-museum-exhibit"
+        },
+        {
+          "id": "1009012",
+          "title": "Museum Walkthrough Documents",
+          "url": "https://canvas.duke.edu/courses/87130/modules/items/1009012",
+          "kind": "Page",
+          "page": "museum-walkthrough-documents"
+        }
+      ],
+      "slides": [
+        {
+          "title": "Week 2 - Game Assets, Pipelines and Validation (slides)",
+          "url": "https://canvas.duke.edu/courses/87130/files/5406772?wrap=1"
+        }
+      ],
+      "week": 2
+    },
+    {
+      "slug": "week-03",
+      "title": "Week 3 - Python and Automation Fundamentals",
+      "items": [
+        {
+          "id": "1003869",
+          "title": "Week 3 Overview",
+          "url": "https://canvas.duke.edu/courses/87130/modules/items/1003869",
+          "kind": "Page",
+          "page": "week-3-overview"
+        },
+        {
+          "id": "1003873",
+          "title": "Week 3 Assignment - Build a Small Python Tool",
+          "url": "https://canvas.duke.edu/courses/87130/modules/items/1003873",
+          "kind": "Assignment",
+          "assignment": "week-3-build-a-small-python-tool"
+        }
+      ],
+      "slides": [
+        {
+          "title": "Week 3 - Python and Automation Fundamentals - Students.pdf",
+          "url": "https://canvas.duke.edu/courses/87130/files/5463221?wrap=1"
+        }
+      ],
+      "week": 3
+    },
+    {
+      "slug": "week-04",
+      "title": "Week 4 - Editor Tool Development",
+      "items": [
+        {
+          "id": "1008295",
+          "title": "Week4: Supplementary Maya/USD video",
+          "url": "https://canvas.duke.edu/courses/87130/files/5507556?wrap=1",
+          "kind": "File"
+        },
+        {
+          "id": "1048392",
+          "title": "Week 4 - Editor Tool Development.pdf",
+          "url": "https://canvas.duke.edu/courses/87130/files/5761118?wrap=1",
+          "kind": "Slides"
+        },
+        {
+          "id": "1062149",
+          "title": "Week 4 Overview",
+          "url": "https://canvas.duke.edu/courses/87130/modules/items/1062149",
+          "kind": "Page",
+          "page": "week-4-overview"
+        },
+        {
+          "id": "1062150",
+          "title": "Week 4 Assignment - USD Utility Tool",
+          "url": "https://canvas.duke.edu/courses/87130/modules/items/1062150",
+          "kind": "Assignment",
+          "assignment": "week-4-usd-utility-tool"
+        }
+      ],
+      "slides": [
+        {
+          "title": "Week 4 - Editor Tool Development.pdf",
+          "url": "https://canvas.duke.edu/courses/87130/files/5761118?wrap=1"
+        }
+      ],
+      "week": 4
+    },
+    {
+      "slug": "week-05",
+      "title": "Week 5 - Applied Math I: Math for Technical Artists",
+      "items": [
+        {
+          "id": "1035241",
+          "title": "Week 5 Overview",
+          "url": "https://canvas.duke.edu/courses/87130/modules/items/1035241",
+          "kind": "Page",
+          "page": "week-5-overview"
+        }
+      ],
+      "slides": [
+        {
+          "title": "Download Week 5: Applied Math I — PowerPoint (.pptx)",
+          "url": "https://canvas.duke.edu/courses/87130/files/5726367?wrap=1"
+        }
+      ],
+      "week": 5
+    },
+    {
+      "slug": "week-06",
+      "title": "Week 6 - Applied Math II: Introduction to Technical Animation",
+      "items": [
+        {
+          "id": "1048393",
+          "title": "Week 6 - Applied Math II.pdf",
+          "url": "https://canvas.duke.edu/courses/87130/files/5761119?wrap=1",
+          "kind": "Slides"
+        },
+        {
+          "id": "1062151",
+          "title": "Week 6 Overview",
+          "url": "https://canvas.duke.edu/courses/87130/modules/items/1062151",
+          "kind": "Page",
+          "page": "week-6-overview"
+        }
+      ],
+      "slides": [
+        {
+          "title": "Week 6 - Applied Math II.pdf",
+          "url": "https://canvas.duke.edu/courses/87130/files/5761119?wrap=1"
+        }
+      ],
+      "week": 6
+    },
+    {
+      "slug": "week-07",
+      "title": "Week 7 - Midterm Feedback, Reflection, and Catch-Up",
+      "items": [
+        {
+          "id": "1035243",
+          "title": "Week 7 Overview",
+          "url": "https://canvas.duke.edu/courses/87130/modules/items/1035243",
+          "kind": "Page",
+          "page": "week-7-overview"
+        },
+        {
+          "id": "1010051",
+          "title": "Midterm Project: Complete Tool with Feature Extension",
+          "url": "https://canvas.duke.edu/courses/87130/modules/items/1010051",
+          "kind": "Assignment",
+          "assignment": "midterm-project-complete-tool-with-feature-extension"
+        }
+      ],
+      "slides": [
+        {
+          "title": "Download Week 7: Python in Unreal & Tool Review — PowerPoint (.pptx)",
+          "url": "https://canvas.duke.edu/courses/87130/files/5726356?wrap=1"
+        },
+        {
+          "title": "Download TA Presentation — PowerPoint (.pptx)",
+          "url": "https://canvas.duke.edu/courses/87130/files/5726365?wrap=1"
+        }
+      ],
+      "week": 7
+    },
+    {
+      "slug": "week-08",
+      "title": "Week 8 - Real-Time Rendering Pipeline",
+      "items": [
+        {
+          "id": "1035245",
+          "title": "Week 8 Overview",
+          "url": "https://canvas.duke.edu/courses/87130/modules/items/1035245",
+          "kind": "Page",
+          "page": "week-8-overview"
+        }
+      ],
+      "slides": [
+        {
+          "title": "Download Week 8: Rendering & Shaders — PowerPoint (.pptx)",
+          "url": "https://canvas.duke.edu/courses/87130/files/5726351?wrap=1"
+        },
+        {
+          "title": "Download Ned’s Guest Slides: Rasterization — PDF",
+          "url": "https://canvas.duke.edu/courses/87130/files/5726674?wrap=1"
+        }
+      ],
+      "week": 8
+    },
+    {
+      "slug": "week-09",
+      "title": "Week 9 - Shaders and Material Systems",
+      "items": [
+        {
+          "id": "1035247",
+          "title": "Week 9 Overview",
+          "url": "https://canvas.duke.edu/courses/87130/modules/items/1035247",
+          "kind": "Page",
+          "page": "week-9-overview"
+        },
+        {
+          "id": "1035390",
+          "title": "Shaders & Materials Resources",
+          "url": "https://canvas.duke.edu/courses/87130/modules/items/1035390",
+          "kind": "Page",
+          "page": "shaders-materials-resources"
+        }
+      ],
+      "slides": [
+        {
+          "title": "Download Week 9: Advanced Shaders & Material Systems — PowerPoint (.pptx)",
+          "url": "https://canvas.duke.edu/courses/87130/files/5726362?wrap=1"
+        },
+        {
+          "title": "Download Undead Labs Guest Slides: Shaders in State of Decay 3 — PowerPoint (.pptx)",
+          "url": "https://canvas.duke.edu/courses/87130/files/5726359?wrap=1"
+        }
+      ],
+      "week": 9
+    },
+    {
+      "slug": "week-10",
+      "title": "Week 10 - Profiling, Performance, and Optimization",
+      "items": [
+        {
+          "id": "1038127",
+          "title": "Week 10 Overview",
+          "url": "https://canvas.duke.edu/courses/87130/modules/items/1038127",
+          "kind": "Page",
+          "page": "week-10-overview"
+        },
+        {
+          "id": "1038129",
+          "title": "Optimization Resources",
+          "url": "https://canvas.duke.edu/courses/87130/modules/items/1038129",
+          "kind": "Page",
+          "page": "optimization-resources"
+        }
+      ],
+      "slides": [
+        {
+          "title": "Week 10 - Profiling, Performance, and Optimization (PowerPoint)",
+          "url": "https://github.com/anthonymonteagudo/Week10-Profiling/blob/e476e28745f2ab19775b73e7e62437856fb61ba7/Week10-Slides.pptx"
+        }
+      ],
+      "week": 10
+    },
+    {
+      "slug": "week-11",
+      "title": "Week 11 - Procedural Content Generation and Scalability",
+      "items": [
+        {
+          "id": "1048236",
+          "title": "Week 11 Overview",
+          "url": "https://canvas.duke.edu/courses/87130/modules/items/1048236",
+          "kind": "Page",
+          "page": "week-11-overview"
+        },
+        {
+          "id": "1048312",
+          "title": "PCG Resources",
+          "url": "https://canvas.duke.edu/courses/87130/modules/items/1048312",
+          "kind": "Page",
+          "page": "pcg-resources"
+        }
+      ],
+      "slides": [
+        {
+          "title": "Week 11: Proceduralism Slides (.pptx)",
+          "url": "https://github.com/anthonymonteagudo/Week11-PCG/raw/refs/tags/week11-materials/Slides/Week11-PCG.pptx"
+        },
+        {
+          "title": "Guest Lecture: Amritha Immaneni — Intro to PCG (.pptx)",
+          "url": "https://github.com/anthonymonteagudo/Week11-PCG/raw/refs/tags/week11-materials/Slides/Guest-Amritha-Intro-to-PCG.pptx"
+        }
+      ],
+      "week": 11
+    },
+    {
+      "slug": "week-12",
+      "title": "Week 12 - Production Systems and Maintainability",
+      "items": [
+        {
+          "id": "1048390",
+          "title": "Week 12 - Production Systems and Maintainability.pdf",
+          "url": "https://canvas.duke.edu/courses/87130/files/5838012?wrap=1",
+          "kind": "Slides"
+        },
+        {
+          "id": "1062152",
+          "title": "Week 12 Overview",
+          "url": "https://canvas.duke.edu/courses/87130/modules/items/1062152",
+          "kind": "Page",
+          "page": "week-12-overview"
+        }
+      ],
+      "slides": [
+        {
+          "title": "Week 12 - Production Systems and Maintainability.pdf",
+          "url": "https://canvas.duke.edu/courses/87130/files/5838012?wrap=1"
+        }
+      ],
+      "week": 12
+    },
+    {
+      "slug": "final-project",
+      "title": "Final Project",
+      "items": [
+        {
+          "id": "1060754",
+          "title": "Final Project Checkpoint 1 - Scope Lock",
+          "url": "https://canvas.duke.edu/courses/87130/modules/items/1060754",
+          "kind": "Assignment",
+          "assignment": "final-project-checkpoint-1-scope-lock"
+        },
+        {
+          "id": "1060755",
+          "title": "Final Project Checkpoint 2",
+          "url": "https://canvas.duke.edu/courses/87130/modules/items/1060755",
+          "kind": "Assignment",
+          "assignment": "final-project-checkpoint-2"
+        },
+        {
+          "id": "1060756",
+          "title": "Final Project Submission",
+          "url": "https://canvas.duke.edu/courses/87130/modules/items/1060756",
+          "kind": "Assignment",
+          "assignment": "final-project-submission-and-peer-review"
+        }
+      ],
+      "slides": []
+    }
+  ],
+  "pages": [
+    {
+      "slug": "about-your-instructors",
+      "title": "About Your Instructors",
+      "url": "https://canvas.duke.edu/courses/87130/modules/items/989312",
+      "module": "begin-here"
+    },
+    {
+      "slug": "museum-walkthrough-documents",
+      "title": "Museum Walkthrough Documents",
+      "url": "https://canvas.duke.edu/courses/87130/modules/items/997793",
+      "module": "week-02"
+    },
+    {
+      "slug": "week-3-overview",
+      "title": "Week 3 Overview",
+      "url": "https://canvas.duke.edu/courses/87130/modules/items/1003869",
+      "module": "week-03"
+    },
+    {
+      "slug": "week-4-overview",
+      "title": "Week 4 Overview",
+      "url": "https://canvas.duke.edu/courses/87130/modules/items/1062149",
+      "module": "week-04"
+    },
+    {
+      "slug": "week-5-overview",
+      "title": "Week 5 Overview",
+      "url": "https://canvas.duke.edu/courses/87130/modules/items/1035241",
+      "module": "week-05"
+    },
+    {
+      "slug": "week-6-overview",
+      "title": "Week 6 Overview",
+      "url": "https://canvas.duke.edu/courses/87130/modules/items/1062151",
+      "module": "week-06"
+    },
+    {
+      "slug": "week-7-overview",
+      "title": "Week 7 Overview",
+      "url": "https://canvas.duke.edu/courses/87130/modules/items/1035243",
+      "module": "week-07"
+    },
+    {
+      "slug": "week-8-overview",
+      "title": "Week 8 Overview",
+      "url": "https://canvas.duke.edu/courses/87130/modules/items/1035245",
+      "module": "week-08"
+    },
+    {
+      "slug": "week-9-overview",
+      "title": "Week 9 Overview",
+      "url": "https://canvas.duke.edu/courses/87130/modules/items/1035247",
+      "module": "week-09"
+    },
+    {
+      "slug": "shaders-materials-resources",
+      "title": "Shaders & Materials Resources",
+      "url": "https://canvas.duke.edu/courses/87130/modules/items/1035390",
+      "module": "week-09"
+    },
+    {
+      "slug": "week-10-overview",
+      "title": "Week 10 Overview",
+      "url": "https://canvas.duke.edu/courses/87130/modules/items/1038127",
+      "module": "week-10"
+    },
+    {
+      "slug": "optimization-resources",
+      "title": "Optimization Resources",
+      "url": "https://canvas.duke.edu/courses/87130/modules/items/1038129",
+      "module": "week-10"
+    },
+    {
+      "slug": "week-11-overview",
+      "title": "Week 11 Overview",
+      "url": "https://canvas.duke.edu/courses/87130/modules/items/1048236",
+      "module": "week-11"
+    },
+    {
+      "slug": "pcg-resources",
+      "title": "PCG Resources",
+      "url": "https://canvas.duke.edu/courses/87130/modules/items/1048312",
+      "module": "week-11"
+    },
+    {
+      "slug": "week-12-overview",
+      "title": "Week 12 Overview",
+      "url": "https://canvas.duke.edu/courses/87130/modules/items/1062152",
+      "module": "week-12"
+    },
+    {
+      "slug": "week-1-overview",
+      "title": "Week 1 Overview",
+      "url": "https://canvas.duke.edu/courses/87130/pages/week-1-overview",
+      "module": "week-01"
+    }
+  ],
+  "assignmentGroups": [
+    {
+      "id": "assignments",
+      "title": "Assignments",
+      "weight": 5,
+      "assignments": [
+        "technical-art-pre-assessment",
+        "lab-1-think-like-a-technical-artist",
+        "lab-2-museum-investigation-document",
+        "week-2-create-your-own-museum-exhibit",
+        "week-3-build-a-small-python-tool",
+        "week-4-usd-utility-tool"
+      ]
+    },
+    {
+      "id": "journals",
+      "title": "Discussions",
+      "weight": 5,
+      "assignments": [
+        "journal-entry-1-technical-art-observation",
+        "journal-entry-2-midterm-proposal",
+        "journal-entry-3-final-project-proposal"
+      ]
+    },
+    {
+      "id": "midterm",
+      "title": "Midterm Project",
+      "weight": 20,
+      "assignments": [
+        "midterm-project-check-in",
+        "midterm-project-complete-tool-with-feature-extension"
+      ]
+    },
+    {
+      "id": "rendering",
+      "title": "Rendering Project",
+      "weight": 15,
+      "assignments": [
+        "rendering-project-original-shader"
+      ]
+    },
+    {
+      "id": "final-project",
+      "title": "Final Project",
+      "weight": 40,
+      "assignments": [
+        "final-project-checkpoint-1-scope-lock",
+        "final-project-checkpoint-2",
+        "final-project-submission-and-peer-review"
+      ]
+    },
+    {
+      "id": "post-assessment",
+      "title": "Post Assessment",
+      "weight": 5,
+      "assignments": [
+        "technical-art-post-assessment"
+      ]
+    },
+    {
+      "id": "professionalism",
+      "title": "Professionalism",
+      "weight": 10,
+      "assignments": [
+        "professionalism-attendance-and-studio-practice"
+      ]
+    }
+  ]
+}

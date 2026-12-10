@@ -1,70 +1,34 @@
-# Technical Art Foundations Course Wiki
+# Technical Art Foundations
 
-A student-facing, static Astro wiki for Technical Art Foundations, Fall 2026. It collects the course schedule, weekly notes, assignments, labs, project briefs, resources, policies, and staff information in one public site.
+Duke GAMEDSGN 590, Fall 2026. The [public course wiki](https://jiaqizou-jz.github.io/technical-art-foundations/) lists the published Canvas modules, slides, assignments, and syllabus. The current edition uses the December 10, 2026 Canvas course export and the matching live module and assignment lists.
 
-The wiki presents course content in clean, maintainable pages. Canvas remains the destination for original course files and submissions.
+## Run the site
 
-## Local development
+Use Node 24 and run:
 
 ```sh
-npm install
+npm ci
 npm run dev
 ```
 
-The default base path is `/technical-art-foundations`. To serve the site at the domain root instead:
+Run `npm run validate` before publishing. The suite checks the source, builds the static site, and verifies the built routes, module and assignment order, and slide links for all 12 weeks.
 
-```sh
-BASE_PATH=/ npm run dev
-```
+## Where to make changes
 
-Before publishing, run the complete validation suite:
+| Content | Source |
+| --- | --- |
+| Canvas module order, item links, slides, and assignment groups | [src/data/canvas-course.json](src/data/canvas-course.json) |
+| Canvas overview, resource pages, course home, and syllabus text | [src/content/canvas-pages](src/content/canvas-pages) |
+| Assignment titles, dates, points, instructions, and rubrics | [src/content/assignments](src/content/assignments) |
+| Optional practice notes and the downloadable field notes | [src/content/weeks](src/content/weeks) |
+| Public practice kits, curated references, and staff | [src/data/course.ts](src/data/course.ts) |
+| Page layout and navigation | [src/pages](src/pages), [src/components](src/components), and [src/styles/global.css](src/styles/global.css) |
 
-```sh
-npm run validate
-```
+## Refresh from Canvas
 
-This runs the tests, Astro checks, production build, and built-site verifier.
+1. Export the course and compare the export with the live published Modules and Assignments pages. Keep the export and audit files outside Git.
+2. Update the module manifest and the corresponding pages and assignment files. Keep the original Canvas titles, ordering, deadlines, points, and rubric text. Remove layout chrome and preserve the original destination for each link. Keep existing wiki routes stable.
+3. Link Canvas files using their course file URLs. Use the student release linked by Canvas when there is a public copy. Keep submissions, student records, answer keys, and unpublished teaching materials in Canvas.
+4. Run validation, then check Modules, Slides, and Assignments at desktop and phone widths. Verify the public site after GitHub Pages deploys.
 
-## Maintain the wiki
-
-### Course data
-
-Edit `src/data/course.ts` for course metadata, the schedule, week topics and materials, staff, office hours, and resource links.
-
-Use absolute Canvas URLs for Canvas files and absolute public URLs for external resources. Do not copy Canvas downloads into the repository.
-
-### Weekly pages
-
-Weekly notes live in `src/content/weeks/week-01.mdx` through `week-12.mdx`.
-
-- Set `contentStatus` to `available`, `partial`, or `not-published`.
-- Update `updatedAt`, `summary`, and the Markdown body.
-- Put primary slides, files, and videos in that week's `materials` list in `src/data/course.ts` so the page shows one canonical link.
-- Link supporting public documentation from the MDX body when it helps the lesson.
-
-The After the Course page groups the study paths and public downloads. Its offline Markdown notes are generated from the same weekly MDX and public material links during the site build. Update the weekly pages to revise both formats.
-
-### Assignments, labs, and projects
-
-Assignment pages are flat MDX files in `src/content/assignments/`. Copy a nearby entry, give it a lowercase hyphenated filename, and update its frontmatter and body.
-
-- Use `week` for weekly work or `phase` for midterm, rendering, and final-project work.
-- Set `published: true` only when the page is ready for students.
-- Link `canvasUrl` to the assignment's page in this course.
-- Put the student-facing prompt, requirements, evaluation guidance, and submission notes in the body.
-- Keep file downloads and the actual submission flow in Canvas.
-- Do not publish answer keys or answer content.
-
-Published entries automatically appear in the assignment index, schedule, and related week or project sections. Unpublished entries do not receive a public route.
-
-### Public-content boundary
-
-Never commit grades, answer keys, student answers, student submissions, feedback, private comments, discussion replies, enrollment data, or other private course records. The repository does not synchronize with Canvas and has no database, authentication, upload, or runtime API layer.
-
-Staff images and site artwork belong in `public/images/` and `public/`. Keep `public/og-image.svg`, `public/og-image.png`, and `public/favicon.svg` aligned when the visual identity changes.
-
-## GitHub Pages
-
-Pushes to `main` run `npm run validate` and deploy `dist/` through GitHub Actions. GitHub Pages must use **GitHub Actions** as its source.
-
-The default production path is `/technical-art-foundations/`. For a different repository name, set `BASE_PATH` in the workflow or update the fallback in `astro.config.mjs`. Set `SITE_URL` when publishing under a custom domain.
+GitHub Actions builds and deploys changes on `main`. The site uses the `/technical-art-foundations/` base path.

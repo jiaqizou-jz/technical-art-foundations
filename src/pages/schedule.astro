@@ -1,48 +1,33 @@
 ---
-import { getCollection } from 'astro:content';
-import AssignmentList from '../components/AssignmentList.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import MaterialsList from '../components/MaterialsList.astro';
+import CanvasItems from '../components/CanvasItems.astro';
 import PageHeader from '../components/PageHeader.astro';
-import { course } from '../data/course';
-import { formatCourseDate, withBase } from '../lib/site';
+import { canvas, canvasCourse, modulePath } from '../data/canvas';
+import { withBase } from '../lib/site';
 
 const base = import.meta.env.BASE_URL;
-const chapterFor = (id: string) => course.chapters.find((chapter) => chapter.id === id)!;
-const contentStatusByWeek = new Map((await getCollection('weeks')).map(({ data }) => [data.week, data.contentStatus]));
-const assignments = (await getCollection('assignments'))
-  .filter(({ data }) => data.published);
-const finalProjectAssignments = assignments.filter(({ data }) => data.phase === 'final-project');
-const statusLabels = {
-  available: 'Available',
-  partial: 'Partial',
-  'not-published': 'Not published',
-} as const;
 ---
 
-<BaseLayout title="Schedule" description="Weekly topics and materials for Technical Art Foundations.">
-  <PageHeader eyebrow="Fall 2026" title="Course Schedule" description="Use the week pages for course materials and the assignment pages for full instructions. Canvas remains authoritative for posted deadlines and submissions." />
+<BaseLayout title="Modules" description="Technical Art Foundations in the order it appears in Duke Canvas.">
+  <PageHeader eyebrow="Fall 2026" title="Modules" description="Find the overviews, slides, resources, and projects in the same order as Canvas.">
+    <div class="button-row">
+      <a class="button" href={withBase('/slides/', base)}>Find slides</a>
+      <a class="button secondary" href={`${canvasCourse}/modules`}>Open Canvas modules ↗</a>
+    </div>
+  </PageHeader>
 
-  <div class="schedule-list reveal delay-1">
-    <div class="schedule-head" aria-hidden="true"><span>Week</span><span>Topic</span><span>Course page & assignments</span><span>Materials</span></div>
-    {course.weeks.map((week) => {
-      const chapter = chapterFor(week.chapter);
-      const contentStatus = contentStatusByWeek.get(week.number)!;
-      const weekAssignments = assignments.filter(({ data }) => data.week === week.number);
-      return (
-        <article class:list={['schedule-row', `accent-${chapter.color}`]} id={`week-${week.slug}`} data-week={week.number} data-date={week.date}>
-          <div class="schedule-week"><strong>W{String(week.number).padStart(2, '0')}</strong><time datetime={week.date}>{formatCourseDate(week.date)}</time></div>
-          <div><p class="mobile-label">Topic</p><h2>{week.topic}</h2><p class="chapter-label">Ch. {chapter.number} · {chapter.shortTitle}{week.presenter ? ` · ${week.presenter}` : ''}</p></div>
-          <div class="schedule-course-page"><p class="mobile-label">Course page & assignments</p><a class="text-link" href={withBase(`/weeks/${week.slug}/`, base)}>View week →</a><span class="status-label">{statusLabels[contentStatus]}</span>{weekAssignments.length > 0 && <AssignmentList assignments={weekAssignments} />}</div>
-          <div class="schedule-materials"><p class="mobile-label">Materials</p>{week.materials.length > 0 ? <MaterialsList materials={week.materials} /> : <span class="muted">See the week guide</span>}</div>
-        </article>
-      );
-    })}
-    <article class="schedule-row finals-row">
-      <div class="schedule-week"><strong>FIN</strong><time datetime={course.finals.date}>{formatCourseDate(course.finals.date)}</time></div>
-      <div><p class="mobile-label">Topic</p><h2>{course.finals.topic}</h2><p class="chapter-label">Finals</p></div>
-      <div><p class="mobile-label">Course page & assignments</p>{finalProjectAssignments.length > 0 ? <AssignmentList assignments={finalProjectAssignments} /> : <span class="muted">No final-project assignments published yet.</span>}</div>
-      <div><p class="mobile-label">Materials</p><a class="text-link" href={withBase('/field-guide/#portfolio-handoff', base)}>Portfolio and handoff →</a></div>
-    </article>
+  <nav class="canvas-jump" aria-label="Jump to module">
+    {canvas.modules.map((module) => (
+      <a href={`#${module.slug}`}>{module.week ? `Week ${module.week}` : module.slug === 'begin-here' ? 'Begin Here' : module.title}</a>
+    ))}
+  </nav>
+
+  <div class="canvas-modules">
+    {canvas.modules.map((module) => (
+      <section class="canvas-module" id={module.slug} data-canvas-module={module.slug}>
+        <h2>{module.week ? <a href={withBase(modulePath(module), base)}>{module.title}</a> : module.title}</h2>
+        <CanvasItems items={module.items} />
+      </section>
+    ))}
   </div>
 </BaseLayout>

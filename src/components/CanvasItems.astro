@@ -1,0 +1,20 @@
+---
+import { itemPath, type CanvasItem } from '../data/canvas';
+import { withBase } from '../lib/site';
+
+interface Props {
+  items: CanvasItem[];
+}
+
+const { items } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+
+<ul class="canvas-items">
+  {items.map((item) => (
+    <li data-canvas-item={item.id}>
+      <a href={withBase(itemPath(item), base)}>{item.title}</a>
+      <span class="canvas-item-kind">{item.kind}{!item.page && !item.assignment ? ' · Canvas' : ''}</span>
+    </li>
+  ))}
+</ul>
