@@ -1,0 +1,65 @@
+{
+  "week-01-intro-to-technical-art": {
+    "file": "week-01-intro-to-technical-art.pptx",
+    "bytes": 589462555,
+    "sha256": "c62d2a863d47ec2498f9be83e8b481d3dac89f9ebe9f83288723e39d11fcc8d8",
+    "week": 1,
+    "sourceUrl": "https://canvas.duke.edu/courses/87130/files/5370548?wrap=1"
+  },
+  "week-02-assets-pipelines-and-validation": {
+    "file": "week-02-assets-pipelines-and-validation.pptx",
+    "bytes": 90714517,
+    "sha256": "37a18da26c76ee93954302cdf2a04a1d3d5b93e778ccac06b69a729b516870a6",
+    "week": 2,
+    "sourceUrl": "https://canvas.duke.edu/courses/87130/files/5406772?wrap=1"
+  },
+  "week-03-python-and-automation": {
+    "file": "week-03-python-and-automation.pdf",
+    "bytes": 8273902,
+    "sha256": "771ef49b42eccf42a762b24046b2ae0df487a1bd8d5bfcb4d8a597747c13aa1e",
+    "week": 3,
+    "sourceUrl": "https://canvas.duke.edu/courses/87130/files/5463221?wrap=1"
+  },
+  "week-05-applied-math-i": {
+    "file": "week-05-applied-math-i.pptx",
+    "bytes": 69722020,
+    "sha256": "88c7558cec2ee974cf1d927a7dbdf1fba17d6555c94ad47c7b98381b681185de",
+    "week": 5,
+    "sourceUrl": "https://canvas.duke.edu/courses/87130/files/5726367?wrap=1"
+  },
+  "week-07-unreal-tools-and-midterm-review": {
+    "file": "week-07-unreal-tools-and-midterm-review.pptx",
+    "bytes": 58147586,
+    "sha256": "e66d63c1927b35e80247bcf8df637b1bc8dcaa9f08664041939ea816bb09d607",
+    "week": 7,
+    "sourceUrl": "https://canvas.duke.edu/courses/87130/files/5726356?wrap=1"
+  },
+  "week-08-rendering-and-shaders": {
+    "file": "week-08-rendering-and-shaders.pptx",
+    "bytes": 68590248,
+    "sha256": "e4215ac07199a7ec5388520ba2b5135ad7ccb6eb94ebdf5136978b0320036008",
+    "week": 8,
+    "sourceUrl": "https://canvas.duke.edu/courses/87130/files/5726351?wrap=1"
+  },
+  "week-09-advanced-materials-and-shaders": {
+    "file": "week-09-advanced-materials-and-shaders.pptx",
+    "bytes": 51299825,
+    "sha256": "50c8de350df9cd222c85664e4f5cf9f6e7da66b9d6801bf0910cc87163750456",
+    "week": 9,
+    "sourceUrl": "https://canvas.duke.edu/courses/87130/files/5726362?wrap=1"
+  },
+  "week-10-profiling-and-optimization": {
+    "file": "week-10-profiling-and-optimization.pptx",
+    "bytes": 83413424,
+    "sha256": "adc08496d545dcb18f1e9cfe08dc487a2187054d0ba7b587befa0f716dafe75f",
+    "week": 10,
+    "sourceUrl": "https://github.com/anthonymonteagudo/Week10-Profiling/blob/e476e28745f2ab19775b73e7e62437856fb61ba7/Week10-Slides.pptx"
+  },
+  "week-11-proceduralism": {
+    "file": "week-11-proceduralism.pptx",
+    "bytes": 83558130,
+    "sha256": "85f0ae428b720fcab23106a7c90be88a247810d1e36fec4ac9ca45cb629baafc",
+    "week": 11,
+    "sourceUrl": "https://github.com/anthonymonteagudo/Week11-PCG/raw/refs/tags/week11-materials/Slides/Week11-PCG.pptx"
+  }
+}

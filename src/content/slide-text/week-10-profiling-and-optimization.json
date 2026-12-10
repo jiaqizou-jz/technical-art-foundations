@@ -1,0 +1,849 @@
+[
+  {
+    "number": 1,
+    "lines": [
+      "WEEK 10",
+      "Profiling and",
+      "optimization",
+      "Find what limits the frame.",
+      "Preserve the intended image.",
+      "Technical Art · Measure, compare and explain"
+    ]
+  },
+  {
+    "number": 2,
+    "lines": [
+      "AGENDA",
+      "Class plan · core teaching path",
+      "00-35   The lounge, frame budget and profiling workflow",
+      "35-60   Lighting, shadows and geometry",
+      "60-85   Materials, effects and project tools",
+      "85-95   Break",
+      "95-125   Team optimization lab",
+      "125-150   Debrief, packaged builds and regression checks"
+    ]
+  },
+  {
+    "number": 3,
+    "lines": [
+      "THE WORKLOAD",
+      "The furnished lounge",
+      "Keep the furniture, warm light, readable props and glass."
+    ]
+  },
+  {
+    "number": 5,
+    "lines": [
+      "LAB SETUP",
+      "The lab rendering path",
+      "UE 5.7 with DX12 and Shader Model 6. Restart after changing shader formats."
+    ]
+  },
+  {
+    "number": 6,
+    "lines": [
+      "TECHNICAL JUDGMENT",
+      "A budget needs a workload",
+      "60 FPS on the target machine gives us 16.67 ms per frame.",
+      "Choose a representative view or route. Record resolution, quality settings and scene state.",
+      "Agree on the visual or interaction requirements before changing the scene."
+    ]
+  },
+  {
+    "number": 7,
+    "lines": [
+      "TECHNICAL JUDGMENT",
+      "A/B testing",
+      "A is the baseline. B changes one selected factor.",
+      "Use the comparison to test a performance hypothesis.",
+      "Match the workload and settings. Warm up and repeat both runs.",
+      "Compare timing variation and appearance. Keep, revise or reject the change."
+    ]
+  },
+  {
+    "number": 9,
+    "lines": [
+      "FRAME TIME AND BUDGETS",
+      "Frame time in milliseconds",
+      "Frame budget = 1,000 ÷ target FPS",
+      "30 FPS ≈ 33.33 ms     60 FPS ≈ 16.67 ms     120 FPS ≈ 8.33 ms",
+      "At 60 FPS, a 21.0 ms frame needs to recover how much time?"
+    ]
+  },
+  {
+    "number": 10,
+    "lines": [
+      "FRAME TIME AND BUDGETS",
+      "CPU and GPU overlap",
+      "Use stat unit to compare timing leads. CPU and GPU work can overlap."
+    ]
+  },
+  {
+    "number": 11,
+    "lines": [
+      "PROFILER BREAKDOWN",
+      "Start with the performance question",
+      "Frame time: does the target workload meet its budget?",
+      "CPU timeline: which work or dependency delayed the frame?",
+      "GPU timeline: which passes and queues occupied the device?",
+      "Memory and loading: what stayed resident, streamed or hitched?"
+    ]
+  },
+  {
+    "number": 12,
+    "lines": [
+      "PROFILING TOOLS",
+      "Console commands for a specific question",
+      "Command",
+      "Question / limit",
+      "stat unit",
+      "Which timing track follows Frame? Check waits and caps.",
+      "stat gpu",
+      "Which grouped rendering work deserves a closer trace?",
+      "stat RHI / stat scenerendering",
+      "What do the current submission/resource counters report?",
+      "stat initviews",
+      "What conventional visibility work and candidates are reported?",
+      "Use Insights for a timeline and RenderDoc for one frame’s draws and state.",
+      "Repeat a stat command to hide its overlay before final timing."
+    ]
+  },
+  {
+    "number": 13,
+    "lines": [
+      "PROFILER BREAKDOWN",
+      "Read stat unit",
+      "Counter",
+      "Meaning / first follow-up",
+      "Frame",
+      "Overall frame interval in ms; compare with the target budget",
+      "Game",
+      "Game-thread update; inspect gameplay, ticks, animation or physics",
+      "Draw",
+      "Render-thread CPU preparation; inspect visibility and submission",
+      "RHIT",
+      "RHI-thread translation/submission where enabled; inspect waits",
+      "GPU",
+      "Device execution estimate; open rendering pass / queue evidence",
+      "These estimates overlap across threads and frames. Do not add them.",
+      "A timing close to Frame is a lead; caps and waits can hide the limiter."
+    ]
+  },
+  {
+    "number": 14,
+    "lines": [
+      "PROFILER BREAKDOWN",
+      "Live frame and GPU statistics",
+      "Compare Frame, Game, Draw, RHIT and GPU. Inspect graphics and compute separately."
+    ]
+  },
+  {
+    "number": 20,
+    "lines": [
+      "PROFILER BREAKDOWN",
+      "From a pass to the exact draw",
+      "Insights explains time across frames, threads and queues.",
+      "RenderDoc inspects one captured frame: events, resources and pipeline state.",
+      "PIX or a vendor profiler can inspect device-level execution details.",
+      "Keep capture overhead and supported API/device paths in the report."
+    ]
+  },
+  {
+    "number": 21,
+    "lines": [
+      "PROFILER BREAKDOWN",
+      "Capture a repeatable trace",
+      "Use the supplied Capture-Insights.ps1 on the chosen case.",
+      "Record build, machine, API, camera, resolution, quality and warm-up.",
+      "Capture cpu, gpu, frame and bookmark channels for the timing question.",
+      "Add loading or memory channels when those are the symptom."
+    ]
+  },
+  {
+    "number": 25,
+    "lines": [
+      "PROFILER BREAKDOWN",
+      "Compare distributions and individual frames",
+      "Median describes the middle sample; p95 describes the slow tail.",
+      "State the capture window and number of frames.",
+      "Repeat launches to estimate variation. Report inconclusive differences.",
+      "Open a slow frame in a trace; averages cannot explain its cause."
+    ]
+  },
+  {
+    "number": 27,
+    "lines": [
+      "FRAME TIME AND BUDGETS",
+      "Steady cost and hitches",
+      "A slow interval across many frames suggests a sustained cost.",
+      "A single spike needs a capture around the event. Look for streaming, compilation or a system that runs in bursts.",
+      "Record a typical value and the spread. Keep a trace when a spike matters."
+    ]
+  },
+  {
+    "number": 29,
+    "lines": [
+      "PROFILER BREAKDOWN",
+      "Memory, residency and loading",
+      "Instrument",
+      "Question it can help answer",
+      "stat streaming",
+      "Texture pool pressure, wanted mips and residency behavior",
+      "stat RHI",
+      "Rendering counters and resource estimates for this RHI",
+      "memreport -full",
+      "Which object/resource categories occupy a runtime snapshot?",
+      "Size Map / Statistics",
+      "Which references and assets deserve closer inspection?",
+      "Insights load / memory",
+      "When did loading, registration or allocation coincide with a hitch?",
+      "A snapshot finds resident resources. A timeline explains when they arrived.",
+      "A smaller package is a separate result from a smaller runtime footprint."
+    ]
+  },
+  {
+    "number": 33,
+    "lines": [
+      "WHERE THE FRAME GOES",
+      "Lights and shadows",
+      "Overlapping local lights can affect the same surfaces. Shadow-casting lights also need shadow data.",
+      "Inspect GPU pass timings, then check mobility, attenuation radius and Cast Shadows on relevant lights.",
+      "Judge contact, contrast and readability when changing fill lights."
+    ]
+  },
+  {
+    "number": 34,
+    "lines": [
+      "LIGHTS AND SHADOWS",
+      "Static, Stationary and Movable lights",
+      "Mobility",
+      "Lighting work and runtime flexibility",
+      "Static",
+      "Bake fixed illumination; cannot change in play.",
+      "Stationary",
+      "Bake indirect light; direct light remains dynamic.",
+      "Movable",
+      "Evaluate at runtime; can move and change.",
+      "Mobility controls change. Point, Spot, Rect and Directional describe light shape.",
+      "Baked behavior below requires a compatible precomputed lighting setup."
+    ]
+  },
+  {
+    "number": 35,
+    "lines": [
+      "LIGHTS AND SHADOWS",
+      "Baked lighting: costs and constraints",
+      "Lightmass computes fixed lighting before play and stores lightmaps.",
+      "Spend UV space, texture memory, storage and build time to reduce runtime light work.",
+      "Lightmap resolution trades shadow detail for memory and bake time.",
+      "Changed fixed geometry or lighting needs a new bake."
+    ]
+  },
+  {
+    "number": 37,
+    "lines": [
+      "LIGHTS AND SHADOWS",
+      "Dynamic lighting, Lumen and shadows",
+      "Movable permits changing lights, but radius, overlap and shadow casters still matter.",
+      "Lumen handles dynamic indirect lighting; shadow mapping is a separate choice.",
+      "With Lumen GI active, baked lightmaps are hidden and Static lights do not contribute.",
+      "VSM caches pages; moving lights or casters can invalidate cached work."
+    ]
+  },
+  {
+    "number": 39,
+    "lines": [
+      "LIGHTING TOOLS",
+      "Light Mixer in the furnished room",
+      "Inspect radius, intensity and influence before editing a duplicate map."
+    ]
+  },
+  {
+    "number": 41,
+    "lines": [
+      "LIGHTING DIAGNOSTICS",
+      "Light Complexity in the lounge",
+      "Saturated coverage is a lead. Inspect the light volumes and relevant GPU work."
+    ]
+  },
+  {
+    "number": 45,
+    "lines": [
+      "SHADOW COST",
+      "Read the visualization legend",
+      "Cached Page legend",
+      "Shadow Casters legend",
+      "Cached Page and Shadow Casters describe different states.",
+      "A cache override can leave a moving object with a frozen shadow.",
+      "Check motion, contact and page timings before keeping an override."
+    ]
+  },
+  {
+    "number": 46,
+    "lines": [
+      "SHADOW DIAGNOSTICS",
+      "Shadow-cache behavior in the room",
+      "Read the cache legend, then inspect the caster and its material."
+    ]
+  },
+  {
+    "number": 49,
+    "lines": [
+      "GEOMETRY AND SUBMISSION",
+      "Meshes and submission",
+      "Wireframe reveals geometry. Components and material sections also affect submission."
+    ]
+  },
+  {
+    "number": 51,
+    "lines": [
+      "GEOMETRY AND REPRESENTATION",
+      "A corner can become several render vertices",
+      "A render vertex carries position, normal, UVs and other attributes together.",
+      "DCC position count",
+      "Unity source statistic",
+      "Hard normals or UV seams can require separate attribute records.",
+      "Source counters differ. Our OBJ files isolate the normal change.",
+      "What must split when two faces need different normals?"
+    ]
+  },
+  {
+    "number": 52,
+    "lines": [
+      "DEMO EXTENSIONS",
+      "Conventional LODs and Simplygon",
+      "On a mesh with Nanite disabled, force each level and inspect the silhouette.",
+      "The demo mesh goes from 54,700 to 27,349 to 13,675 triangles using Unreal reduction.",
+      "A Simplygon LOD Recipe can build the chain when the plugin is available. Restore Auto to check screen-size transitions."
+    ]
+  },
+  {
+    "number": 53,
+    "lines": [
+      "GEOMETRY AND REPRESENTATION",
+      "LOD coloration and screen-size thresholds",
+      "LOD coloration identifies the active conventional level of detail.",
+      "Which LOD is selected?",
+      "Screen-size policy",
+      "Force each LOD to inspect it; restore Auto to test transitions.",
+      "Set screen-size thresholds for the intended route and platform.",
+      "Inspect silhouette and motion, then measure the relevant work.",
+      "Does a coarser LOD appear at the distance you intended?"
+    ]
+  },
+  {
+    "number": 56,
+    "lines": [
+      "GEOMETRY AND REPRESENTATION",
+      "Grouping, instancing and merging",
+      "A merged mesh changes the rendering unit; an editor group changes selection.",
+      "Modular source selection",
+      "Repeated geometry: consider compatible instances.",
+      "Fixed assembly: test Merge Actors on a duplicate.",
+      "Inspect material sections, bounds, pivot, collision and LODs.",
+      "What could one large merged bound keep visible?"
+    ]
+  },
+  {
+    "number": 57,
+    "lines": [
+      "GEOMETRY AND REPRESENTATION",
+      "Fortnite: replace distant groups with a proxy",
+      "HLOD simplifies distant groups. Editor grouping alone does not batch rendering.",
+      "Epic used HLOD + Simplygon to combine distant regions (2017).",
+      "Repeated meshes: ISM/HISM.\nStatic sets: consider merging.\nCheck materials and culling.",
+      "What must remain recognizable when a district becomes one proxy?"
+    ]
+  },
+  {
+    "number": 60,
+    "lines": [
+      "GEOMETRY AND REPRESENTATION",
+      "Lightmap density and bake resolution",
+      "Lightmap density compares baked-lighting texels with world-space surface area.",
+      "UV packing target",
+      "Actual lightmap resolution",
+      "Min Lightmap Resolution guides UV-chart padding during repacking.",
+      "Lightmap Resolution sets the asset’s bake size; a component can override it.",
+      "Check the legend, bake, then inspect shadows and seams in Lit.",
+      "Does a higher bake-quality preset change the texture dimensions?"
+    ]
+  },
+  {
+    "number": 62,
+    "lines": [
+      "GEOMETRY AND REPRESENTATION",
+      "Outside the view and hidden behind a wall",
+      "Frustum culling rejects outside-view bounds. Occlusion tests hidden candidates.",
+      "Visibility candidates",
+      "After occlusion rejection",
+      "Bounds and visibility granularity affect what work survives.",
+      "A camera-hidden object may still serve shadows, reflections or simulation.",
+      "Can an off-camera chair still cast a visible shadow?"
+    ]
+  },
+  {
+    "number": 63,
+    "lines": [
+      "GEOMETRY AND REPRESENTATION",
+      "Cull Distance Volumes and actor bounds",
+      "A Cull Distance Volume assigns eligible components a distance limit from their bounds size.",
+      "Size / distance pairs",
+      "Use size/distance pairs, then inspect Current Max Draw Distance.",
+      "Preserve landmarks and gameplay cues; test the pop boundary.",
+      "Check component eligibility and the active rendering path.",
+      "Could merging these props change which distance pair they receive?"
+    ]
+  },
+  {
+    "number": 66,
+    "lines": [
+      "NANITE GPU",
+      "Nanite work on the GPU",
+      "Stream and select detail from hierarchical geometry clusters.",
+      "Cull and rasterize visible geometry into visibility information.",
+      "Evaluate the visible material work and write the shaded result.",
+      "Inspect VisBuffer, shading and shadows as separate responsibilities."
+    ]
+  },
+  {
+    "number": 67,
+    "lines": [
+      "NANITE GPU",
+      "Nanite coverage and material compatibility",
+      "Check the active path and the material assigned to each representation."
+    ]
+  },
+  {
+    "number": 76,
+    "lines": [
+      "WHERE THE FRAME GOES",
+      "Materials and screen coverage",
+      "A material that covers more pixels has more opportunities to cost time. Layered translucent surfaces can shade the same pixel repeatedly.",
+      "Shader Complexity shows an estimate. Return to Lit and time the matching GPU pass.",
+      "For glass, check what remains visible through the surface and how its edges and reflections read."
+    ]
+  },
+  {
+    "number": 79,
+    "lines": [
+      "VIEW MODES",
+      "Shader Complexity and Quad Overdraw",
+      "Shader Complexity",
+      "Quad Overdraw",
+      "Use each legend to select a test. Confirm the result in Lit and the relevant pass."
+    ]
+  },
+  {
+    "number": 80,
+    "lines": [
+      "MATERIALS AND SHADER LOGIC",
+      "Particle coverage and translucent layers",
+      "Overlapping translucent cards can shade the same screen region repeatedly.",
+      "Higher source spawn rate",
+      "Lower source spawn rate",
+      "Spawn rate changes the number of new particles per unit time.",
+      "Coverage also depends on lifetime, card size, camera and overlap.",
+      "Compare the intended effect in Lit and time the translucency work.",
+      "Would fewer particles preserve the gust as the camera moves through it?"
+    ]
+  },
+  {
+    "number": 84,
+    "lines": [
+      "FRAME TIME AND BUDGETS",
+      "Texture memory and streaming",
+      "Disk size and runtime residency measure different things.",
+      "stat streaming reports texture streaming and pool pressure. Inspect the texture’s size, format and mip settings in the asset editor.",
+      "A memory fix can reduce streaming pressure without changing steady GPU frame time."
+    ]
+  },
+  {
+    "number": 86,
+    "lines": [
+      "TEXTURE BUDGET",
+      "Mips, padding and texture size",
+      "Inspect mip levels and size",
+      "Set a tested texture limit",
+      "A mip is a lower-resolution texture level. Padding protects UV borders during filtering.",
+      "Inspect Max Texture Size, LOD Bias, mip count and resource size.",
+      "Keep the sign, rune or surface detail readable at the intended distance."
+    ]
+  },
+  {
+    "number": 87,
+    "lines": [
+      "TEXTURE DATA",
+      "Texture compression changes sampled values",
+      "Block compression stores texels in small encoded blocks.",
+      "Boosted values reveal the error.",
+      "A texel is a texture’s data sample. Lossy encoding can change its value.",
+      "The BC1 / DXT1 example shows a color error amplified by later shading.",
+      "Choose the target format for the signal; compare quality and resource size.",
+      "Would changing the source PNG alone fix the GPU format?"
+    ]
+  },
+  {
+    "number": 92,
+    "lines": [
+      "TEXTURE DATA",
+      "Packed channels are a contract",
+      "Painter output template",
+      "Emissive variant (not MRO)",
+      "Gnomon MRO: R = metallic, G = roughness, B = occlusion.",
+      "This lab ORM: R = occlusion, G = roughness, B = metallic.",
+      "Use linear mask data. Inspect channels before connecting the material."
+    ]
+  },
+  {
+    "number": 93,
+    "lines": [
+      "MATERIALS AND SHADER LOGIC",
+      "Unused alpha and texture resource cost",
+      "An alpha channel stores another signal; its memory cost depends on the chosen GPU format.",
+      "Inspect the channel contract and actual target format.",
+      "BC1 and BC3 use different block sizes; other formats behave differently.",
+      "Count unique texture resources, not repeated placements of one mesh.",
+      "Would removing an unused alpha always halve memory?"
+    ]
+  },
+  {
+    "number": 97,
+    "lines": [
+      "MATERIAL AND SHADER LOGIC",
+      "What makes a material expensive?",
+      "Pixel work grows with shaded coverage, repeated layers and the compiled shader.",
+      "Texture fetches, arithmetic and memory access can limit different workloads.",
+      "Vertex deformation, shadow passes and material submissions add separate costs.",
+      "Fewer graph nodes do not guarantee a faster frame."
+    ]
+  },
+  {
+    "number": 98,
+    "lines": [
+      "MATERIAL AND SHADER LOGIC",
+      "Measure the compiled material and the scene",
+      "Open Material Editor Stats and Platform Stats for the target API and quality.",
+      "Record pixel / vertex instructions, texture samples and compiler errors.",
+      "Use Shader Complexity and Quad Overdraw to locate suspect coverage.",
+      "Confirm with the relevant Lit GPU pass and repeat the same camera."
+    ]
+  },
+  {
+    "number": 99,
+    "lines": [
+      "MATERIAL GRAPH",
+      "The lounge glass material",
+      "Open Stats and Platform Stats.",
+      "Record target, pass and features.",
+      "Confirm the relevant scene work.",
+      "Trace Opacity, Roughness and Normal into the actual material output."
+    ]
+  },
+  {
+    "number": 101,
+    "lines": [
+      "MATERIAL AND SHADER LOGIC",
+      "Reduce texture sampling work",
+      "Reuse a sample when UVs, mip selection and sampler behavior match.",
+      "Pack compatible scalar masks; preserve channel meaning, compression and color space.",
+      "Shared samplers reduce sampler-state pressure; they do not erase texture fetches.",
+      "World-aligned layers and detail normals can multiply sampling work."
+    ]
+  },
+  {
+    "number": 103,
+    "lines": [
+      "MATERIAL AND SHADER LOGIC",
+      "Simplify logic without changing the look",
+      "Remove unused features from the compiled path, not just the visible graph layout.",
+      "Check repeated noise, trigonometry, power and layered blends before approximating.",
+      "Bake stable procedural detail when the texture / memory trade is acceptable.",
+      "Inspect target code before algebra rewrites. Constant expressions may already be optimized."
+    ]
+  },
+  {
+    "number": 104,
+    "lines": [
+      "MATERIAL AND SHADER LOGIC",
+      "Runtime zero is not a static feature switch",
+      "A scalar-driven Lerp can blend away a feature while retaining its shader work.",
+      "A Static Switch removes the unused branch when that variant is compiled.",
+      "Static switches cannot change during play and create variant-management costs.",
+      "DynamicZero / MasterOff: 236 / 67 pixel instructions in the local editor API snapshot."
+    ]
+  },
+  {
+    "number": 105,
+    "lines": [
+      "MATERIAL AND SHADER LOGIC",
+      "Move suitable UV math to the vertex stage",
+      "For UV × scale + offset, test Customized UV0 or Vertex Interpolator.",
+      "Compute the coordinate before rasterization; keep the texture sample in the pixel stage.",
+      "Nonlinear math can change when evaluated only at vertices and interpolated.",
+      "UVPixel and UVVertex use the same texture, transform, plane and camera."
+    ]
+  },
+  {
+    "number": 106,
+    "lines": [
+      "MATERIAL AND SHADER LOGIC",
+      "Blend mode, coverage and hidden work",
+      "Opaque, Masked and Translucent use different visibility and shading paths.",
+      "Large transparent quads can shade overlapping regions repeatedly.",
+      "Tighter geometry and less overlap can help without simplifying every node.",
+      "Test two-sided rendering, refraction and extra layers against the visual requirement."
+    ]
+  },
+  {
+    "number": 107,
+    "lines": [
+      "MATERIAL AND SHADER LOGIC",
+      "WPO, pixel depth and shadow implications",
+      "World Position Offset adds vertex work and can invalidate cached shadows.",
+      "Pixel Depth Offset can change depth / shading behavior and platform cost.",
+      "A cheaper color graph can leave deformation or shadow cost unchanged.",
+      "Test distance policies with motion, bounds, shadows and silhouette intact."
+    ]
+  },
+  {
+    "number": 109,
+    "lines": [
+      "MATERIAL AND SHADER LOGIC",
+      "Material instances and shader variants",
+      "Instances reuse a parent design; they do not automatically simplify its pixel shader.",
+      "Shared state and CPD can affect submissions separately from shader arithmetic.",
+      "Static parameters trade feature removal for compiled variants and cook / storage work.",
+      "Use Material Analyzer to inspect instance families and static overrides."
+    ]
+  },
+  {
+    "number": 112,
+    "lines": [
+      "PERFORMANCE INVESTIGATION",
+      "Shader runtime, compile and cook budgets",
+      "A static-disabled path can reduce runtime work while creating another compiled variant.",
+      "Remove project permutations only when the feature is genuinely unsupported or unused.",
+      "In UE 5.7, ShaderTypeStats.csv helps compare shader growth between cooks.",
+      "Compile duration, cooked bytes, PSO preparation and GPU time need separate evidence."
+    ]
+  },
+  {
+    "number": 118,
+    "lines": [
+      "ANIMATION AND VFX",
+      "Vertex animation textures",
+      "Author motion",
+      "→",
+      "Bake frames to texture",
+      "Sample by vertex + frame",
+      "Move vertices on GPU",
+      "Use for looping deformation, simulated debris or distant animated crowds.",
+      "Measure CPU animation, GPU time and texture memory. Check bounds and interactions."
+    ]
+  },
+  {
+    "number": 120,
+    "lines": [
+      "ANIMATION AND VFX",
+      "One debris burst, three treatments",
+      "A   Live Chaos",
+      "Simulate rigid pieces",
+      "Contact and bounce",
+      "B   VAT",
+      "Replay baked 3D motion",
+      "Silhouette and depth",
+      "C   Flipbook",
+      "Replay rendered frames",
+      "Readability from the side",
+      "Match shot, trigger and burst count. Record CPU, GPU and texture memory.",
+      "Check matched views, then watch the loop for motion and interaction."
+    ]
+  },
+  {
+    "number": 122,
+    "lines": [
+      "ANIMATION AND VFX",
+      "CPU time fell. Frame time held.",
+      "24 synchronized bursts  ·  2560 × 1440  ·  Three launches per treatment",
+      "Game thread time",
+      "Live Chaos",
+      "3.10 ms",
+      "VAT",
+      "1.21 ms",
+      "Flipbook",
+      "1.15 ms",
+      "Frame time",
+      "4.01 ms",
+      "4.09 ms",
+      "4.00 ms",
+      "GPU ≈ 3.35 ms each   ·   Draw calls 415 → 98   ·   Bake textures 0 / 0.28 / 6.75 MiB",
+      "Median of three launch medians. Texture figures describe uncompressed bake data."
+    ]
+  },
+  {
+    "number": 124,
+    "lines": [
+      "ANIMATION AND EFFECTS",
+      "Uncharted 4: make the card fit each frame",
+      "A flipbook’s visible shape changes. Its quad can change too.",
+      "Naughty Dog stored per-frame bounds to resize FX quads in the vertex shader.",
+      "UV metadata also enabled tighter atlas packing.",
+      "Would a smaller card help if the effect already fills it?"
+    ]
+  },
+  {
+    "number": 125,
+    "lines": [
+      "NIAGARA",
+      "Simulation target and effect policy",
+      "Effect Type policy",
+      "Update frequency choices",
+      "CPU versus GPU chooses where particle scripts run. System and emitter work can remain on the CPU.",
+      "An Effect Type defines when systems can run and which quality tiers use them.",
+      "Count active systems, inspect timing, and check what disappeared."
+    ]
+  },
+  {
+    "number": 128,
+    "lines": [
+      "NIAGARA SCALABILITY",
+      "A distance budget changes the workload",
+      "GPU · culling off",
+      "Active 96 / 96   ·   Draw calls 314",
+      "GPU · distance culling",
+      "Active 32 / 96   ·   Draw calls 122",
+      "Same GPU asset. Frame 4.24 → 4.17 ms. Median of three launch medians."
+    ]
+  },
+  {
+    "number": 130,
+    "lines": [
+      "LAB",
+      "Read-only scene audit",
+      "Choose a scene property you can inspect in Details or Python.",
+      "Report the actor, observed property and the rule that flagged it.",
+      "Check a known-good actor. Then measure whether changing the flagged group improves the limiting cost."
+    ]
+  },
+  {
+    "number": 131,
+    "lines": [
+      "PROJECT TOOL",
+      "Custom Optimization View",
+      "Candidate bounds identify authored conditions to inspect. Disable the overlay before timing."
+    ]
+  },
+  {
+    "number": 132,
+    "lines": [
+      "PROJECT TOOL",
+      "Validation to a web dashboard",
+      "Filter a rule, inspect the observation, then choose the next measurement."
+    ]
+  },
+  {
+    "number": 133,
+    "lines": [
+      "BREAK",
+      "10-minute break"
+    ]
+  },
+  {
+    "number": 134,
+    "lines": [
+      "LAB",
+      "LAB: Optimize the furnished lounge",
+      "Lounge_Unoptimized, UE 5.7, DX12 SM6",
+      "0-8 min   Capture a baseline.",
+      "8-22 min   Test one reversible change.",
+      "22-30 min   Retest and recommend.",
+      "Keep the furniture, warm lighting and glass readable from two views."
+    ]
+  },
+  {
+    "number": 135,
+    "lines": [
+      "WRAP-UP",
+      "Defending the tradeoff",
+      "Art director   What changed in the image? Where would a player notice?",
+      "Engineering lead   Which timing improved? How repeatable was it? Did the frame meet the target?",
+      "Recommendation   Keep, revise or reject the change. Point to the evidence."
+    ]
+  },
+  {
+    "number": 137,
+    "lines": [
+      "PERFORMANCE BUILDS",
+      "Packaged performance builds",
+      "Cook the same map and assets your players will run. Stage a build and give it a revision ID.",
+      "Use a Development package for the lab. Record target device, GPU driver, rendering API and quality settings.",
+      "Run the package outside the editor. Check the same scenario on the target hardware."
+    ]
+  },
+  {
+    "number": 138,
+    "lines": [
+      "PERFORMANCE INVESTIGATION",
+      "PSO preparation needs a shipped-build test",
+      "Precaching prepares supported pipeline states before use; bundled caches cover recorded states.",
+      "Validate the same first-encounter route in a packaged Development build on the target API.",
+      "Check misses / late preparation, load time and visual pop-in as well as frame spikes.",
+      "A working editor test is not proof that packaged PSO coverage is complete."
+    ]
+  },
+  {
+    "number": 140,
+    "lines": [
+      "PERFORMANCE BUILDS",
+      "What a perf bot runs",
+      "Run the same build and scenario on the same target. Keep a CSV and log per launch."
+    ]
+  },
+  {
+    "number": 141,
+    "lines": [
+      "PERFORMANCE BUILDS",
+      "Budgets and regressions",
+      "At 60 FPS, the frame budget is 16.67 ms.",
+      "A change from 10 ms to 13 ms still fits that budget. Investigate if the slowdown repeats on matched runs.",
+      "Use repeated baseline runs to estimate normal variation before setting a regression threshold."
+    ]
+  },
+  {
+    "number": 147,
+    "lines": [
+      "WRAP-UP",
+      "The next measurement",
+      "GPU falls from 20.0 to 15.0 ms. Frame settles at 17.4 ms. The target is 16.67 ms.",
+      "Which measurement would you take next, and what decision would it inform?"
+    ]
+  },
+  {
+    "number": 170,
+    "lines": [
+      "AFTER CLASS",
+      "Sources & further learning",
+      "Start with Tom Looman",
+      "Free: Performance & Optimization articles",
+      "Complete Game Optimization course (paid)",
+      "WORKSHOPS & TECHNICAL REFERENCES",
+      "DEVELOPER CASE STUDIES",
+      "Gnomon / Rodrigo Brea — Parts 01–08",
+      "Epic — profiling, lighting, Nanite & materials",
+      "AMD GPUOpen — Unreal performance guide",
+      "Simplygon — Unreal integration docs",
+      "SideFX Labs — VAT 3.0",
+      "Hane Studios — Fab lounge environment",
+      "Wube — Factorio draw-order caching",
+      "id Software — DOOM clustered lighting",
+      "Epic — Fortnite HLOD, Nanite, wind & PSOs",
+      "Guerrilla — Horizon / Nubis cloud sampling",
+      "Sucker Punch — Ghost of Tsushima wind",
+      "Naughty Dog — Uncharted 4 technical art",
+      "Open the complete source index: articles, videos, versions & media credits",
+      "Clickable source names • exact article links and reading pointers in the study guide",
+      "Simon schreibt — geometry & profiling"
+    ]
+  }
+]

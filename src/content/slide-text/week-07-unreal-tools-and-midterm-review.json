@@ -1,0 +1,1181 @@
+[
+  {
+    "number": 1,
+    "lines": [
+      "Python in Unreal & Tool Review",
+      "Week 7"
+    ]
+  },
+  {
+    "number": 2,
+    "lines": [
+      "AGENDA",
+      "TIME",
+      "TOPIC",
+      "3:30–3:35 PM",
+      "Introduction",
+      "3:35–3:50 PM",
+      "Setup",
+      "3:50–4:10 PM",
+      "Python in Unreal",
+      "4:10–4:40 PM",
+      "DCC Bridge, Tools, and Case Studies",
+      "4:40–4:55 PM",
+      "Demos & Discussion",
+      "4:55–5:10 PM",
+      "Break",
+      "5:10–5:30 PM",
+      "UI/UX for Tools",
+      "5:30–6:00 PM",
+      "Peer Reviews"
+    ]
+  },
+  {
+    "number": 3,
+    "lines": [
+      "00 Setting Up Python in Unreal",
+      "Run Python inside the Unreal Editor."
+    ]
+  },
+  {
+    "number": 4,
+    "lines": [
+      "Unreal Python Setup",
+      "00 Setup",
+      "Open Week07UnrealPython.uproject in UE 5.7.4.",
+      "Open /Game/Week07/Maps/W07_MaterialVFXLab from the Content Browser.",
+      "Open Window → Output Log.",
+      "Set the input selector to Python."
+    ]
+  },
+  {
+    "number": 6,
+    "lines": [
+      "Required Plugins",
+      "00 Setup",
+      "Python Editor Script Plugin",
+      "Runs inside Unreal.",
+      "Autocomplete helps you edit code; Unreal runs it.",
+      "Editor Scripting Utilities"
+    ]
+  },
+  {
+    "number": 7,
+    "lines": [
+      "Open the project folder in VS Code and install the Python and Pylance extensions.\nEnable Developer Mode under Unreal’s Python preferences, then restart.\nCheck for Intermediate/PythonStub/unreal.py.",
+      "VS Code Autocomplete"
+    ]
+  },
+  {
+    "number": 8,
+    "lines": [
+      "{",
+      "\"python.analysis.extraPaths\": [",
+      "\"${workspaceFolder}/Intermediate/PythonStub\",",
+      "\"${workspaceFolder}/Content/Python\"",
+      "]",
+      "}",
+      "VS Code Settings",
+      "Save as .vscode/settings.json, then type unreal. to check autocomplete."
+    ]
+  },
+  {
+    "number": 9,
+    "lines": [
+      "01 Python in Unreal",
+      "Use the editor’s selection as input to a Python tool.\nUE01–UE07 identify the supplied Unreal Python examples."
+    ]
+  },
+  {
+    "number": 10,
+    "lines": [
+      "01 Unreal Python",
+      "Python Scene Tools",
+      "Changing an input updates the scene."
+    ]
+  },
+  {
+    "number": 11,
+    "lines": [
+      "UE01: Engine and Project",
+      "01 Unreal Python",
+      "import unreal",
+      "unreal.log(\"Hello from Unreal\")",
+      "print(unreal.SystemLibrary.get_engine_version())",
+      "print(unreal.Paths.project_dir())",
+      "Expected: \"Hello from Unreal\", your engine version, and your project folder."
+    ]
+  },
+  {
+    "number": 12,
+    "lines": [
+      "Unreal Python Documentation",
+      "Python API reference: choose Unreal 5.7",
+      "EditorActorSubsystem: selected level actors",
+      "EditorUtilityLibrary: selected assets"
+    ]
+  },
+  {
+    "number": 13,
+    "lines": [
+      "Unreal Subsystems",
+      "EditorActorSubsystem manages objects placed in the level (Actors).",
+      "Expression",
+      "Meaning",
+      "unreal.get_editor_subsystem(...)",
+      "Get the editor subsystem.",
+      "unreal.EditorActorSubsystem",
+      "The subsystem class to request.",
+      "editor.get_selected_level_actors()",
+      "Return the selected Actors.",
+      "actors = ...",
+      "Store the returned Actor array."
+    ]
+  },
+  {
+    "number": 14,
+    "lines": [
+      "01 Unreal Python",
+      "Selected Actors",
+      "editor is the subsystem. actor is an Actor from its selection.",
+      "Expression",
+      "What it does",
+      "unreal.get_editor_subsystem(",
+      "unreal.EditorActorSubsystem)",
+      "Get the editor service that manages level Actors.",
+      "editor.get_selected_level_actors()",
+      "Read the current Outliner selection.",
+      "actor.get_actor_label()",
+      "Read the label shown in the Outliner.",
+      "actor.get_class().get_name()",
+      "Read the Actor’s class name."
+    ]
+  },
+  {
+    "number": 15,
+    "lines": [
+      "UE02: Actor Selection",
+      "01 Unreal Python",
+      "import unreal",
+      "editor = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)",
+      "actors = editor.get_selected_level_actors()",
+      "print(\"Selected Actors:\", len(actors))",
+      "for actor in actors:",
+      "print(actor.get_actor_label(), actor.get_class().get_name())",
+      "The loop prints the label and class of every selected Actor."
+    ]
+  },
+  {
+    "number": 16,
+    "lines": [
+      "UE02: Run a Python File",
+      "Choose Tools > Execute Python Script.",
+      "Run the supplied UE02_level_selection.py file.",
+      "Change the Outliner selection and rerun to compare the Output Log."
+    ]
+  },
+  {
+    "number": 17,
+    "lines": [
+      "UE02: Expected Output",
+      "INPUT",
+      "Select W07_Crate_Target and run UE02.",
+      "Selected Actors: 1",
+      "W07_Crate_Target StaticMeshActor",
+      "The output identifies the Actor by its Outliner label and class."
+    ]
+  },
+  {
+    "number": 18,
+    "lines": [
+      "01 Unreal Python",
+      "UE02: Selection in Unreal",
+      "The selected crate appears in the scene and the Outliner.",
+      "Output Log",
+      "The log identifies the selected Actor."
+    ]
+  },
+  {
+    "number": 19,
+    "lines": [
+      "UE03: Components and Meshes",
+      "01 Unreal Python",
+      "import unreal",
+      "editor = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)",
+      "actors = editor.get_selected_level_actors()",
+      "print(\"Selected Actors:\", len(actors))",
+      "for actor in actors:",
+      "components = actor.get_components_by_class(unreal.StaticMeshComponent)",
+      "print(actor.get_actor_label(), \"mesh components:\", len(components))",
+      "for component in components:",
+      "mesh = component.get_editor_property(\"static_mesh\")",
+      "print(component.get_name(), mesh.get_path_name() if mesh else None)",
+      "Run UE03_components.py with a mesh Actor selected."
+    ]
+  },
+  {
+    "number": 20,
+    "lines": [
+      "01 Unreal Python",
+      "TAPython Object Inspector",
+      "The inspector shows properties for the selected object."
+    ]
+  },
+  {
+    "number": 21,
+    "lines": [
+      "01 Unreal Python",
+      "UE03: Output in Unreal",
+      "The Actor’s StaticMeshComponent references the Cube asset.",
+      "Output Log",
+      "The Actor, component and mesh asset are separate objects."
+    ]
+  },
+  {
+    "number": 22,
+    "lines": [
+      "01 Unreal Python",
+      "Material Overrides",
+      "Which object owns the material override?",
+      "Two Actors share a mesh but use different materials."
+    ]
+  },
+  {
+    "number": 23,
+    "lines": [
+      "01 Unreal Python",
+      "Actors, Components and Assets",
+      "Check that the mesh exists before asking for its path.",
+      "Expression",
+      "What it does",
+      "actor.get_components_by_class(",
+      "unreal.StaticMeshComponent)",
+      "Find every Static Mesh Component on this Actor.",
+      "component.get_editor_property(",
+      "\"static_mesh\")",
+      "Read the mesh asset referenced by a component.",
+      "mesh.get_path_name()",
+      "Identify the exact shared mesh asset.",
+      "component.get_material(0)",
+      "Read the material assigned to slot 0."
+    ]
+  },
+  {
+    "number": 24,
+    "lines": [
+      "UE04: Content Browser Selection",
+      "01 Unreal Python",
+      "import unreal",
+      "assets = unreal.EditorUtilityLibrary.get_selected_assets()",
+      "print(\"Selected assets:\", len(assets))",
+      "for asset in assets:",
+      "print(asset.get_name(), asset.get_class().get_name())",
+      "print(asset.get_path_name())",
+      "The Content Browser selects assets; the Outliner selects Actors placed in the level."
+    ]
+  },
+  {
+    "number": 25,
+    "lines": [
+      "UE04: Expected Output",
+      "Select T_Crate_BaseColor in the Content Browser and run UE04.",
+      "Selected assets: 1",
+      "T_Crate_BaseColor  Texture2D",
+      "The log also prints the full /Game/… object path.",
+      "Try another asset and compare the output."
+    ]
+  },
+  {
+    "number": 26,
+    "lines": [
+      "Texture Settings",
+      "Texture role",
+      "sRGB",
+      "Compression",
+      "BaseColor",
+      "On",
+      "Default",
+      "Normal",
+      "Off",
+      "Normalmap",
+      "ORM",
+      "Masks (no sRGB)",
+      "ORM packs occlusion, roughness and metallic into one texture. Keep sRGB off."
+    ]
+  },
+  {
+    "number": 27,
+    "lines": [
+      "01 Unreal Python",
+      "Texture Validation",
+      "This normal map uses Masks compression. What should change?"
+    ]
+  },
+  {
+    "number": 28,
+    "lines": [
+      "01 Unreal Python",
+      "Texture Properties",
+      "Compare each texture’s settings with its intended use.",
+      "Expression",
+      "What it does",
+      "(unreal.EditorUtilityLibrary",
+      ".get_selected_assets())",
+      "Read selected Content Browser assets.",
+      "isinstance(asset, unreal.Texture2D)",
+      "Process textures and report skipped asset types.",
+      "texture.get_editor_property(",
+      "\"compression_settings\")",
+      "Read the compression mode for validation.",
+      "texture.get_editor_property(\"srgb\")",
+      "Check how the texture’s color data is interpreted."
+    ]
+  },
+  {
+    "number": 29,
+    "lines": [
+      "UE05: Texture Editor Properties",
+      "01 Unreal Python",
+      "import unreal",
+      "assets = unreal.EditorUtilityLibrary.get_selected_assets()",
+      "textures = [asset for asset in assets",
+      "if isinstance(asset, unreal.Texture2D)]",
+      "print(\"Textures:\", len(textures), \"skipped:\", len(assets) - len(textures))",
+      "for texture in textures:",
+      "compression = texture.get_editor_property(\"compression_settings\")",
+      "srgb = texture.get_editor_property(\"srgb\")",
+      "print(texture.get_name(), compression, \"sRGB:\", srgb)",
+      "The script prints each texture’s settings and skips other asset types."
+    ]
+  },
+  {
+    "number": 30,
+    "lines": [
+      "UE05: Expected Values",
+      "Select one texture, run UE05, then repeat with the other.",
+      "BaseColor: sRGB True · TC_DEFAULT",
+      "Normal: sRGB False · TC_NORMALMAP",
+      "Each run: 1 texture, 0 skipped.",
+      "Compare the log with Texture Editor settings.",
+      "Reading these properties does not change the textures."
+    ]
+  },
+  {
+    "number": 31,
+    "lines": [
+      "01 Unreal Python",
+      "UE05: Output in Unreal",
+      "Selected asset in the Content Browser",
+      "Editor tooltip",
+      "Output Log",
+      "Normal map: Normalmap compression, sRGB off."
+    ]
+  },
+  {
+    "number": 32,
+    "lines": [
+      "UE06: Read-only Validation",
+      "01 Unreal Python",
+      "for texture in textures:",
+      "if not texture.get_name().endswith(\"_Normal\"):",
+      "continue",
+      "checked += 1",
+      "actual = texture.get_editor_property(\"compression_settings\")",
+      "if actual != expected:",
+      "mismatches += 1",
+      "print(\"MISMATCH\", texture.get_path_name(), actual, expected)",
+      "UE06 initializes textures and counters, with expected = TC_NORMALMAP.\nRun the complete file with T_Crate_Normal selected. Expected: Checked: 1 mismatches: 0."
+    ]
+  },
+  {
+    "number": 33,
+    "lines": [
+      "01 Unreal Python",
+      "Asset Validation",
+      "A validation error should identify the failing asset and explain the fix.",
+      "Example rule: Blueprint names must start with BP_.",
+      "The validator itself also needs tests."
+    ]
+  },
+  {
+    "number": 34,
+    "lines": [
+      "01 Unreal Python",
+      "Unit Tests",
+      "A small function with known results",
+      "def is_power_of_two(n):",
+      "return n > 0 and (n & (n - 1)) == 0",
+      "assert is_power_of_two(1024)",
+      "assert not is_power_of_two(1000)",
+      "Test Execution",
+      "Not called",
+      "Called",
+      "Force a failure once to confirm that the test actually runs."
+    ]
+  },
+  {
+    "number": 35,
+    "lines": [
+      "UE07: File Paths and Asset Paths",
+      "01 Unreal Python",
+      "import unreal",
+      "from pathlib import Path",
+      "disk_folder = Path(unreal.Paths.project_dir()) / \"Content\"",
+      "object_path = \"/Engine/BasicShapes/Cube.Cube\"",
+      "mesh = unreal.load_asset(object_path)",
+      "print(\"Disk folder:\", disk_folder)",
+      "print(\"Loaded object:\", mesh.get_path_name() if mesh else None)",
+      "print(\"Content directory exists:\", disk_folder.is_dir())",
+      "A file path points to disk. An Unreal object path identifies an asset."
+    ]
+  },
+  {
+    "number": 36,
+    "lines": [
+      "01 Unreal Python",
+      "Asset Setup",
+      "Stage",
+      "Required data",
+      "Import",
+      "Imported objects and source files",
+      "Plan",
+      "Material slot and texture mapping",
+      "Configure",
+      "Instance parent and parameters",
+      "Assign and verify",
+      "Assignment on the intended target",
+      "What could import successfully but still be wrong in the scene?"
+    ]
+  },
+  {
+    "number": 37,
+    "lines": [
+      "01 Unreal Python",
+      "Asset Naming",
+      "Match the asset family exactly so _01 cannot match _010.",
+      "Mesh / texture name",
+      "Family",
+      "Role",
+      "SM_AirConditioning_01",
+      "AirConditioning_01",
+      "Mesh",
+      "T_AirConditioning_01_BC",
+      "Base color",
+      "T_AirConditioning_010_BC",
+      "AirConditioning_010",
+      "Different asset",
+      "What would a substring search match here?"
+    ]
+  },
+  {
+    "number": 38,
+    "lines": [
+      "01 Unreal Python",
+      "Material Slots",
+      "Value",
+      "What it identifies",
+      "Slot index",
+      "Position in the material list (starts at 0)",
+      "Slot name",
+      "Label such as Body",
+      "Material interface",
+      "Material or instance object",
+      "Assignment target",
+      "Mesh default or component override",
+      "Where would you assign a material to change only one Actor?"
+    ]
+  },
+  {
+    "number": 39,
+    "lines": [
+      "01 Unreal Python",
+      "Parameter Verification",
+      "library.set_material_instance_texture_parameter_value(",
+      "instance, \"BaseColorTexture\", texture)",
+      "actual = library.get_material_instance_texture_parameter_value(",
+      "instance, \"BaseColorTexture\")",
+      "if actual != texture:",
+      "raise RuntimeError(\"Base-color binding did not match\")",
+      "Read the parameter again to confirm that the assignment succeeded.",
+      "Does a successful return value guarantee the correct result?",
+      "library is unreal.MaterialEditingLibrary; instance and texture are loaded assets."
+    ]
+  },
+  {
+    "number": 40,
+    "lines": [
+      "01 Unreal Python",
+      "Progress Bars",
+      "Use ScopedSlowTask for batch operations.",
+      "ScopedSlowTask(total, message)",
+      "make_dialog(can_cancel=True)",
+      "should_cancel() → check for Cancel",
+      "enter_progress_frame(1) → advance progress",
+      "Cancel stops the remaining work without undoing completed edits."
+    ]
+  },
+  {
+    "number": 42,
+    "lines": [
+      "01 Unreal Python",
+      "Python from Blueprints",
+      "Pass Blueprint inputs into Execute Python Script.",
+      "Input pins become Python variables. Output variables return the result.",
+      "Available in Editor Utility Blueprints and Widgets."
+    ]
+  },
+  {
+    "number": 43,
+    "lines": [
+      "01 Unreal Python",
+      "Tool Distribution",
+      "Include what another artist needs to install and use the tool.",
+      "Supported engine version",
+      "Installation instructions",
+      "One example task",
+      "Known limits and recovery",
+      "Test in a clean project",
+      "Can another artist complete the example without your help?"
+    ]
+  },
+  {
+    "number": 45,
+    "lines": [
+      "Unreal Python Q&A"
+    ]
+  },
+  {
+    "number": 46,
+    "lines": [
+      "02 Blender to Unreal",
+      "Blender exposes its Python API through bpy."
+    ]
+  },
+  {
+    "number": 47,
+    "lines": [
+      "BL01: Blender Selection",
+      "02 Blender to Unreal",
+      "import bpy",
+      "print(\"Blender:\", bpy.app.version_string)",
+      "print(\"Mode:\", bpy.context.mode)",
+      "objects = list(bpy.context.selected_objects)",
+      "print(\"Selected objects:\", len(objects))",
+      "for obj in objects:",
+      "print(obj.name, obj.type)",
+      "bpy.context.selected_objects returns the selected Blender Objects.",
+      "Run in Blender."
+    ]
+  },
+  {
+    "number": 48,
+    "lines": [
+      "02 Blender to Unreal",
+      "Blender Objects",
+      "Read active_object separately from selected_objects.",
+      "Expression",
+      "What it does",
+      "bpy.context.selected_objects",
+      "Read the selected Objects.",
+      "bpy.context.active_object",
+      "Read the active Object, or None.",
+      "bpy.data.objects.get(\"Crate\")",
+      "Find an Object by name, or return None.",
+      "obj.name, obj.type",
+      "Identify an Object and filter with",
+      "obj.type == \"MESH\"."
+    ]
+  },
+  {
+    "number": 49,
+    "lines": [
+      "02 Blender to Unreal",
+      "Blender Properties and Operators",
+      "bpy.ops performs an operation. Its result depends on mode and context.",
+      "Expression",
+      "What it does",
+      "obj.location",
+      "Read or change local position.",
+      "obj.data",
+      "Read the data block, such as a Mesh.",
+      "obj.select_set(True)",
+      "Select this Object in the view layer.",
+      "bpy.ops.object.transform_apply(",
+      "location=False, rotation=True, scale=True)",
+      "Apply rotation and scale in Object Mode."
+    ]
+  },
+  {
+    "number": 50,
+    "lines": [
+      "02 Blender to Unreal",
+      "BL02: Blender Bridge",
+      "Reset by republishing the original mesh under the same asset name.",
+      "Publish one mesh.",
+      "Raise the roof 0.4 m.",
+      "Republish the same asset.",
+      "Inspect both blue placements."
+    ]
+  },
+  {
+    "number": 51,
+    "lines": [
+      "03 Tool Demos",
+      "Check which objects each tool changes."
+    ]
+  },
+  {
+    "number": 52,
+    "lines": [
+      "Material and VFX Demos",
+      "03 Tool Demos",
+      "Material tool: texture the selected crate.",
+      "VFX tool: place three fountains.",
+      "The unselected crate should stay unchanged.",
+      "Each marker should have one fountain.",
+      "Check the result"
+    ]
+  },
+  {
+    "number": 53,
+    "lines": [
+      "03 Tool Demos",
+      "Material Parameters",
+      "Which exposed parameter could an artist tool edit?"
+    ]
+  },
+  {
+    "number": 54,
+    "lines": [
+      "03 Tool Demos",
+      "Material Setup Tool",
+      "After Apply",
+      "Only the selected crate receives the material."
+    ]
+  },
+  {
+    "number": 55,
+    "lines": [
+      "03 Tool Demos",
+      "VFX Placement Tool",
+      "Scene result",
+      "One fountain per marker.",
+      "Placement limits do not measure frame cost."
+    ]
+  },
+  {
+    "number": 56,
+    "lines": [
+      "03 Tool Demos",
+      "Project Titan Ivy Tool",
+      "Controls",
+      "Input shape",
+      "Branch growth",
+      "Leaf placement",
+      "A Houdini digital asset running in Unreal."
+    ]
+  },
+  {
+    "number": 58,
+    "lines": [
+      "03 Tool Demos",
+      "Project Titan Environment",
+      "Procedural tools handle repeated details while artists control the composition."
+    ]
+  },
+  {
+    "number": 59,
+    "lines": [
+      "03 Tool Demos",
+      "Zoey’s tool demo",
+      "Maya facial animation tool"
+    ]
+  },
+  {
+    "number": 60,
+    "lines": [
+      "03 Tool Demos",
+      "Xicheng’s tool demo",
+      "Maya bridge and pipeline tool"
+    ]
+  },
+  {
+    "number": 61,
+    "lines": [
+      "BREAK ~15 min."
+    ]
+  },
+  {
+    "number": 62,
+    "lines": [
+      "04 UI/UX for Artist Tools",
+      "Can someone else use your tool without help?"
+    ]
+  },
+  {
+    "number": 65,
+    "lines": [
+      "Know the Task",
+      "Start with the artist’s goal."
+    ]
+  },
+  {
+    "number": 66,
+    "lines": [
+      "04 UI/UX for Artist Tools",
+      "User Stories",
+      "Part",
+      "Material-tool example",
+      "User and context",
+      "Environment artist comparing one prop",
+      "Desired outcome",
+      "Preview and assign prepared textures",
+      "Benefit",
+      "Compare looks without changing other placements",
+      "What goal is missing from “I want a blue Apply button”?"
+    ]
+  },
+  {
+    "number": 67,
+    "lines": [
+      "04 UI/UX for Artist Tools",
+      "Acceptance Criteria",
+      "Given (starting state)",
+      "When (action)",
+      "Then (expected result)",
+      "Prepared textures + target",
+      "Preview",
+      "Preview lists targets without changing the scene",
+      "A reviewed preview",
+      "Selection changes",
+      "Fresh preview required",
+      "Preview reviewed, inputs unchanged",
+      "Apply once",
+      "Only the target’s material assignment changes",
+      "Which test catches a change to the wrong object?",
+      "Acceptance criteria define the results a tool must produce."
+    ]
+  },
+  {
+    "number": 70,
+    "lines": [
+      "Guide the Eye",
+      "The most important control should stand out."
+    ]
+  },
+  {
+    "number": 71,
+    "lines": [
+      "04 UI/UX for Artist Tools",
+      "Grouping and Hierarchy",
+      "Spacing shows which controls belong together.",
+      "Group controls for the same task. Leave space between different tasks."
+    ]
+  },
+  {
+    "number": 72,
+    "lines": [
+      "04 UI/UX for Artist Tools",
+      "Alignment",
+      "Align labels and controls to make the reading order clear.",
+      "Where does your eye go next?"
+    ]
+  },
+  {
+    "number": 73,
+    "lines": [
+      "04 UI/UX for Artist Tools",
+      "Size and Contrast",
+      "Size and contrast work together to direct attention.",
+      "Which square attracts your attention first?",
+      "How about now?"
+    ]
+  },
+  {
+    "number": 74,
+    "lines": [
+      "04 UI/UX for Artist Tools",
+      "Concept",
+      "Meaning",
+      "Value",
+      "Lightness or darkness",
+      "Contrast",
+      "Difference between elements",
+      "Visual hierarchy",
+      "The order in which elements attract attention",
+      "Value and Contrast",
+      "Color",
+      "Grayscale",
+      "Does the hierarchy survive without hue?"
+    ]
+  },
+  {
+    "number": 75,
+    "lines": [
+      "04 UI/UX for Artist Tools",
+      "Visual Hierarchy Checks",
+      "Check",
+      "Try it",
+      "Ask",
+      "Shape blockout",
+      "Reduce the layout to masses",
+      "Are related controls grouped?",
+      "Grayscale",
+      "Remove hue",
+      "Does meaning survive without color?",
+      "Squint test",
+      "Squint briefly or step back",
+      "What elements dominate?",
+      "Use the original view to check readability afterward."
+    ]
+  },
+  {
+    "number": 76,
+    "lines": [
+      "04 UI/UX for Artist Tools",
+      "GOLF+ Course Generator (WIP)",
+      "Numbered stages show the order of the workflow.",
+      "Generate stands out as the primary next action."
+    ]
+  },
+  {
+    "number": 77,
+    "lines": [
+      "04 UI/UX for Artist Tools",
+      "Color in UI",
+      "Color changes which action stands out.",
+      "Use labels so the meaning survives without color."
+    ]
+  },
+  {
+    "number": 78,
+    "lines": [
+      "04 UI/UX for Artist Tools",
+      "UI Color Roles",
+      "Use consistent colors for actions and status.",
+      "Check contrast on the actual UI.",
+      "Tools like https://coolors.co/ helps build palettes.",
+      "Can you identify a disabled control without relying on color?"
+    ]
+  },
+  {
+    "number": 79,
+    "lines": [
+      "Make Actions Clear",
+      "Make the result of each action predictable."
+    ]
+  },
+  {
+    "number": 80,
+    "lines": [
+      "04 UI/UX for Artist Tools",
+      "UI States",
+      "State",
+      "Next action",
+      "Meaning",
+      "No preview",
+      "Preview",
+      "No changes yet",
+      "Preview reviewed",
+      "Apply",
+      "Ready to change the listed objects",
+      "Warning",
+      "Review and acknowledge",
+      "Acknowledge before applying",
+      "Completed",
+      "Inspect result",
+      "Preview again before another Apply",
+      "Should Apply stay enabled after the selection changes?"
+    ]
+  },
+  {
+    "number": 81,
+    "lines": [
+      "04 UI/UX for Artist Tools",
+      "Enabling Apply in Qt",
+      "pending = self.session.pending",
+      "ready = bool(pending) and (",
+      "not pending[3].get(\"warnings\") or self.ack.isChecked())",
+      "self.apply_button.setEnabled(ready)",
+      "Changing an input invalidates the preview.",
+      "Apply checks the selection again before making changes.",
+      "pending[3] holds preview details.",
+      "ack is the warning checkbox."
+    ]
+  },
+  {
+    "number": 82,
+    "lines": [
+      "04 UI/UX for Artist Tools",
+      "UI Frameworks",
+      "Framework",
+      "Implementation",
+      "PySide / Qt",
+      "Python window: layouts + signals",
+      "Native Unreal Slate",
+      "Dockable editor tab",
+      "Editor Utility Widget",
+      "Blueprint editor interface",
+      "Shared workflow",
+      "Inputs → Preview → Apply → Result",
+      "Which behavior should every version preserve?"
+    ]
+  },
+  {
+    "number": 83,
+    "lines": [
+      "04 UI/UX for Artist Tools",
+      "Primary and Secondary Actions",
+      "Give the main action stronger emphasis."
+    ]
+  },
+  {
+    "number": 85,
+    "lines": [
+      "04 UI/UX for Artist Tools",
+      "PowerRename",
+      "Review each filename before renaming the batch."
+    ]
+  },
+  {
+    "number": 86,
+    "lines": [
+      "04 UI/UX for Artist Tools",
+      "Material Parameters Helper",
+      "Filter the parameter list to find the controls you need."
+    ]
+  },
+  {
+    "number": 87,
+    "lines": [
+      "04 UI/UX for Artist Tools",
+      "Click Feedback",
+      "The counter updates immediately when you click."
+    ]
+  },
+  {
+    "number": 88,
+    "lines": [
+      "04 UI/UX for Artist Tools",
+      "Warnings and Blocked Actions",
+      "What can the artist do next in each state?",
+      "Review and acknowledge",
+      "Correct the input"
+    ]
+  },
+  {
+    "number": 89,
+    "lines": [
+      "04 UI/UX for Artist Tools",
+      "Undo",
+      "Undo restores the assignment but leaves the new material asset in the Content Browser.",
+      "Baseline",
+      "Applied",
+      "After Undo"
+    ]
+  },
+  {
+    "number": 90,
+    "lines": [
+      "04 UI/UX for Artist Tools",
+      "Contextual Tools",
+      "Feedback appears beside the object being edited."
+    ]
+  },
+  {
+    "number": 91,
+    "lines": [
+      "Keep It Consistent",
+      "Use the same design rules across the tool."
+    ]
+  },
+  {
+    "number": 92,
+    "lines": [
+      "04 UI/UX for Artist Tools",
+      "Stylistic Cohesion"
+    ]
+  },
+  {
+    "number": 93,
+    "lines": [
+      "04 UI/UX for Artist Tools",
+      "Style Sheets",
+      "A style sheet records shared rules for how a tool looks and behaves.",
+      "Record",
+      "Example",
+      "Typography and spacing",
+      "Text sizes and spacing between groups",
+      "Color and control roles",
+      "Action, focus, warning, disabled",
+      "Interaction and wording",
+      "Preview → Apply → Result",
+      "Examples and exceptions",
+      "Empty states, errors and narrow windows",
+      "What rules does a color palette leave out?"
+    ]
+  },
+  {
+    "number": 94,
+    "lines": [
+      "04 UI/UX for Artist Tools",
+      "Style Sheets"
+    ]
+  },
+  {
+    "number": 95,
+    "lines": [
+      "04 UI/UX for Artist Tools",
+      "Style Sheets for AI",
+      "Give AI coding agents the style sheet as reusable instructions (a skill).",
+      "Have agents read it before editing UI. Check their changes against its rules."
+    ]
+  },
+  {
+    "number": 96,
+    "lines": [
+      "Test the Workflow",
+      "Watch someone use the tool without coaching."
+    ]
+  },
+  {
+    "number": 97,
+    "lines": [
+      "04 UI/UX for Artist Tools",
+      "Prototyping",
+      "Prototype",
+      "What it tests",
+      "Not tested",
+      "Paper or Figma",
+      "Is the next action clear?",
+      "Real assets and engine behavior",
+      "PySide mockup",
+      "Are states understandable?",
+      "Unreal integration",
+      "Unreal test scene",
+      "Does it change the right objects?",
+      "Other projects and performance",
+      "Which prototype answers your question fastest?"
+    ]
+  },
+  {
+    "number": 98,
+    "lines": [
+      "04 UI/UX for Artist Tools",
+      "List vs. Grid Layouts",
+      "Three rounds of testing included new and returning users.",
+      "Result",
+      "Users preferred the list",
+      "after trying both layouts.",
+      "Test both layouts with the same task."
+    ]
+  },
+  {
+    "number": 99,
+    "lines": [
+      "04 UI/UX for Artist Tools",
+      "Observations and Assumptions",
+      "Part",
+      "Example",
+      "Observed",
+      "Tester paused at Destination and asked for help.",
+      "Possible explanation",
+      "The affected folder may be unclear.",
+      "Proposed revision",
+      "Name the folder and affected assets.",
+      "Retest",
+      "Can a new tester identify the affected folder without help?",
+      "Which part is an assumption?"
+    ]
+  },
+  {
+    "number": 100,
+    "lines": [
+      "04 UI/UX for Artist Tools",
+      "Usage Logs and Observation",
+      "Evidence",
+      "Can help answer",
+      "Limits",
+      "preview_finished",
+      "Did it complete, and how long did it take?",
+      "Did the artist understand it?",
+      "apply_blocked + reason",
+      "Which rule stopped the operation?",
+      "Did the message help the user recover?",
+      "Observed task attempt",
+      "Where did the user hesitate or need help?",
+      "How common the issue is",
+      "Which evidence would help explain a slow task in your tool?"
+    ]
+  },
+  {
+    "number": 101,
+    "lines": [
+      "04 UI/UX for Artist Tools",
+      "Useful Feedback",
+      "“I expected Preview to list only the selected prop.",
+      "The target was unclear, so I paused before clicking.”",
+      "“Show the target name beside Preview.",
+      "Then test whether a new user can identify the affected objects.”",
+      "Tie feedback to a specific moment in the test."
+    ]
+  },
+  {
+    "number": 102,
+    "lines": [
+      "05 Final Peer Review",
+      "Peer Review",
+      "Help a classmate improve one task."
+    ]
+  },
+  {
+    "number": 103,
+    "lines": [
+      "05 Final Peer Review",
+      "Test Setup",
+      "Specify",
+      "Example",
+      "User and goal",
+      "Artist comparing one surface",
+      "Input and protected objects",
+      "Textures and target crate, with the other crate unchanged",
+      "Visible success",
+      "Material on the intended component and slot",
+      "Repeat the test",
+      "Reset the tool and scene to their starting state.",
+      "Describe the goal without coaching each click."
+    ]
+  },
+  {
+    "number": 105,
+    "lines": [
+      "05 Final Peer Review",
+      "Seven-Minute Round",
+      "Elapsed",
+      "Action",
+      "0:00–0:45",
+      "Owner states task, input and success",
+      "0:45–3:45",
+      "Tester works while the observer records",
+      "3:45–5:15",
+      "Compare expectation with observed result",
+      "5:15–6:15",
+      "Choose one strength + one revision",
+      "6:15–7:00",
+      "Write the retest and rotate roles",
+      "If the tool will not run, use screenshots and note what remains untested."
+    ]
+  },
+  {
+    "number": 106,
+    "lines": [
+      "05 Final Peer Review",
+      "Revision Plan",
+      "Keep one demonstrated strength.",
+      "Pick the issue that most affects the task.",
+      "Describe your fix or next investigation.",
+      "Write a retest with the same input and a clear expected result.",
+      "What feedback changed your mind?"
+    ]
+  }
+]

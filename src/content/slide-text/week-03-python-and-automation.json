@@ -1,0 +1,1187 @@
+[
+  {
+    "number": 1,
+    "lines": [
+      "Week 3",
+      "PY T HON AN D",
+      "AU TOMAT ION",
+      "F U N DAMEN TALS"
+    ]
+  },
+  {
+    "number": 2,
+    "lines": [
+      "LEARN I NG GOALS",
+      "•   Build small Python tools that organize, validate",
+      "and  fi x assets.",
+      "•  Convert production standards into repeatable",
+      "automation."
+    ]
+  },
+  {
+    "number": 3,
+    "lines": [
+      "W H AT A R E T E C H N I C A L A R T T O O L S ?",
+      "PROBLEM:             PROBLEM:             PROBLEM:",
+      "Assets repeatedly violate        Artists perform              Hundreds of fil es require",
+      "standards                        repetitive import/export      same operation",
+      "SOLUTION: Validators      SOLUTION: Importers,      SOLUTION: Batch-",
+      "and automated reports          exporters, and                 processing and",
+      "publishing tools              automation tools",
+      "Problem:                  Problem:",
+      "Rig setup is repetitive          Large quantities of",
+      "and error-prone                 related content needed",
+      "SOLUTION: Auto-          SOLUTION: Procedural",
+      "riggers and rigging           and content-generation",
+      "utilities                          tools"
+    ]
+  },
+  {
+    "number": 4,
+    "lines": [
+      "Class Agenda",
+      "4:30 – 4:45 PM     Setup",
+      "4:45 – 5:30 PM     Lecture 1 – Intro to Python & PySide UI",
+      "5:30 – 6:00 PM    Lab 1 – Source Art Management Tool",
+      "6:00 – 6:15 PM    Break",
+      "6:15 – 6:35 PM     Lecture 2 – Intro to Maya Tooling",
+      "6:35 – 6:55 PM    Lab 2 – Validator & Automation",
+      "6:55 – 7:00 PM    Wrap-Up & Assignment"
+    ]
+  },
+  {
+    "number": 5,
+    "lines": [
+      "TODAY'S LAB GOALS",
+      "LAB 1                               LAB 2",
+      "•  Predictable  fi le names and folder          •  Automating exhibit UV",
+      "structure.                                 density matching its approved",
+      "reference.",
+      "Inspect the input. Apply a rule. Verify the result."
+    ]
+  },
+  {
+    "number": 6,
+    "lines": [
+      "W H Y AU TOMAT E AN ART IST'S TASK?",
+      "• Repeated checks consume artist",
+      "time.",
+      "• A shared rule makes checks",
+      "consistent.",
+      "• The  artist chooses the goal and",
+      "approves changes."
+    ]
+  },
+  {
+    "number": 7,
+    "lines": [
+      "T H E AU TOMAT ION WORK F LOW",
+      "OBSERVE THE               CHECK A",
+      "OU TP U T                STATED RULE",
+      "PREVIEW AN",
+      "V E R I F Y R E S U L T &",
+      "ALLOWED       P R OV I D E R E C OV E R Y",
+      "CHANGE"
+    ]
+  },
+  {
+    "number": 8,
+    "lines": [
+      "SETUP",
+      "~10 min."
+    ]
+  },
+  {
+    "number": 9,
+    "lines": [
+      "Setup 0: Install VS Code & Maya 2027",
+      "• Install + verify Visual Studio Code",
+      "• Install + verify Autodesk Maya 2027",
+      "• Note: Maya includes the Python interpreter and PySide used in this lesson"
+    ]
+  },
+  {
+    "number": 10,
+    "lines": [
+      "Setup 1: Local Workspace",
+      "1. Download the current Week 3 student",
+      "materials.",
+      "2.  Extract the complete folder",
+      "o Example location: Documents/TechArt/Week03",
+      "3. Keep the complete folder together.",
+      "Work from the extracted copy."
+    ]
+  },
+  {
+    "number": 11,
+    "lines": [
+      "Setup 2: VS Code Workspace & Extension",
+      "1. In VS Code: File > Open Folder",
+      "2. Select the extracted folder containing",
+      "lesson_materials.",
+      "3. Open Extensions with Ctrl+Shift+ X.",
+      "4. Install Python published by Microsoft."
+    ]
+  },
+  {
+    "number": 12,
+    "lines": [
+      "Setup 3: Python Interpreter",
+      "• Press Ctrl+Shift+  P.",
+      "• Type \"Python: Select Interpreter\" and select",
+      "that command.",
+      "• Choose Enter interpreter path, then",
+      "Find.",
+      "• Select your Maya installation's",
+      "bin/mayapy.exe.",
+      "Installation Path Example: C:\\Program Files\\Autodesk\\Maya2027\\bin\\mayapy.exe"
+    ]
+  },
+  {
+    "number": 13,
+    "lines": [
+      "Setup 4: Prepare Maya Imports",
+      "1. Open INSTALL_MAYA_MODULE.py at",
+      "the workspace root.",
+      "2. Run Python File using the mayapy",
+      "interpreter.",
+      "3. Read the reported module-pointer",
+      "location.",
+      "4.  Restart Maya after installation or moving",
+      "the workspace.",
+      "The  pointer lets Maya fin d week3_tools."
+    ]
+  },
+  {
+    "number": 14,
+    "lines": [
+      "Setup 5: First Python Run",
+      "1. Open step_01_values_and_print.py",
+      "2. Choose Run Python File in Terminal.",
+      "3. Read the terminal command's",
+      "executable path.",
+      "4. Confir m the two printed values below."
+    ]
+  },
+  {
+    "number": 15,
+    "lines": [
+      "ORDINARY PYTHON     MAYA'S EXT ERNAL     MAYA PYTHON",
+      "PY T HON                               PY T HON",
+      "python.exe                                                               mayapy.exe                   Python Script Editor",
+      "Work with scene objects andHOSTS                              Calculations, fil es and JSON                                                      Maya’s bundled Python, outsi                                                                                    UVs.",
+      "de Maya.",
+      "Today: standalone PySide",
+      "tools."
+    ]
+  },
+  {
+    "number": 16,
+    "lines": [
+      "PYTHON 101 FOR TECH N ICAL ART ISTS"
+    ]
+  },
+  {
+    "number": 17,
+    "lines": [
+      "PYTHON"
+    ]
+  },
+  {
+    "number": 18,
+    "lines": [
+      "VALU ES & VARIABLES",
+      "PYTHON"
+    ]
+  },
+  {
+    "number": 19,
+    "lines": [
+      "VALU E T Y P ES",
+      "str: text, such as an asset namename = \"BoxSmall\"",
+      "int / float: numbers used in calculations",
+      "count = 4",
+      "density = 4096.0                                  bool: True or False, used in decisions",
+      "needs_fix = False"
+    ]
+  },
+  {
+    "number": 20,
+    "lines": [
+      "ST RI NGS & P RI N T ED T EXT",
+      "PYTHON",
+      "OUTPUT"
+    ]
+  },
+  {
+    "number": 21,
+    "lines": [
+      "BOOLEAN DATA T Y P E",
+      "PYTHON                           OUTPUT"
+    ]
+  },
+  {
+    "number": 22,
+    "lines": [
+      "MEAN I NGF U L NAMES & COMMEN TS",
+      "•  Descriptive names tell us what a value represents.",
+      "•  A # comment adds a note for the reader.",
+      "•  Python executes the code, not the comment.",
+      "PYTHON"
+    ]
+  },
+  {
+    "number": 23,
+    "lines": [
+      "ARI T HMET IC OP ERATORS"
+    ]
+  },
+  {
+    "number": 24,
+    "lines": [
+      "ASSIGNMEN T & COMPARISON",
+      "density = 100.0                              = stores a value under a",
+      "name.",
+      "print(density == 100.0)  # True               == asks whether two",
+      "values are equal.",
+      "> asks whether one valueprint(density > 100.0)   # False",
+      "is greater."
+    ]
+  },
+  {
+    "number": 25,
+    "lines": [
+      "LIST &  I T EM ORDER",
+      "•   assets[0] selects the fir st item. Python indexes start at 0."
+    ]
+  },
+  {
+    "number": 26,
+    "lines": [
+      "LIST &  I T EM ORDER",
+      "•   assets[0] selects the fir st item. Python indexes start at 0."
+    ]
+  },
+  {
+    "number": 27,
+    "lines": [
+      "LISTS & LOOPS",
+      "PYTHON"
+    ]
+  },
+  {
+    "number": 28,
+    "lines": [
+      "LISTS & LOOPS",
+      "PYTHON"
+    ]
+  },
+  {
+    "number": 29,
+    "lines": [
+      "LISTS & LOOPS",
+      "PYTHON",
+      "OUTPUT"
+    ]
+  },
+  {
+    "number": 30,
+    "lines": [
+      "LISTS & LOOPS",
+      "for asset_name in [\"BoxSmall\", \"BoxLarge\"]:",
+      "print(asset_name)",
+      "print(\"Finished\")"
+    ]
+  },
+  {
+    "number": 31,
+    "lines": [
+      "I N DEN TAT ION DEF I N ES T H E BLOCK",
+      "for asset_name in [\"BoxSmall\", \"BoxLarge\"]:",
+      "print(\"Asset checked:\", asset_name)",
+      "print(\"Finished\")",
+      "The  indented statement repeats.",
+      "The unindented statement runs afte r the loop."
+    ]
+  },
+  {
+    "number": 32,
+    "lines": [
+      "DICT IONARY DATA T Y P E",
+      "PYTHON                           OUTPUT"
+    ]
+  },
+  {
+    "number": 33,
+    "lines": [
+      "DICT IONARI ES",
+      "PYTHON"
+    ]
+  },
+  {
+    "number": 34,
+    "lines": [
+      "COMPARISON OP ERATORS"
+    ]
+  },
+  {
+    "number": 35,
+    "lines": [
+      "LOGICAL OP ERATORS"
+    ]
+  },
+  {
+    "number": 36,
+    "lines": [
+      "I F ELSE STAT EMEN T",
+      "if condition:",
+      "# True branch",
+      "else:",
+      "# False branch",
+      "PYTHON                            OUTPUT"
+    ]
+  },
+  {
+    "number": 37,
+    "lines": [
+      "DECISIONS W I T H  I F AN D ELSE",
+      "diffe rence = abs(",
+      "measured_density - approved_density",
+      ")",
+      "if diffe rence > tolerance:",
+      "print(\"FIX:\", asset_name)",
+      "else:",
+      "print(\"PASS:\", asset_name)",
+      "The branch reports a decision. It does not change the asset."
+    ]
+  },
+  {
+    "number": 38,
+    "lines": [
+      "DECISIONS W I T H  I F AN D ELSE",
+      "PYTHON"
+    ]
+  },
+  {
+    "number": 39,
+    "lines": [
+      "DECISIONS W I T H  I F AN D ELSE",
+      "PYTHON                        OUTPUT"
+    ]
+  },
+  {
+    "number": 40,
+    "lines": [
+      "DEF I N I NG A F U NCT ION"
+    ]
+  },
+  {
+    "number": 41,
+    "lines": [
+      "RET U RN STAT EMEN T",
+      "SYNTAX",
+      "return [expression]",
+      "PYTHON                            OUTPUT"
+    ]
+  },
+  {
+    "number": 42,
+    "lines": [
+      "F U NCT IONS, RET U RN & P RI N T",
+      "• Parameters name incoming values.",
+      "• return gives the Boolean to the caller.",
+      "• print displays the returned value.",
+      "PYTHON"
+    ]
+  },
+  {
+    "number": 43,
+    "lines": [
+      "F U NCT IONS, RET U RN & P RI N T",
+      "return supplies a value. print",
+      "displays it."
+    ]
+  },
+  {
+    "number": 44,
+    "lines": [
+      "K EY WORD ARGUMEN TS",
+      "PYTHON                            OUTPUT"
+    ]
+  },
+  {
+    "number": 45,
+    "lines": [
+      "DISTANCE & TOLERANCE",
+      "PYTHON",
+      "OUTPUT",
+      "Steps 03–05 use an absolute margin: 1.0 px/cm."
+    ]
+  },
+  {
+    "number": 46,
+    "lines": [
+      "USE OF LOCAL AN D GLOBAL",
+      "PYTHON                            OUTPUT"
+    ]
+  },
+  {
+    "number": 47,
+    "lines": [
+      "ERRORS & DEBUGGI NG",
+      "• A traceback identifi es the  fi le, line, and error.",
+      "• A breakpoint pauses execution so we can inspect values.",
+      "• Step Over runs the next statement.",
+      "• Step Into enters a function call.",
+      "• Expected user mistakes need clear feedback.",
+      "• Unexpected implementation failures should remain visible."
+    ]
+  },
+  {
+    "number": 48,
+    "lines": [
+      "ERRORS & DEBUGGI NG",
+      "STEP 1",
+      "STEP 2",
+      "STEP 3"
+    ]
+  },
+  {
+    "number": 49,
+    "lines": [
+      "ERRORS & DEBUGGI NG",
+      "STEP 4"
+    ]
+  },
+  {
+    "number": 50,
+    "lines": [
+      "Reference: 4096.0 px/cm;",
+      "Tolerance: 1.0 px/cm",
+      "CH ECK I NG SEV ERAL ASSETS",
+      "• Why does BoxLarge need attention?",
+      "• What information does assess_assets() return?",
+      "•  Does this check change an asset?",
+      "step_05_asset_report.py",
+      "{\"name\": \"SM_TexelDensity_BoxLarge\",",
+      "\"density\": 1094.25,",
+      "\"needs_fix  \": True}"
+    ]
+  },
+  {
+    "number": 51,
+    "lines": [
+      "T U RN I NG RESU LTS  I N TO A",
+      "REPORT",
+      "•  Choose a readable PASS/FIX label.",
+      "•  Build one message per asset.",
+      "•  Combine the messages and display them.",
+      "step_05_asset_report.py",
+      "PASS: SM_TexelDensity_BoxSmall (4096.0 px/cm)",
+      "FIX: SM_TexelDensity_BoxLarge (1094.25 px/cm)"
+    ]
+  },
+  {
+    "number": 52,
+    "lines": [
+      "PYSIDE UI"
+    ]
+  },
+  {
+    "number": 53,
+    "lines": [
+      "PY T HON W I T H PYSI DE",
+      "•  The Python decision stays the same.",
+      "•  PySide provides controls and visible feedback.",
+      "PYTHON"
+    ]
+  },
+  {
+    "number": 54,
+    "lines": [
+      "IMPORT I NG PYSI DE",
+      "•  PySide6 supplies Qt bindings.",
+      "•  QtWidgets supplies control classes.",
+      "•  The import makes names available.",
+      "•  QWidget() creates an object.",
+      "PYTHON",
+      "from PySide6 import QtWidgets",
+      "window = QtWidgets.QWidget()",
+      "Qt’s published widget gallery"
+    ]
+  },
+  {
+    "number": 55,
+    "lines": [
+      "step_06_minimal_pyside_window.py",
+      "MI N IMAL W I N DOW ANATOMY",
+      "• QApplication runs the event loop.",
+      "• QWidget is the window.",
+      "• QLabel displays text.",
+      "• Show displays the window; app.exec keeps it responsive.",
+      "PYTHON"
+    ]
+  },
+  {
+    "number": 56,
+    "lines": [
+      "PASSI NG A F U NCT ION AS AN ARGUMEN T",
+      "PYTHON                            OUTPUT"
+    ]
+  },
+  {
+    "number": 57,
+    "lines": [
+      "step_07_burron_and_callback.py",
+      "SIGNAL & CALLBACK",
+      "• button.clicked.connect(on_button_clicked)",
+      "• A click invokes the function.",
+      "• The function updates feedback.",
+      "PYTHON"
+    ]
+  },
+  {
+    "number": 58,
+    "lines": [
+      "step_07_burron_and_callback.py",
+      "SIGNAL & CALLBACK",
+      "• button.clicked.connect(on_button_clicked)",
+      "• A click invokes the function.",
+      "• The function updates feedback.",
+      "PYTHON"
+    ]
+  },
+  {
+    "number": 59,
+    "lines": [
+      "C O N N E C T I O N R E C E I V E S T H E F U N C T I O N",
+      "button.clicked.connect(on_button_clicked)",
+      "# Incorrect for this callback:",
+      "# button.clicked.connect(on_button_clicked())",
+      "Without (): keep this function for a future click.",
+      "With (): run it immediately and pass its result."
+    ]
+  },
+  {
+    "number": 60,
+    "lines": [
+      "LAYOU T P LACES W I DGETS",
+      "SAME WINDOW, RESIZED",
+      "layout = QtWidgets.QVBoxLayout(window)",
+      "layout.addWidget(butto n)",
+      "layout.addWidget(label)",
+      "The  layout keeps the controls in order as the window resizes."
+    ]
+  },
+  {
+    "number": 61,
+    "lines": [
+      "ST RUCT U RED U I CH ECK POI N T",
+      "OP ERATIONS                         UI CALLBACKS                      MAIN",
+      "Provide the result.                                     Display the result.                                          Starts the application.",
+      "step_08_main.py",
+      "step_08_asset_report_operations.py",
+      "step_08_asset_report_ui.py",
+      "PITCH DECK                                                                       63"
+    ]
+  },
+  {
+    "number": 62,
+    "lines": [
+      "LAB 1",
+      "SOU RCE ART TOOL"
+    ]
+  },
+  {
+    "number": 63,
+    "lines": [
+      "P R O J E C T R O O T & R E L AT I V E PAT H S",
+      "PYTHON",
+      "OU TP U T",
+      "The Photo by PhotoAuthor is licensed under CCYYSA."
+    ]
+  },
+  {
+    "number": 64,
+    "lines": [
+      "F I LES & PAT HS",
+      "• Path objects represent locations.",
+      "• exists checks presence.",
+      "• rglob lists descendants.",
+      "• relative_to produces a display path.",
+      "A Path describes a location. Joining paths creates no folders."
+    ]
+  },
+  {
+    "number": 65,
+    "lines": [
+      "SOU RCE ART DEPOT",
+      "ST RUCT U RE",
+      "•   SourceArt/",
+      "o Meshes/",
+      "SM_TexelDensity_Box_Small.fbx",
+      "SM_TexelDensity_Box_Large.fbx",
+      "SM_TexelDensity_Teapot_Small.fbx",
+      "SM_TexelDensity_Teapot_Large.fbx",
+      "o Textures/",
+      "T_TexelDensity_Bricks_BC.tga",
+      "stage_02_lab_01_source_art\\rules\\structure.json"
+    ]
+  },
+  {
+    "number": 66,
+    "lines": [
+      "ASSET NAMI NG",
+      "CON V EN T IONS",
+      "SM_          SK_           T_         M_",
+      "STATIC MESH        SK ELETAL MESH         TEXT URE           MATERIAL",
+      "Example: SM_TexelDensity_Box_Small.fbx",
+      "naming.json defin es the accepted prefix and extension."
+    ]
+  },
+  {
+    "number": 67,
+    "lines": [
+      "JSON",
+      "JSON & DICT IONARI ES",
+      "• JSON objects load as dictionaries.",
+      "• JSON arrays load as lists.",
+      "• Shared rules describe the required",
+      "example_pipeline_rules.json  result.                                       Reading JSON",
+      "step_10_read_json.py"
+    ]
+  },
+  {
+    "number": 68,
+    "lines": [
+      "VALI DAT ION",
+      "• Validate reads the selected fil es",
+      "and rules.",
+      "• It reports missing folders and",
+      "proposed moves.",
+      "• It does not change the fil es."
+    ]
+  },
+  {
+    "number": 69,
+    "lines": [
+      "C O N T R O L L E D F I L E C H A N G E S",
+      "• Create the required folders.",
+      "• Rename and move the known assets.",
+      "• Refuse a conflicting destination.",
+      "• Inspect the result again."
+    ]
+  },
+  {
+    "number": 70,
+    "lines": [
+      "F I L E S &  J S O N C H E C K P O I N T"
+    ]
+  },
+  {
+    "number": 71,
+    "lines": [
+      "F I L E S &  J S O N C H E C K P O I N T",
+      "• Step 9: calculate paths.",
+      "• Step 10: read JSON.",
+      "• Step 11: choose a disposable project and save",
+      "settings."
+    ]
+  },
+  {
+    "number": 72,
+    "lines": [
+      "LAB 1 F I LE RESPONSI BI LI T I ES",
+      "main.py                                 ui.py                                       s o urc e _ a r t _ o p e r a t i o ns . p y",
+      "Starts the app.                                        Collects actions and displays                       Reads rules and organizes files.",
+      "results.",
+      "PITCH DECK                                                                       74"
+    ]
+  },
+  {
+    "number": 73,
+    "lines": [
+      "LAB 1 DEMONST RAT ION",
+      "• Confirm the supplied",
+      "SourceArt path.",
+      "• Inspect the five loose fil es and",
+      "JSON rules.",
+      "• Validate.",
+      "• Preview and approve Fix",
+      "Naming + Structure.",
+      "• Validate again.",
+      "PITCH DECK                                                                       75"
+    ]
+  },
+  {
+    "number": 74,
+    "lines": [
+      "VA L I DAT E C O M PA R E S D I S K W I T H T H E R U L E S",
+      "• Click Validate.",
+      "• Identify one naming issue and one folder issue.",
+      "• Read one proposed destination aloud."
+    ]
+  },
+  {
+    "number": 75,
+    "lines": [
+      "H OW A N A S S E T  I S P L A N N E D T O M OV E",
+      "One real entry from the supplied asset_plan.json"
+    ]
+  },
+  {
+    "number": 76,
+    "lines": [
+      "LAB 1 EV I DENCE",
+      "BEFORE                                    AFTER",
+      "•  5 loose misnamed fil es.                                                       •  4 meshes and 1 texture in the",
+      "required folders.",
+      "READY confir ms names and folders. UV density still needs a scene check."
+    ]
+  },
+  {
+    "number": 77,
+    "lines": [
+      "LAB 1 CHALLENGES",
+      "1.  Identify one folder issue and one naming issue.",
+      "2.  Explain one suggested destination.",
+      "3. Approve Fix Naming + Structure.",
+      "4.  Validate to READY.",
+      "5.  Inspect the organized  fi les.",
+      "6.  Handoff: extend the texture rule to .jpeg and show",
+      "two checks."
+    ]
+  },
+  {
+    "number": 78,
+    "lines": [
+      "L A B 1 D E B R I E F",
+      "• Which rule caught the problem?",
+      "• What changed on disk?",
+      "• What did READY prove?",
+      "• What still needs asset validation?",
+      "PITCH DECK                                                                       80"
+    ]
+  },
+  {
+    "number": 79,
+    "lines": [
+      "BREAK",
+      "15 min."
+    ]
+  },
+  {
+    "number": 80,
+    "lines": [
+      "PYTHON FOR MAYA"
+    ]
+  },
+  {
+    "number": 81,
+    "lines": [
+      "PYTHON INSIDE MAYA",
+      "• Maya Python executes in the current scene.",
+      "• The Script Editor has a Python input pane and an output/history",
+      "pane.",
+      "• Batch mode should be False.",
+      "OPEN SCRIPT EDITOR",
+      "OR",
+      "83Windows > General Editors > Script Editor"
+    ]
+  },
+  {
+    "number": 82,
+    "lines": [
+      "PYTHON INSIDE MAYA",
+      "• Maya Python executes in the current scene.",
+      "• The Script Editor has a Python input pane and an output/history",
+      "pane.",
+      "• Batch mode should be False.",
+      "walkthrough\\step_01_confir m_maya_host.py"
+    ]
+  },
+  {
+    "number": 83,
+    "lines": [
+      "MAYA PROVIDES THE SCENE",
+      "•  Top: command history",
+      "•  Bottom: script input",
+      "•  Select the whole block.",
+      "•  Ctrl+Enter runs it.",
+      "import week3_tools",
+      "week3_tools.run_maya_intro_step(1)"
+    ]
+  },
+  {
+    "number": 84,
+    "lines": [
+      "MAYA COMMANDS & SCENE NODES",
+      "• Maya.Cmds calls maya commands.",
+      "• A transform stores placement.",
+      "• A mesh shape stores geometry.",
+      "• Api 2.0 exposes deeper mesh and UV operations.",
+      "RUN 03_create_and_return"
+    ]
+  },
+  {
+    "number": 85,
+    "lines": [
+      "TRANSFORM, SHAPE & HISTORY",
+      "•  polyCube returns a transform and a history node.",
+      "•  Query the mesh shape separately."
+    ]
+  },
+  {
+    "number": 86,
+    "lines": [
+      "CHANGE, QUERY, SELECT",
+      "• Change an attribute.",
+      "• Query the resulting value.",
+      "• Select the object.",
+      "• Wrap the action in a named function.",
+      "RUN 04_change_query_select & 05_function_tool",
+      "cmds.setAttr (\"SM_MayaIntro_Box.translateY\", 1.0)"
+    ]
+  },
+  {
+    "number": 87,
+    "lines": [
+      "A FUNCTION CAN MAKE",
+      "RERUNNING PREDICTABLE",
+      "• Run Step 05 twice.",
+      "•  Find the existing cube or create it if absent.",
+      "•  Confi rm the second run does not add a duplicate.",
+      "Stage 03 / step_05_function_tool.py"
+    ]
+  },
+  {
+    "number": 88,
+    "lines": [
+      "SEVERAL COMMANDS,",
+      "ONE UNDO",
+      "Finally closes the chunk even when the operation raises an error."
+    ]
+  },
+  {
+    "number": 89,
+    "lines": [
+      "SAVED TOOLS, LAUNCHING & UNDO",
+      "• VS Code edits the saved .py  fi le.",
+      "• Maya imports and calls its function.",
+      "• The course launcher selects a numbered module.",
+      "• One user edit can be one Undo action.",
+      "RUN 06_one_step_undo.py"
+    ]
+  },
+  {
+    "number": 90,
+    "lines": [
+      "SAME FILES BECOME SCENE DATA",
+      "• Import the validated four meshes.",
+      "• Assign the supplied brick texture.",
+      "• Preserve authored exhibit placement.",
+      "• Enable textured viewport display.",
+      "RUN 07_import_source_art"
+    ]
+  },
+  {
+    "number": 91,
+    "lines": [
+      "LAB 2",
+      "EX H I BI T F IX",
+      "AU TOMAT ION",
+      "1       Discover the content",
+      "Check approved standards                   2",
+      "3       Validate the assets",
+      "Scope repairs                   4",
+      "5       Execute changes"
+    ]
+  },
+  {
+    "number": 92,
+    "lines": [
+      "EXHIBIT 1:",
+      "TEXEL DENSITY​",
+      "• The brick pattern reveals inconsistent",
+      "UV density.",
+      "• The same texture can cover different-",
+      "sized meshes differently.",
+      "• Lab 1’s valid  fi les still contain this",
+      "Week 2 problem."
+    ]
+  },
+  {
+    "number": 93,
+    "lines": [
+      "L AU N C H T H E C U R R E N T L A B 2 T O O L",
+      "Run inside Maya",
+      "import week3_tools",
+      "week3_tools.show_texel_density_lab()",
+      "•  The window validates automatically when it opens.",
+      "•  Check / Validate Exhibit repeats that read-only check."
+    ]
+  },
+  {
+    "number": 94,
+    "lines": [
+      "C U R R E N T W I N D OW S TAT E S  I T S S C O P E",
+      "•  Read the reference and every target row.",
+      "•  Apply affe cts all listed exhibit targets."
+    ]
+  },
+  {
+    "number": 95,
+    "lines": [
+      "VA L I DAT E F I R S T C L E A R S S TA L E S TAT E",
+      "Stage 04 / validate_exhibit",
+      "self.reference = None",
+      "self.targets = []",
+      "self.fix _butto n.setEnabled(False)",
+      "self.reference_label.setText(\"Reference: validation required\")",
+      "•  Forget the previous reference and targets.",
+      "•  Disable Apply until the new inspection succeeds."
+    ]
+  },
+  {
+    "number": 96,
+    "lines": [
+      "TA R G E T L O O P",
+      "Stage 04 / validate_exhibit",
+      "for mesh in meshes:",
+      "if mesh == reference.mesh:",
+      "continue",
+      "result = maya_adapter.measure_mesh(mesh, map_size=MAP_SIZE)",
+      "status = \"NEEDS FIX\"",
+      "if within_tolerance(result.density, reference.density, TOLERANCE):",
+      "status = \"PASS\"",
+      "•  Skip the reference with continue.",
+      "•  Measure each remaining exhibit mesh.",
+      "•  Choose PASS when the tolerance check succeeds."
+    ]
+  },
+  {
+    "number": 97,
+    "lines": [
+      "A M E A S U R E M E N T K E E P S R E L AT E D VA L U E S",
+      "T O G E T H E R",
+      "Stage 04 / density_math.py",
+      "class DensityMeasurement:",
+      "def __init__(self, mesh, density, map_size, linear_unit,",
+      "world_area, uv_area):",
+      "self.mesh = mesh",
+      "self.density = density",
+      "self.map_size = map_size",
+      "self.linear_unit = linear_unit",
+      "•  result.mesh identifies the object.",
+      "•  result.density supplies the numeric measurement.",
+      "•  result.linear_unit names the scene unit."
+    ]
+  },
+  {
+    "number": 98,
+    "lines": [
+      "D E N S I T Y R E L AT E D U V A R E A T O P H Y S I C A L O N E S",
+      "Stage 04 / texel_density",
+      "area_ratio = uv_area / world_area",
+      "length_ratio = math.sqrt(area_ratio)",
+      "density = length_ratio * map_size",
+      "return density",
+      "•  The  square root turns an area ratio into a length ratio.",
+      "•  The map width converts that ratio to pixels per scene unit."
+    ]
+  },
+  {
+    "number": 99,
+    "lines": [
+      "U V SCALE & T EXT U RE COV ERAGE",
+      "scale = target_density / current_density",
+      "2× side length gives 4× UV area and 2× density."
+    ]
+  },
+  {
+    "number": 100,
+    "lines": [
+      "S C E N E T O O L U S E S A O N E - P E R C E N T M A R G I N",
+      "Stage 04 / within_tolerance",
+      "diffe rence = abs(actual - expected)",
+      "relative_diffe rence = diffe rence / expected",
+      "return relative_diffe rence <= tolerance",
+      "• Compare the diffe rence with the approved value.",
+      "•  At an expected 100, a diffe rence of 1 is 1%.",
+      "•  The boundary is included: <= 0.01 passes."
+    ]
+  },
+  {
+    "number": 101,
+    "lines": [
+      "A P P LY C A L L S T H E O P E R AT I O N",
+      "Stage 04 / fix _targets",
+      "maya_adapter.prefli ght_exhibit(self.reference, self.targets)",
+      "results, errors = maya_adapter.apply_targets(",
+      "self.targets, self.reference.density,",
+      "map_size=MAP_SIZE, tolerance=TOLERANCE",
+      ")",
+      "•  Prefli ght the validated scope.",
+      "•  Apply the UV correction.",
+      "•  Receive before/afte r measurements and any errors."
+    ]
+  },
+  {
+    "number": 102,
+    "lines": [
+      "A P P LY C A L L S T H E O P E R AT I O N",
+      "Stage 04 / fix _targets",
+      "maya_adapter.prefli ght_exhibit(self.reference, self.targets)",
+      "results, errors = maya_adapter.apply_targets(",
+      "self.targets, self.reference.density,",
+      "map_size=MAP_SIZE, tolerance=TOLERANCE",
+      ")",
+      "•  Prefli ght the validated scope.",
+      "•  Apply the UV correction.",
+      "•  Receive before/afte r measurements and any errors."
+    ]
+  },
+  {
+    "number": 103,
+    "lines": [
+      "Reference, Targets, &",
+      "Protected States",
+      "•  Reference: the approved small box.",
+      "• Approved small box:",
+      "SM_TexelDensity_Box_Small",
+      "•  Targets: Large box and both teapots.",
+      "•  Protected: reference UVs, geometry,",
+      "transforms and source  fi les.",
+      "Only target UVs change. Reference UVs, geometry,",
+      "transforms and source files stay unchanged."
+    ]
+  },
+  {
+    "number": 104,
+    "lines": [
+      "DENSITY, CORRECTION, & TOLERANCE",
+      "MEASURE        sqrt(uv_area / world_area) * map_size",
+      "Pixels per scene unit, using world-space surface area",
+      "CORRECT        reference_density / current_density",
+      "Scale below 1 shrinks UVs. Above 1 enlarges them.",
+      "VERIFY          reference_density / current_density"
+    ]
+  },
+  {
+    "number": 105,
+    "lines": [
+      "DENSI TY                             CORRECTION",
+      "TOLERANCE"
+    ]
+  },
+  {
+    "number": 106,
+    "lines": [
+      "VALIDATION BEFORE CHANGES",
+      "•  Read the approved reference and every target row.",
+      "•  Record one failing density and predict grow or shrink.",
+      "import week3_tools",
+      "week3_tools.show_texel_density_lab()"
+    ]
+  },
+  {
+    "number": 107,
+    "lines": [
+      "ONE CONTROLLED UV CHANGE",
+      "•  Apply to All Exhibit Targets changes the listed target UVs.",
+      "•  Read VERIFIED results, then run Check / Validate Exhibit.",
+      "The  scene operation groups its edits into one Undo action."
+    ]
+  },
+  {
+    "number": 108,
+    "lines": [
+      "I N DEP EN DEN T CH ECK &",
+      "RECOV ERY",
+      "• Check after Fix.",
+      "• Ctrl+Z once in the viewport.",
+      "• Check that starting values",
+      "return.",
+      "• Intentionally Fix again and",
+      "Check.",
+      "Undo: Ctrl+Z"
+    ]
+  },
+  {
+    "number": 110,
+    "lines": [
+      "REPAI R W I T H DEF I N ED SCOP E",
+      "•  Changes: target UVs",
+      "•  Preserves: reference,",
+      "geometry, transforms and source  fi les",
+      "•  No repack or Unreal update",
+      "Separate Autodesk example",
+      "Matching average density can leave local stretching."
+    ]
+  },
+  {
+    "number": 111,
+    "lines": [
+      "LAB 2 TASKS",
+      "Read the opening validation and identify",
+      "1              a discrepancy.",
+      "Capture the small-box reference; Check the",
+      "2              large box and both teapots.",
+      "3      Record a failing density and predict scale",
+      "direction.",
+      "4        Fix once and independently Check.",
+      "5      Undo, Check, then intentionally reapply."
+    ]
+  },
+  {
+    "number": 112,
+    "lines": [
+      "W EEK 3 W RAP-U P",
+      "•  Python ran the checks. The UI made it usable.",
+      "•  Lab 1 verifi ed  fi le handoff.",
+      "•  Lab 2 repaired selected UV density.",
+      "•  Each change based on real evidence and enabled",
+      "recovery."
+    ]
+  },
+  {
+    "number": 113,
+    "lines": [
+      "A REUSABLE CORE",
+      "•   Defi ne the input, rule and report for one",
+      "problem.",
+      "•  Keep validation separate from its interface.",
+      "•  The following brief defi nes Midterm Part 1."
+    ]
+  },
+  {
+    "number": 114,
+    "lines": [
+      "WEEK 3 ASSIGNMENT",
+      "•   Build a small Python tool",
+      "•  With a simple PySide UI",
+      "•  Automate at least one concrete problem.",
+      "•  You may use your Week 2 investigations",
+      "Disney - StoryPad: a tool for story artists",
+      "Explain inputs, the rule, affe cted data, and verific ation."
+    ]
+  },
+  {
+    "number": 115,
+    "lines": [
+      "MI DT ERM EARLY NOT ICE",
+      "•You are encouraged to begin investigating potential ideas for",
+      "Midterm Tool projects",
+      "•More details to come",
+      "•Let me know if you have any questions!"
+    ]
+  },
+  {
+    "number": 116,
+    "lines": [
+      "T HAN K YOU",
+      "Anthony Monteagudo",
+      "anthony.monteagudo@duke.edu"
+    ]
+  }
+]

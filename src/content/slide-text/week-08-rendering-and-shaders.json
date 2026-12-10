@@ -1,0 +1,1198 @@
+[
+  {
+    "number": 1,
+    "lines": [
+      "DUKE TECHNICAL ART",
+      "Rendering & Shaders",
+      "WEEK 08  /  Real-time rendering in Unreal"
+    ]
+  },
+  {
+    "number": 2,
+    "lines": [
+      "Agenda · 4:30–7:00 PM",
+      "OPENING",
+      "4:30–4:35",
+      "WELCOME & TOPIC OVERVIEW",
+      "Goals, agenda and examples",
+      "4:35–4:50",
+      "PRELUDE → CODE → NODES",
+      "Review first; translate two examples",
+      "4:50–5:00",
+      "NED INTRO & GUEST PREPARATION",
+      "Listening prompt + tech setup",
+      "5:00–5:30",
+      "RENDERING WITH NED",
+      "Screen share and questions",
+      "5:30–5:45",
+      "WATER SHADERS",
+      "UV motion, height and Gerstner",
+      "5:45–6:05",
+      "LAB 1: WATER",
+      "Controlled comparison",
+      "6:05–6:10",
+      "BREAK",
+      "Five minutes",
+      "6:10–6:30",
+      "LIGHTING & STYLIZATION",
+      "Light rigs, bands and view edges",
+      "6:30–6:55",
+      "LAB 2: ORIGINAL SHADER",
+      "Begin your own idea",
+      "6:55–7:00",
+      "WRAP-UP",
+      "Save work and next question",
+      "Ned joins at 5:00. Water investigation and independent work have protected time."
+    ]
+  },
+  {
+    "number": 3,
+    "lines": [
+      "01  RENDERING PRELUDE  4:35–4:40",
+      "02  SHADERS: CODE & NODES  4:40–4:50",
+      "03  RENDERING WITH NED  5:00–5:30",
+      "04  WATER SHADERS  5:30–5:45",
+      "05  LAB 1: WATER  5:45–6:05",
+      "06  LIGHTING & STYLIZATION  6:10–6:30",
+      "07  LAB 2: ORIGINAL SHADER  6:30–6:55",
+      "01 · RENDERING PRELUDE",
+      "What work must happen before an asset becomes visible pixels?",
+      "Source:",
+      "Epic: Material Editor"
+    ]
+  },
+  {
+    "number": 4,
+    "lines": [
+      "01 · RENDERING PRELUDE",
+      "Renderer, shader, material, instance",
+      "Source:",
+      "Epic: Material Editor",
+      "Renderer",
+      "The system that turns scene data into an image.",
+      "Shader",
+      "A program that calculates values during rendering.",
+      "Material",
+      "An asset describing surface behavior and calculations.",
+      "Material instance",
+      "A child that inherits a parent material and overrides parameters.",
+      "Material Graph → shader calculations",
+      "Instance: override parameter",
+      "A material is not a texture. A material instance is not a new graph."
+    ]
+  },
+  {
+    "number": 5,
+    "lines": [
+      "01 · RENDERING PRELUDE",
+      "Real-time rendering: scene data to pixels",
+      "Source:",
+      "LearnOpenGL: pipeline",
+      "Microsoft: pipeline stages",
+      "1 · CPU",
+      "Prepare scene and draw work",
+      "2 · Vertex",
+      "Transform positions and attributes",
+      "3 · Rasterize",
+      "Coverage and interpolated inputs",
+      "4 · Fragment",
+      "Texture reads and shading",
+      "5 · Output",
+      "Depth, blending; image to display",
+      "UE: World Position Offset → vertices",
+      "Base Color → surface shading",
+      "Simplified rasterization path: engines use many passes and may test depth early."
+    ]
+  },
+  {
+    "number": 6,
+    "lines": [
+      "01 · RENDERING PRELUDE",
+      "Coordinates tell the shader where to look",
+      "Source:",
+      "Epic: Material Editor",
+      "UV coordinates",
+      "A 2D address used to sample a texture.",
+      "Local space",
+      "Coordinates relative to an object.",
+      "World space",
+      "Coordinates in the shared scene frame.",
+      "Transform",
+      "Convert between coordinate spaces.",
+      "UV layout · headphones",
+      "World projection · cube",
+      "2D texture addresses",
+      "3D scene coordinates",
+      "UE: Transform = directions; TransformPosition = points.",
+      "UV motion changes the lookup. It does not move the mesh silhouette."
+    ]
+  },
+  {
+    "number": 7,
+    "lines": [
+      "01 · RENDERING PRELUDE",
+      "Normals and dot products: predict the signal",
+      "Source:",
+      "Epic: material math",
+      "Normal: a direction perpendicular to the surface.",
+      "Normalize: keep a nonzero direction; make its length 1.",
+      "Dot: compare two directions in the same coordinate space.",
+      "Unit vectors: predict the raw dot",
+      "↑ ↑",
+      "Same",
+      "+1",
+      "↑ →",
+      "90°",
+      "↑ ↓",
+      "Opposite",
+      "−1",
+      "Direction becomes a visible mask",
+      "max(dot(N, L), 0)",
+      "L = chosen unit direction",
+      "Raw dot can be negative. Clamping to 0–1 makes those values black."
+    ]
+  },
+  {
+    "number": 9,
+    "lines": [
+      "01  RENDERING PRELUDE  4:35–4:40",
+      "02  SHADERS: CODE & NODES  4:40–4:50",
+      "03  RENDERING WITH NED  5:00–5:30",
+      "04  WATER SHADERS  5:30–5:45",
+      "05  LAB 1: WATER  5:45–6:05",
+      "06  LIGHTING & STYLIZATION  6:10–6:30",
+      "07  LAB 2: ORIGINAL SHADER  6:30–6:55",
+      "02 · SHADERS: CODE & NODES",
+      "Keep the calculation and inputs fixed while changing the representation.",
+      "02 · SHADERS: GLSL, HLSL & UE"
+    ]
+  },
+  {
+    "number": 13,
+    "lines": [
+      "02 · SHADERS: GLSL, HLSL & UE",
+      "One operation, three representations",
+      "Source:",
+      "Ben Cloward: resources",
+      "Jettelly: Unity Shaders Bible",
+      "GLSL",
+      "Write the small calculation.",
+      "→",
+      "HLSL in Unreal",
+      "Keep the math; adapt the host inputs.",
+      "Material Graph",
+      "Build the same calculation with nodes."
+    ]
+  },
+  {
+    "number": 14,
+    "lines": [
+      "02 · SHADERS: GLSL, HLSL & UE",
+      "Tint Overview: original × multiplier = result",
+      "Source:",
+      "Epic: material math",
+      "ORIGINAL TEXTURE",
+      "RGB MULTIPLIER",
+      "TINTED RESULT",
+      "×",
+      "=",
+      "(0.2, 0.8, 0.45)",
+      "Tint (1, 1, 1) preserves the source.",
+      "Tint (0.2, 0.8, 0.45) reduces red most strongly."
+    ]
+  },
+  {
+    "number": 15,
+    "lines": [
+      "02 · SHADERS: GLSL, HLSL & UE / GLSL",
+      "Tint in GLSL",
+      "Source:",
+      "Book of Shaders: Color",
+      "LearnOpenGL: Shaders",
+      "ORIGINAL TEXTURE",
+      "RGB MULTIPLIER",
+      "TINTED RESULT",
+      "×",
+      "=",
+      "(0.2, 0.8, 0.45)",
+      "vec3 base = texture(BaseTexture, UV).rgb;",
+      "vec3 color = base * Tint;",
+      "The image comparison stays the same while we change representation.",
+      "Open live preview"
+    ]
+  },
+  {
+    "number": 16,
+    "lines": [
+      "02 · SHADERS: GLSL, HLSL & UE / HLSL / UNREAL CUSTOM NODE",
+      "Tint in Unreal HLSL",
+      "Source:",
+      "Epic: Custom HLSL",
+      "Jettelly: Unity Shaders Bible",
+      "ORIGINAL TEXTURE",
+      "RGB MULTIPLIER",
+      "TINTED RESULT",
+      "×",
+      "=",
+      "(0.2, 0.8, 0.45)",
+      "float3 base = Texture2DSample(BaseTexture, BaseTextureSampler, UV).rgb;",
+      "float3 color = base * Tint;",
+      "return color;",
+      "TextureObjectParameter → BaseTexture. Custom result → Emissive Color.",
+      "Open live preview"
+    ]
+  },
+  {
+    "number": 17,
+    "lines": [
+      "02 · SHADERS: GLSL, HLSL & UE / UE MATERIAL GRAPH",
+      "Tint in the Unreal Material Graph",
+      "Source:",
+      "Epic: material math",
+      "Ben Cloward: resources",
+      "Texture Sample RGB → Multiply A",
+      "Tint parameter → Multiply B",
+      "Multiply → Emissive Color",
+      "M_Tint_Graph · actual editor output close-up"
+    ]
+  },
+  {
+    "number": 18,
+    "lines": [
+      "02 · SHADERS: GLSL, HLSL & UE",
+      "The Unreal Material Editor",
+      "Source:",
+      "Epic: Material Editor",
+      "M_Tint_Graph",
+      "Select the material output node.",
+      "In Details → Material, use Surface / Opaque / Unlit.",
+      "Connect the calculation to Emissive Color.",
+      "Details → Material",
+      "Material output inputs",
+      "Unlit isolates the calculation from scene lighting."
+    ]
+  },
+  {
+    "number": 19,
+    "lines": [
+      "02 · SHADERS: GLSL, HLSL & UE",
+      "Change a Material Instance",
+      "Source:",
+      "Epic: Material Instances",
+      "MI_Tint_Graph",
+      "Open MI_Tint_Graph.",
+      "Expand 02 Colors; enable the Tint override.",
+      "Click the swatch. Start white, then reduce red.",
+      "Parent M_Tint_Graph defines the operation; the instance stores its chosen values."
+    ]
+  },
+  {
+    "number": 21,
+    "lines": [
+      "02 · SHADERS: GLSL, HLSL & UE / OPTIONAL",
+      "GLSL → HLSL Translations",
+      "Source:",
+      "Epic: Custom HLSL",
+      "Microsoft: HLSL functions",
+      "Concept",
+      "GLSL",
+      "Unreal HLSL / nodes",
+      "3-component value",
+      "vec3",
+      "float3 / Vector Parameter",
+      "Blend",
+      "mix(a,b,t)",
+      "lerp(a,b,t) / Lerp",
+      "Clamp to 0–1",
+      "clamp(x,0.,1.)",
+      "saturate(x) / Saturate",
+      "Texture sample",
+      "texture(tex,uv)",
+      "Texture2DSample / Texture Sample",
+      "Translate inputs, coordinate spaces and sampling conventions as well as function names."
+    ]
+  },
+  {
+    "number": 22,
+    "lines": [
+      "02 · SHADERS: GLSL, HLSL & UE",
+      "A mask is a value that selects a result",
+      "Source:",
+      "Book of Shaders: functions",
+      "Epic: material math",
+      "MASK = smoothstep(0.25, 0.75, UV.x)",
+      "0 → ShadowColor",
+      "1 → Tint",
+      "Here the mask changes color. Every part of the plane remains opaque."
+    ]
+  },
+  {
+    "number": 23,
+    "lines": [
+      "02 · SHADERS: GLSL, HLSL & UE / GLSL",
+      "Mask blend in GLSL",
+      "Source:",
+      "Book of Shaders: functions",
+      "Epic: material math",
+      "float mask = smoothstep(0.25, 0.75, UV.x);",
+      "vec3 color = mix(ShadowColor, Tint, mask);",
+      "UV.x → smoothstep → mix(ShadowColor, Tint, mask)",
+      "Open student example"
+    ]
+  },
+  {
+    "number": 24,
+    "lines": [
+      "02 · SHADERS: GLSL, HLSL & UE / HLSL / UNREAL CUSTOM NODE",
+      "Mask blend in Unreal HLSL",
+      "Source:",
+      "Book of Shaders: functions",
+      "Epic: material math",
+      "float mask = smoothstep(0.25, 0.75, UV.x);",
+      "return lerp(ShadowColor, Tint, mask);",
+      "Same numbers and inputs. GLSL mix becomes HLSL lerp.",
+      "Open student example"
+    ]
+  },
+  {
+    "number": 25,
+    "lines": [
+      "02 · SHADERS: GLSL, HLSL & UE / UE MATERIAL GRAPH",
+      "The same blend in Unreal nodes",
+      "Source:",
+      "Epic: material math",
+      "TexCoord R → SmoothStep Value",
+      "Min .25 / Max .75 → Lerp Alpha",
+      "ShadowColor → A · Tint → B",
+      "Lerp → Emissive Color",
+      "Native Lerp node detail · the labels give this lesson’s bindings."
+    ]
+  },
+  {
+    "number": 28,
+    "lines": [
+      "02 · SHADERS: GLSL, HLSL & UE / OPTIONAL",
+      "Color Operations",
+      "Source:",
+      "Book of Shaders: Color",
+      "Epic: material math",
+      "Operation",
+      "Material use",
+      "Try",
+      "UE node",
+      "Multiply",
+      "Tint or scale a sampled color",
+      "White preserves; black removes",
+      "Lerp",
+      "Choose or blend two colors",
+      "Alpha 0, 0.5, 1",
+      "Add",
+      "Combine contributions",
+      "Add positive values to brighten",
+      "Saturate",
+      "Keep a mask in 0–1",
+      "Try −0.2, 0.5, and 1.4",
+      "These node details come from Epic documentation. Pin labels identify the inputs."
+    ]
+  },
+  {
+    "number": 31,
+    "lines": [
+      "02 · SHADERS: GLSL, HLSL & UE / OPTIONAL",
+      "Changing Material Blend Mode",
+      "Source:",
+      "Epic: transparency",
+      "M_Translucent",
+      "Select the material output.",
+      "Set Blend Mode to Translucent.",
+      "Connect a scalar or mask to Opacity; Apply.",
+      "Details → Material",
+      "Material output inputs",
+      "Use Unlit for this isolated transparency example."
+    ]
+  },
+  {
+    "number": 35,
+    "lines": [
+      "03 · RENDERING WITH NED",
+      "Guest: Ned",
+      "Rendering engineer at GOLF+",
+      "My coworker and the creator of NedMakesGames",
+      "Listen for coverage, depth and the values passed into shading.",
+      "Write one observation and one question tied to an example.",
+      "Source:",
+      "Ned: original slides",
+      "https://www.linkedin.com/in/timothy-atton-225602215/"
+    ]
+  },
+  {
+    "number": 36,
+    "lines": [
+      "03 · RENDERING WITH NED",
+      "Questions for Ned",
+      "Source:",
+      "LearnOpenGL: Shaders",
+      "Ned: original slides",
+      "How do triangle data become the inputs used to shade a pixel?",
+      "How do you decide whether a visual problem belongs to the material or the renderer?",
+      "What information helps an artist and a rendering engineer debug together?"
+    ]
+  },
+  {
+    "number": 37,
+    "lines": [
+      "01  RENDERING PRELUDE  4:34–4:41",
+      "02  SHADERS: CODE & NODES  4:41–4:50",
+      "03  RENDERING WITH NED  5:00–5:30",
+      "04  WATER SHADERS  5:30–5:45",
+      "05  LAB 1: WATER  5:45–6:05",
+      "06  LIGHTING & STYLIZATION  6:10–6:30",
+      "07  LAB 2: ORIGINAL SHADER  6:30–6:55",
+      "04 · WATER SHADERS",
+      "Texture lookup changes surface detail. Vertex displacement changes shape.",
+      "Source:",
+      "Ben Cloward: resources",
+      "Mark Finch: GPU Gems water"
+    ]
+  },
+  {
+    "number": 38,
+    "lines": [
+      "04 · WATER SHADERS",
+      "The input to our moving sample",
+      "Source:",
+      "Simon Trümpler: tech art",
+      "Ben Cloward: resources",
+      "BrushTexture · R is numerical data",
+      "Colored sample · Tiling = 2",
+      "The brush mask is the source; the shader supplies the two colors."
+    ]
+  },
+  {
+    "number": 39,
+    "lines": [
+      "04 · WATER SHADERS",
+      "Move the lookup address",
+      "Source:",
+      "Epic: UVs and Panner",
+      "Ben Cloward: resources",
+      "UV",
+      "UV + offset",
+      "U →",
+      "UV × Tiling changes the address range.",
+      "Time × Speed adds an offset.",
+      "The mesh and its silhouette stay fixed.",
+      "Repeat addressing tiles the texture. UV motion leaves the mesh fixed.",
+      "Open student example"
+    ]
+  },
+  {
+    "number": 40,
+    "lines": [
+      "04 · WATER SHADERS / GLSL",
+      "Texture motion in GLSL",
+      "Source:",
+      "Simon Trümpler: tech art",
+      "Ben Cloward: resources",
+      "vec2 flowUV = UV * Tiling + vec2(Seconds *",
+      "Speed, 0.0);",
+      "float mask = texture(BrushTexture, flowUV).r;",
+      "vec3 color = mix(ShadowColor, Tint, mask);",
+      "The grayscale BrushTexture is the input mask.",
+      "Sample it at moving UVs, then blend ShadowColor and Tint.",
+      "Open live preview"
+    ]
+  },
+  {
+    "number": 41,
+    "lines": [
+      "04 · WATER SHADERS / HLSL / UNREAL CUSTOM NODE",
+      "Texture motion in Unreal HLSL",
+      "Source:",
+      "Epic: Custom HLSL",
+      "Ben Cloward: resources",
+      "GLSL calculation",
+      "vec2 flowUV = UV * Tiling + vec2(Seconds *",
+      "Speed, 0.0);",
+      "float mask = texture(BrushTexture,flowUV).r;",
+      "vec3 color = mix(ShadowColor, Tint, mask);",
+      "UE Custom-node body",
+      "float2 flowUV = UV * Tiling + float2(Seconds *  Speed, 0.0);",
+      "float mask = Texture2DSample(BrushTexture,",
+      "BrushTextureSampler, flowUV).r;",
+      "return lerp(ShadowColor, Tint, mask);",
+      "Same UV expression and mask. Texture sampling is adapted to the host.",
+      "Open live preview"
+    ]
+  },
+  {
+    "number": 42,
+    "lines": [
+      "04 · WATER SHADERS / UE MATERIAL GRAPH",
+      "Texture motion as material nodes",
+      "Source:",
+      "Epic: UVs and Panner",
+      "Ben Cloward: resources",
+      "TexCoord × Tiling",
+      "Scaled float2 UV",
+      "Time × Speed",
+      "Append a zero V",
+      "Add",
+      "UV + offset",
+      "Texture Sample",
+      "BrushTexture · R",
+      "Lerp",
+      "A / B colors",
+      "The two coordinate branches meet at Add. The sampled R value feeds Lerp Alpha.",
+      "Lerp A = ShadowColor; B = Tint. Lerp output → Emissive Color."
+    ]
+  },
+  {
+    "number": 43,
+    "lines": [
+      "04 · WATER SHADERS",
+      "Texture-flow controls in Unreal",
+      "Source:",
+      "Epic: Material Instances",
+      "MI_03_texture_flow_Graph",
+      "Open MI_03_texture_flow_Graph.",
+      "Expand 01 Lab controls; enable Speed.",
+      "Try Speed 0, 0.12, then −0.12. Restore the baseline.",
+      "Keep Tiling and colors fixed while testing speed."
+    ]
+  },
+  {
+    "number": 44,
+    "lines": [
+      "Texture-flow Unreal Material Graph"
+    ]
+  },
+  {
+    "number": 45,
+    "lines": [
+      "04 · WATER SHADERS",
+      "From texture motion to water",
+      "Source:",
+      "Epic: Material Instances",
+      "Combine two moving samples to break up repetition.",
+      "Use another signal to distort their UVs.",
+      "Then decide whether the silhouette needs motion.",
+      "The small lesson teaches the coordinate operation; the gallery combines it into a water material."
+    ]
+  },
+  {
+    "number": 46,
+    "lines": [
+      "04 · WATER SHADERS",
+      "Water in games: shape and surface detail",
+      "Source:",
+      "Mark Finch: GPU Gems water",
+      "Rare: Sea of Thieves",
+      "Uru: geometric waves plus animated normal detail.",
+      "Sea of Thieves: an FFT ocean with art-directed color and foam.",
+      "Our pools isolate a few of these decisions.",
+      "Uru: Ages Beyond Myst · Cyan Worlds · GPU Gems, chapter 1, figure 1-1."
+    ]
+  },
+  {
+    "number": 47,
+    "lines": [
+      "04 · WATER SHADERS",
+      "Three motion models, one shared finish",
+      "Source:",
+      "Mark Finch: GPU Gems water",
+      "Read each row left to right: isolate one addition at a time.",
+      "Compare final columns: the surface detail stays consistent.",
+      "Advanced",
+      "Gerstner",
+      "Intermediate",
+      "Texture height",
+      "Simple",
+      "UV motion"
+    ]
+  },
+  {
+    "number": 48,
+    "lines": [
+      "04 · WATER SHADERS",
+      "Simple: cross-panning and distortion",
+      "Source:",
+      "Ben Cloward: resources",
+      "Still reference",
+      "Cross-pan + distortion",
+      "Two flows and a separate distortion signal create variation on a flat mesh."
+    ]
+  },
+  {
+    "number": 49,
+    "lines": [
+      "04 · WATER SHADERS",
+      "Intermediate: height and normals",
+      "Source:",
+      "Mark Finch: GPU Gems water",
+      "Epic: UVs and Panner",
+      "Flat finish",
+      "Texture-driven height",
+      "Height moves the vertices. Matching normals keep the shading aligned."
+    ]
+  },
+  {
+    "number": 50,
+    "lines": [
+      "04 · WATER SHADERS",
+      "Advanced: Gerstner motion",
+      "Source:",
+      "Mark Finch: GPU Gems water",
+      "Rare: Sea of Thieves",
+      "Vertical sine",
+      "Crossing Gerstner waves",
+      "Vertical sine changes height. Gerstner also moves vertices horizontally toward crests."
+    ]
+  },
+  {
+    "number": 51,
+    "lines": [
+      "04 · WATER SHADERS",
+      "Water controls to investigate",
+      "Source:",
+      "Epic: Material Instances",
+      "Mark Finch: GPU Gems water",
+      "Control / row",
+      "Observe",
+      "Keep fixed",
+      "FlowSpeed / Simple",
+      "Texture travel rate",
+      "Tiling and camera",
+      "DistortionStrength / Simple",
+      "Pattern breakup",
+      "Flow directions",
+      "WaveHeightCm / Intermediate",
+      "Vertical movement",
+      "Wave scale and layer mix",
+      "HorizontalMotion / Advanced",
+      "Sine → Gerstner crest shape",
+      "Steepness and wave count",
+      "Record the parameter and actual values; save a baseline before editing."
+    ]
+  },
+  {
+    "number": 55,
+    "lines": [
+      "01  RENDERING PRELUDE  4:34–4:41",
+      "02  SHADERS: CODE & NODES  4:41–4:50",
+      "03  RENDERING WITH NED  5:00–5:30",
+      "04  WATER SHADERS  5:30–5:45",
+      "05  LAB 1: WATER  5:45–6:05",
+      "06  LIGHTING & STYLIZATION  6:10–6:30",
+      "07  LAB 2: ORIGINAL SHADER  6:30–6:55",
+      "05 · LAB 1: WATER",
+      "Which controls move the texture lookup?",
+      "Which controls change the mesh silhouette?",
+      "What will you hold fixed so the comparison is fair?",
+      "Source:",
+      "Epic: Material Instances",
+      "Mark Finch: GPU Gems water"
+    ]
+  },
+  {
+    "number": 56,
+    "lines": [
+      "05 · LAB 1: WATER",
+      "Lab 1 · Calm cove and exposed water",
+      "Source:",
+      "Ben Cloward: resources",
+      "Mark Finch: GPU Gems water",
+      "Sheltered = protected from wind",
+      "A cove behind a breakwater.",
+      "Aim for slower, gentler motion.",
+      "Exposed = open to the wind",
+      "Open water beyond the barrier.",
+      "Aim for stronger motion.",
+      "These are visual targets. You are adjusting a material, not simulating wind."
+    ]
+  },
+  {
+    "number": 57,
+    "lines": [
+      "05 · LAB 1: WATER",
+      "Lab 1 · Test, compare, explain",
+      "Source:",
+      "Epic: Material Instances",
+      "Baseline: save the starting instance and view.",
+      "Test: change one motion parameter at three values.",
+      "Create: calm-cove and exposed-water variants using at most two controls.",
+      "Save two captures + three sentences. Open the lab worksheet."
+    ]
+  },
+  {
+    "number": 58,
+    "lines": [
+      "05 · LAB 1: WATER",
+      "Lab 1: show the difference",
+      "Source:",
+      "Rare: Sea of Thieves",
+      "Can your partner identify the calm cove and exposed water?",
+      "Which parameter caused the tested change?",
+      "What stayed fixed, and what would you test next?"
+    ]
+  },
+  {
+    "number": 59,
+    "lines": [
+      "01  RENDERING PRELUDE  4:34–4:41",
+      "02  SHADERS: CODE & NODES  4:41–4:50",
+      "03  RENDERING WITH NED  5:00–5:30",
+      "04  WATER SHADERS  5:30–5:45",
+      "05  LAB 1: WATER  5:45–6:05",
+      "06  LIGHTING & STYLIZATION  6:10–6:30",
+      "07  LAB 2: ORIGINAL SHADER  6:30–6:55",
+      "Break",
+      "6:05–6:10 PM · Five-minute break",
+      "Next: LIGHTING & STYLIZATION",
+      "BREAK"
+    ]
+  },
+  {
+    "number": 60,
+    "lines": [
+      "01  RENDERING PRELUDE  4:34–4:41",
+      "02  SHADERS: CODE & NODES  4:41–4:50",
+      "03  RENDERING WITH NED  5:00–5:30",
+      "04  WATER SHADERS  5:30–5:45",
+      "05  LAB 1: WATER  5:45–6:05",
+      "06  LIGHTING & STYLIZATION  6:10–6:30",
+      "07  LAB 2: ORIGINAL SHADER  6:30–6:55",
+      "06 · LIGHTING",
+      "& STYLIZATION",
+      "Materials supply surface inputs. The renderer turns them into a lit image.",
+      "Source:",
+      "Jeremy Birn: three-point light",
+      "Pixar: Art of Lighting"
+    ]
+  },
+  {
+    "number": 61,
+    "lines": [
+      "06 · LIGHTING & STYLIZATION",
+      "Rim lighting in photography",
+      "Source:",
+      "Nikon / David Tejada",
+      "Jeremy Birn: three-point light",
+      "Light from behind or the side catches the subject’s edge.",
+      "A bright edge helps separate hair or shoulders from the background.",
+      "In Unreal, place a light behind the subject and aim it across a Default Lit surface.",
+      "Move or switch off the light. Which edge changes?"
+    ]
+  },
+  {
+    "number": 62,
+    "lines": [
+      "06 · LIGHTING & STYLIZATION",
+      "Key and fill",
+      "Source:",
+      "Jeremy Birn: three-point light",
+      "Key only",
+      "Key + fill",
+      "Key supplies the main illumination. Fill reveals shadow detail and reduces contrast."
+    ]
+  },
+  {
+    "number": 63,
+    "lines": [
+      "06 · LIGHTING & STYLIZATION",
+      "Rim lighting in Unreal",
+      "Source:",
+      "Jeremy Birn: three-point light",
+      "Key + fill",
+      "Add back/rim light",
+      "Use the edge to separate the subject from its background."
+    ]
+  },
+  {
+    "number": 64,
+    "lines": [
+      "06 · LIGHTING & STYLIZATION",
+      "Lighting choices",
+      "Source:",
+      "Jeremy Birn: three-point light",
+      "Art decision",
+      "Control",
+      "Look for",
+      "Focal emphasis",
+      "Direction and intensity",
+      "Where your eye goes first",
+      "Contrast",
+      "Key/fill balance",
+      "Readable shadow shapes",
+      "Mood",
+      "Light and surface colors",
+      "Warm/cool relationships",
+      "Edge quality",
+      "Source size / stylization",
+      "Soft transitions or graphic bands",
+      "Choose each light for its role in the image."
+    ]
+  },
+  {
+    "number": 65,
+    "lines": [
+      "06 · LIGHTING & STYLIZATION",
+      "Surface color and the lit result",
+      "Source:",
+      "Epic: PBR inputs",
+      "Unlit color",
+      "Default Lit surface",
+      "Final appearance depends on material properties, lighting, view, and exposure."
+    ]
+  },
+  {
+    "number": 66,
+    "lines": [
+      "06 · LIGHTING & STYLIZATION",
+      "Where the tint goes in a lit material",
+      "Source:",
+      "Epic: PBR inputs",
+      "Default Lit: connect the tinted RGB to Base Color.",
+      "Roughness and lighting now affect the final appearance."
+    ]
+  },
+  {
+    "number": 67,
+    "lines": [
+      "06 · LIGHTING & STYLIZATION",
+      "Roughness and reflection",
+      "Source:",
+      "Epic: PBR inputs",
+      "Roughness 0.80",
+      "Roughness 0.12",
+      "Keep the material color, lighting, and camera fixed."
+    ]
+  },
+  {
+    "number": 68,
+    "lines": [
+      "06 · LIGHTING & STYLIZATION",
+      "Color: hue, saturation and value",
+      "Source:",
+      "Adobe: color vocabulary",
+      "Hue: the color family, such as green or yellow.",
+      "Saturation: how vivid or muted the color appears.",
+      "Value: how light or dark a region appears.",
+      "ShadowColor",
+      "Tint",
+      "Two colors from the mask-blend example",
+      "Choose a colored shadow, then compare its value with the lit region."
+    ]
+  },
+  {
+    "number": 69,
+    "lines": [
+      "06 · LIGHTING & STYLIZATION",
+      "Wind Waker: a stylized shading target",
+      "Source:",
+      "Nintendo: Wind Waker HD",
+      "Broad light and shadow regions",
+      "A sharp boundary on the tunic",
+      "Greens and yellows carry the color",
+      "Study the character shading first. Keep background lighting and texture detail separate."
+    ]
+  },
+  {
+    "number": 70,
+    "lines": [
+      "06 · LIGHTING & STYLIZATION",
+      "Value, edge and color in the tunic",
+      "Source:",
+      "Nintendo: Wind Waker HD",
+      "Value",
+      "A broad dark region contrasts with the lit side.",
+      "Edge",
+      "A sharp boundary separates light and shadow.",
+      "Color",
+      "The shadow remains green."
+    ]
+  },
+  {
+    "number": 71,
+    "lines": [
+      "06 · LIGHTING & STYLIZATION",
+      "Two bands with a view-angle accent",
+      "Two color regions",
+      "Two bands + broad view-angle blend",
+      "Band shape: light direction + threshold",
+      "Palette: choose light and shadow colors",
+      "Edge accent: width + color + strength",
+      "A broad edge blend adds gradients inside the band regions."
+    ]
+  },
+  {
+    "number": 72,
+    "lines": [
+      "06 · LIGHTING & STYLIZATION",
+      "Value and visual hierarchy",
+      "Source:",
+      "Pixar: Art of Lighting",
+      "Continuous value change",
+      "Grouped values",
+      "Compare form readability and separation before adding texture or bright accents."
+    ]
+  },
+  {
+    "number": 73,
+    "lines": [
+      "06 · LIGHTING & STYLIZATION",
+      "Turn a light response into bands",
+      "Source:",
+      "Jettelly: Unity Shaders Bible",
+      "LearnOpenGL: diffuse light",
+      "N is the surface normal; L points toward the chosen light.",
+      "Their normalized dot product gives an orientation signal.",
+      "A threshold selects a shadow color or a light color.",
+      "This small Unlit study uses a parameter for L, not the scene’s lighting system."
+    ]
+  },
+  {
+    "number": 74,
+    "lines": [
+      "06 · LIGHTING & STYLIZATION / GLSL",
+      "Toon bands in GLSL",
+      "Source:",
+      "LearnOpenGL: diffuse light",
+      "Book of Shaders: functions",
+      "float light = clamp(dot(normalize(N),",
+      "normalize(L)), 0.0, 1.0);",
+      "float mask = step(Threshold, light);",
+      "vec3 color = mix(ShadowColor, Tint, mask);",
+      "Normalize N and L in the same coordinate space.",
+      "Threshold chooses the boundary; the colors choose the palette.",
+      "Open live preview"
+    ]
+  },
+  {
+    "number": 75,
+    "lines": [
+      "06 · LIGHTING & STYLIZATION / HLSL / UNREAL CUSTOM NODE",
+      "Toon bands in Unreal HLSL",
+      "Source:",
+      "Microsoft: HLSL functions",
+      "LearnOpenGL: diffuse light",
+      "GLSL calculation",
+      "float light = clamp(dot(normalize(N),",
+      "normalize(L)), 0.0, 1.0);",
+      "float mask = step(Threshold, light);",
+      "vec3 color = mix(ShadowColor, Tint, mask);",
+      "UE Custom-node body",
+      "float light = saturate(dot(normalize(N),",
+      "normalize(L)));",
+      "return lerp(ShadowColor, Tint, mask);",
+      "clamp(x, 0, 1) → saturate(x); mix → lerp. The operation stays the same.",
+      "Open live preview"
+    ]
+  },
+  {
+    "number": 76,
+    "lines": [
+      "06 · LIGHTING & STYLIZATION / UE MATERIAL GRAPH",
+      "Toon bands as material nodes",
+      "Source:",
+      "Epic: material math",
+      "Normalize N and L",
+      "→",
+      "DotProduct → Saturate",
+      "Step: X=signal, Y=Threshold",
+      "Lerp ShadowColor / Tint",
+      "The mask from Step feeds Lerp Alpha; the chosen color feeds Emissive Color.",
+      "Simplified signal path · open the parent material to inspect the full native graph."
+    ]
+  },
+  {
+    "number": 77,
+    "lines": [
+      "06 · LIGHTING & STYLIZATION",
+      "Toon controls in Unreal",
+      "Source:",
+      "Epic: Material Instances",
+      "MI_04_toon_Graph",
+      "Open MI_04_toon_Graph.",
+      "Enable Threshold under 01 Lab controls.",
+      "Try 0.25, 0.45, 0.7; keep colors and L fixed.",
+      "L is a direction stored in a vector parameter. Its swatch is not a light-color control."
+    ]
+  },
+  {
+    "number": 78,
+    "lines": [
+      "06 · LIGHTING & STYLIZATION",
+      "What this toon study leaves out",
+      "Source:",
+      "Epic: PBR inputs",
+      "Scene lights do not drive this Unlit calculation.",
+      "Shadow maps, outlines, and face-specific rules are separate systems.",
+      "Use the study to understand signal → mask → palette."
+    ]
+  },
+  {
+    "number": 86,
+    "lines": [
+      "06 · LIGHTING & STYLIZATION",
+      "View angle can control an edge accent",
+      "Source:",
+      "Epic: Fresnel / DepthFade",
+      "Back / rim light",
+      "A light behind the subject illuminates its edge.",
+      "View-angle mask",
+      "N · V measures facing relative to the viewer. Use that signal to choose an edge color.",
+      "Both can emphasize an edge, but they answer different questions."
+    ]
+  },
+  {
+    "number": 87,
+    "lines": [
+      "06 · LIGHTING & STYLIZATION",
+      "Bright and dark view edges",
+      "Source:",
+      "Epic: Fresnel / DepthFade",
+      "Pale edge",
+      "Dark purple edge",
+      "Lerp toward EdgeColor allows darkening. Adding a positive color only brightens."
+    ]
+  },
+  {
+    "number": 88,
+    "lines": [
+      "06 · LIGHTING & STYLIZATION",
+      "View-angle mask in code and nodes",
+      "Source:",
+      "Epic: Fresnel / DepthFade",
+      "Microsoft: HLSL functions",
+      "GLSL calculation",
+      "float edge = pow(1.0 - clamp(dot(normalize(N),",
+      "normalize(V)), 0.0, 1.0), RimPower);",
+      "vec3 color = mix(Tint, EdgeColor, edge *",
+      "EdgeStrength);",
+      "Unreal HLSL body",
+      "float edge = pow(1.0 -",
+      "saturate(dot(normalize(N), normalize(V))),",
+      "RimPower);",
+      "return lerp(Tint, EdgeColor, edge *",
+      "UNREAL MATERIAL GRAPH",
+      "Normal · View",
+      "→",
+      "OneMinus → Power",
+      "Multiply Strength",
+      "Lerp Base / Edge",
+      "The view mask blends toward EdgeColor, which may be brighter or darker.",
+      "Open student example"
+    ]
+  },
+  {
+    "number": 90,
+    "lines": [
+      "06 · LIGHTING & STYLIZATION",
+      "Unreal Fresnel controls",
+      "Source:",
+      "Epic: Fresnel / DepthFade",
+      "Exponent 1",
+      "Exponent 5",
+      "Same colors and BaseReflectFraction 0.04. A higher exponent narrows the edge.",
+      "Open Epic guide"
+    ]
+  },
+  {
+    "number": 91,
+    "lines": [
+      "06 · LIGHTING & STYLIZATION",
+      "Lighting playground · one intentional change",
+      "Source:",
+      "Epic: PBR inputs",
+      "Choose a sphere and duplicate its instance.",
+      "Change a threshold, palette color or edge width.",
+      "Explain the changed signal. What would you like clarified?"
+    ]
+  },
+  {
+    "number": 97,
+    "lines": [
+      "01  RENDERING PRELUDE  4:34–4:41",
+      "02  SHADERS: CODE & NODES  4:41–4:50",
+      "03  RENDERING WITH NED  5:00–5:30",
+      "04  WATER SHADERS  5:30–5:45",
+      "05  LAB 1: WATER  5:45–6:05",
+      "06  LIGHTING & STYLIZATION  6:10–6:30",
+      "07  LAB 2: ORIGINAL SHADER  6:30–6:55",
+      "07 · LAB 2",
+      "ORIGINAL SHADER",
+      "Begin the homework with one small change you can explain.",
+      "07 · LAB 2: ORIGINAL SHADER"
+    ]
+  },
+  {
+    "number": 98,
+    "lines": [
+      "07 · LAB 2: ORIGINAL SHADER",
+      "Lab 2: start your shader homework",
+      "Source:",
+      "Ben Cloward: tutorials",
+      "Jettelly: Unity Shaders Bible",
+      "Choose one small visual goal and one material to start from.",
+      "Change or add one operation you can explain.",
+      "Save your starting state and your result."
+    ]
+  },
+  {
+    "number": 99,
+    "lines": [
+      "07 · LAB 2: ORIGINAL SHADER",
+      "Choose a small visual goal",
+      "Source:",
+      "Book of Shaders: functions",
+      "Pick one: pulsing sign, dissolve reveal, scanning stripe, or a new mask blend.",
+      "Add or change one operation. Built-in nodes are enough.",
+      "Keep the scope small enough to capture and explain today."
+    ]
+  },
+  {
+    "number": 100,
+    "lines": [
+      "07 · LAB 2: ORIGINAL SHADER",
+      "Explain your shader briefly",
+      "Source:",
+      "Ben Cloward: resources",
+      "One result image or GIF, plus a readable graph or code image.",
+      "About five sentences: goal, inputs, change, observation, next step.",
+      "Use three relevant class terms. Link any source you adapted.",
+      "UV · texture sample · parameter · mask · time · Lerp · normal · blend mode · material output"
+    ]
+  },
+  {
+    "number": 101,
+    "lines": [
+      "07 · LAB 2: ORIGINAL SHADER",
+      "Save the Week 9 comparison",
+      "Keep baseline A and modified B in your own folder.",
+      "Record the changed parameter, affected stage, and a cost prediction.",
+      "Save the scene, camera, resolution, and settings needed to repeat the comparison."
+    ]
+  },
+  {
+    "number": 102,
+    "lines": [
+      "WRAP-UP",
+      "Exit questions",
+      "Where does your change act: vertices, sampling/shading, or visibility?",
+      "Which input and operation explain the visible result?",
+      "What work might change, and what measurement would test it?"
+    ]
+  },
+  {
+    "number": 103,
+    "lines": [
+      "WRAP-UP",
+      "Next week · Evidence and production tradeoffs",
+      "Profile a controlled baseline and compare the result.",
+      "Discuss real production roles and shader challenges with the guest.",
+      "Bring your shader, its baseline, and one question about its cost.",
+      "Open reading guide"
+    ]
+  }
+]

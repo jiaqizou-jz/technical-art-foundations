@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SearchForm from '../components/SearchForm.astro';
+import { withBase } from '../lib/site';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout title="Search" searchable={false}>
+  <section class="search-page" data-wiki-search={base} data-search-bundle={withBase('/pagefind/pagefind.js', base)}>
+    <h1>Search</h1>
+    <SearchForm />
+    <noscript><p>Search needs JavaScript. Browse <a href={withBase('/slides/', base)}>slides</a>, <a href={withBase('/schedule/', base)}>modules</a>, or <a href={withBase('/assignments/', base)}>assignments</a>.</p></noscript>
+    <p class="search-status" role="status" aria-live="polite"></p>
+    <ol class="search-results" aria-label="Search results"></ol>
+    <button class="button secondary" type="button" data-more-results hidden>Show more results</button>
+  </section>
+</BaseLayout>
+
+<script is:inline type="module" src={withBase('/search.js', base)}></script>

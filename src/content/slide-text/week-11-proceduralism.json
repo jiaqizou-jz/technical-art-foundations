@@ -1,0 +1,568 @@
+[
+  {
+    "number": 1,
+    "lines": [
+      "WEEK 11",
+      "Proceduralism",
+      "Giving artistic control through reusable rules",
+      "Unreal Engine 5.7"
+    ]
+  },
+  {
+    "number": 2,
+    "lines": [
+      "Agenda",
+      "Time",
+      "Activity",
+      "4:30 to 4:45",
+      "Welcome, agenda and tech setup",
+      "4:45 to 5:45",
+      "Amritha Immaneni: Unreal PCG and Q&A",
+      "5:45 to 6:00",
+      "Break",
+      "6:00 to 6:05",
+      "GOLF+ procedural tools showcase",
+      "6:05 to 6:25",
+      "Points, inputs, rules and graph instances",
+      "6:25 to 6:50",
+      "Unreal demos: spline, region scatter and building",
+      "6:50 to 7:00",
+      "Performance, broader applications and capstone check-in",
+      "Approximate times. Guest Q&A may shift the later blocks."
+    ]
+  },
+  {
+    "number": 3,
+    "lines": [
+      "WELCOME",
+      "Tech setup",
+      "Open the class project",
+      "Unreal Engine 5.7 · Week11PCGTrail",
+      "Check the view",
+      "Open the museum and let shaders finish compiling.",
+      "While it loads",
+      "What repetitive task would you want an artist to control?"
+    ]
+  },
+  {
+    "number": 4,
+    "lines": [
+      "GUEST PRESENTATION",
+      "GUEST: Amritha Immaneni",
+      "Intro to PCG in Unreal Engine",
+      "Points, sampling and artist controls in a practical Unreal workflow."
+    ]
+  },
+  {
+    "number": 5,
+    "lines": [
+      "Break",
+      "15-minute break",
+      "Next: instructor examples and Unreal demonstrations."
+    ]
+  },
+  {
+    "number": 6,
+    "lines": [
+      "INSTRUCTOR SHOWCASE",
+      "GOLF+ road generator",
+      "The artist draws the route. The tool generates the road."
+    ]
+  },
+  {
+    "number": 7,
+    "lines": [
+      "FOUNDATIONS",
+      "Why use a procedural tool?",
+      "Change the boundary",
+      "Rebuild the parking layout inside the new shape.",
+      "Expose useful settings",
+      "Let an artist revise spacing and layout without placing every part again."
+    ]
+  },
+  {
+    "number": 8,
+    "lines": [
+      "INSTRUCTOR SHOWCASE",
+      "GOLF+ course generator",
+      "Course-scale generation",
+      "Reusable rules can build an entire course.",
+      "Whole-course generator recording",
+      "Open the Adobe Express link in the slide notes"
+    ]
+  },
+  {
+    "number": 9,
+    "lines": [
+      "INPUTS AND POINT DATA",
+      "Inputs and generated results",
+      "Inputs",
+      "Generated results",
+      "Splines · surfaces · images",
+      "Asset collections · settings",
+      "Buildings · landscapes",
+      "Roads · entire courses",
+      "Example: a 2D image supplies a layout for a 3D structure"
+    ]
+  },
+  {
+    "number": 10,
+    "lines": [
+      "INPUTS AND POINT DATA",
+      "A PCG graph works like a program",
+      "Read inputs",
+      "Get the terrain and path splines.",
+      "Create points",
+      "Propose positions for meshes.",
+      "Apply rules",
+      "Project to ground, filter density and exclude points.",
+      "Spawn meshes",
+      "Place trees or rocks at the surviving points.",
+      "Get Spline Data",
+      "Create Points Grid",
+      "Difference",
+      "Static Mesh Spawner",
+      "Each node performs an operation on the data passed through the graph.",
+      "EXAMPLE: placing trees around a path"
+    ]
+  },
+  {
+    "number": 11,
+    "lines": [
+      "INPUTS AND POINT DATA",
+      "Points before meshes",
+      "Point visualization",
+      "Boxes mark the 12 proposed placements.",
+      "Mesh output",
+      "The spawner uses those same transforms for rocks.",
+      "Actual class project. Same point transforms and camera; only the visualization mesh changes."
+    ]
+  },
+  {
+    "number": 12,
+    "lines": [
+      "INPUTS AND POINT DATA",
+      "Point data",
+      "Transform",
+      "Position, rotation and scale describe a placement.",
+      "Other fields",
+      "Density, bounds and seed support later decisions. Metadata can carry additional attributes.",
+      "Our class graph: the Attribute List shows six output points after Difference."
+    ]
+  },
+  {
+    "number": 13,
+    "lines": [
+      "INPUTS AND POINT DATA",
+      "Artist controls",
+      "The artist changes a control",
+      "Pipe settings expose useful modeling decisions.",
+      "The tool responds",
+      "The pipe geometry updates while preserving its relationships.",
+      "SideFX Project Titan EVO: artist controls and generated geometry."
+    ]
+  },
+  {
+    "number": 14,
+    "lines": [
+      "PLACEMENT RULES",
+      "Requirements and preferences",
+      "Example requirement",
+      "Keep the path clear",
+      "Reject placements inside the path.",
+      "Example preference",
+      "Group the plants",
+      "Use a noise field to favor patches.",
+      "A heuristic is a rule of thumb that guides a choice.",
+      "Passing the rules still requires an artist’s visual review."
+    ]
+  },
+  {
+    "number": 15,
+    "lines": [
+      "PLACEMENT RULES",
+      "Examples of spatial distributions",
+      "These are schematic point patterns, before any meshes are spawned."
+    ]
+  },
+  {
+    "number": 16,
+    "lines": [
+      "PLACEMENT RULES",
+      "Repeatable variation",
+      "Trees seed 17",
+      "The same camera, inputs, graph and asset tables.",
+      "Trees seed 43",
+      "Different tree placement; other layer settings stay fixed.",
+      "A seed is repeatable only while inputs, rules, assets and settings stay the same."
+    ]
+  },
+  {
+    "number": 17,
+    "lines": [
+      "PLACEMENT RULES",
+      "Debug a node, then inspect its scene output",
+      "In the graph",
+      "Enable Debug on the stage you want to inspect.",
+      "In the scene",
+      "Check positions, density and the region that survives before blaming the mesh."
+    ]
+  },
+  {
+    "number": 18,
+    "lines": [
+      "PLACEMENT RULES",
+      "Assets can drive surrounding materials",
+      "Tree influence mask",
+      "The tree writes a mask into a runtime virtual texture.",
+      "Ground response",
+      "The landscape uses that mask to blend dirt and roots."
+    ]
+  },
+  {
+    "number": 19,
+    "lines": [
+      "PLACEMENT RULES",
+      "Horizon Zero Dawn placement masks",
+      "Read several fields",
+      "Vegetation suitability, water, roads and existing objects affect placement.",
+      "Combine their meanings",
+      "An otherwise suitable location can still be excluded by a road or object.",
+      "Decima uses suitability fields to control placement. Our live examples use Unreal PCG."
+    ]
+  },
+  {
+    "number": 20,
+    "lines": [
+      "SPLINE PLACEMENT AND EXCLUSION",
+      "Open and closed splines",
+      "Open spline: posts along a curve",
+      "Distance controls spacing along the route.",
+      "Closed spline: shrubs inside a region",
+      "Interior sampling fills the enclosed area.",
+      "DEMO: Tools > Week 11 PCG Museum > Spline examples"
+    ]
+  },
+  {
+    "number": 21,
+    "lines": [
+      "SPLINE PLACEMENT AND EXCLUSION",
+      "Spline sampling",
+      "On Spline",
+      "On Interior",
+      "These are the actual nodes and settings used by the preceding scene."
+    ]
+  },
+  {
+    "number": 22,
+    "lines": [
+      "SPLINE PLACEMENT AND EXCLUSION",
+      "Difference removes points inside a closed spline",
+      "Before: 12 points",
+      "After: 6 points",
+      "Difference node",
+      "The closed orange spline supplies the region to remove from the source points.",
+      "Bypassing Difference keeps all 12 points; enabling it leaves 6."
+    ]
+  },
+  {
+    "number": 23,
+    "lines": [
+      "SPLINE PLACEMENT AND EXCLUSION",
+      "Account for asset size",
+      "Example: a rock beside a path",
+      "Its center is outside the path.",
+      "Its edge can still overlap the path.",
+      "Include the asset’s size when testing clearance."
+    ]
+  },
+  {
+    "number": 24,
+    "lines": [
+      "SPLINE PLACEMENT AND EXCLUSION",
+      "Difference keeps rocks clear of trees",
+      "Before: 6 rocks",
+      "After: 4 rocks",
+      "Source: proposed rock points.",
+      "Differences: accepted tree regions."
+    ]
+  },
+  {
+    "number": 25,
+    "lines": [
+      "SPLINE PLACEMENT AND EXCLUSION",
+      "Building a fence spline tool",
+      "Space the modules",
+      "Use the mesh length to choose sample spacing.",
+      "Align each segment",
+      "Orient the piece along the spline direction.",
+      "Handle turns and ends",
+      "Check pivots, gaps and the final partial segment."
+    ]
+  },
+  {
+    "number": 26,
+    "lines": [
+      "REUSABLE GENERATORS",
+      "Graph instances",
+      "Shared graph",
+      "Instance + local override",
+      "Scene result (class example)"
+    ]
+  },
+  {
+    "number": 27,
+    "lines": [
+      "REUSABLE GENERATORS",
+      "Different biomes, one graph",
+      "Desert",
+      "Dry vegetation and warm ground.",
+      "Forest",
+      "Trees, undergrowth and forest materials.",
+      "Snow",
+      "Snow-region assets and surface materials.",
+      "One shared placement graph can support distinct region presets."
+    ]
+  },
+  {
+    "number": 28,
+    "lines": [
+      "REUSABLE GENERATORS",
+      "UNREAL ENGINE 5.7",
+      "DEMO: Unreal PCG trail",
+      "One graph, several asset profiles",
+      "Change a control, move an input and inspect why points survive.",
+      "Open the Unreal project and demonstrate the prepared examples."
+    ]
+  },
+  {
+    "number": 29,
+    "lines": [
+      "REUSABLE GENERATORS",
+      "Modular pieces and assembly"
+    ]
+  },
+  {
+    "number": 30,
+    "lines": [
+      "REUSABLE GENERATORS",
+      "Building variations",
+      "Footprint and floors",
+      "Cells X/Y count bays. Cells Z counts floors.",
+      "Dependent parts",
+      "The outer walls, corner posts and roof follow those dimensions."
+    ]
+  },
+  {
+    "number": 31,
+    "lines": [
+      "REUSABLE GENERATORS",
+      "UNREAL ENGINE 5.7",
+      "DEMO: Unreal PCG building generator",
+      "Change Cells on Lodge",
+      "Compare (3,4,2) with (5,2,3), then restore the original values."
+    ]
+  },
+  {
+    "number": 32,
+    "lines": [
+      "REUSABLE GENERATORS",
+      "Wave Function Collapse",
+      "Local rule",
+      "A tile may only touch permitted neighbors.",
+      "Propagation",
+      "Each choice removes incompatible options nearby.",
+      "Each tile must satisfy the allowed-neighbor rules."
+    ]
+  },
+  {
+    "number": 33,
+    "lines": [
+      "CUSTOM PCG NODES",
+      "Custom nodes receive PCG datasets",
+      "Two sources feed one pin",
+      "The surface sampler and spline sampler each provide a point dataset.",
+      "Three from each dataset",
+      "This example returns six selected points in total.",
+      "PCG graph → Blueprint processing → PCG data"
+    ]
+  },
+  {
+    "number": 34,
+    "lines": [
+      "CUSTOM PCG NODES",
+      "Return reusable PCG data",
+      "Initialize the output data",
+      "Preserve the input metadata and point attributes.",
+      "Return named outputs",
+      "Selected and remaining points go to their declared output pins."
+    ]
+  },
+  {
+    "number": 35,
+    "lines": [
+      "PERFORMANCE AND LEVEL DESIGN",
+      "PCG performance",
+      "Editor generation",
+      "Iteration time while building",
+      "and regenerating the scene.",
+      "Runtime generation",
+      "CPU, memory and scheduling",
+      "when generating during play.",
+      "Rendered assets",
+      "Meshes, materials, shadows,",
+      "collision and instance counts.",
+      "Baking does not make expensive assets cheap."
+    ]
+  },
+  {
+    "number": 36,
+    "lines": [
+      "PCG PERFORMANCE",
+      "Keep a generated result",
+      "Generate and review",
+      "Choose the result you want to keep.",
+      "Clear PCG Link",
+      "Move generated resources to an independent actor.",
+      "Save and profile",
+      "Check the saved result in a packaged build."
+    ]
+  },
+  {
+    "number": 37,
+    "lines": [
+      "PERFORMANCE AND LEVEL DESIGN",
+      "Far Cry 5 world generation",
+      "Production problem",
+      "A large world needs many related terrain and vegetation decisions to stay consistent during revisions.",
+      "Tool investment",
+      "Reusable rules can save repeated rebuilding, but the team must author, maintain and validate those rules.",
+      "This workflow uses Houdini with Dunia. Our live demos use Unreal PCG."
+    ]
+  },
+  {
+    "number": 38,
+    "lines": [
+      "PERFORMANCE AND LEVEL DESIGN",
+      "Diablo II level design",
+      "What changes",
+      "Levels, monster combinations and treasure create different runs.",
+      "What still needs design",
+      "Traversal, encounters and progression must remain understandable and playable.",
+      "Random variation still needs reliable traversal and progression."
+    ]
+  },
+  {
+    "number": 39,
+    "lines": [
+      "PERFORMANCE AND LEVEL DESIGN",
+      "Dead Cells: authored rooms, varied levels",
+      "Dead Cells uses a hybrid",
+      "Designers author room chunks and the overall world connections. The system assembles and varies parts of the level.",
+      "Keep authored rooms",
+      "Handcraft a specific encounter or composition when variation would weaken its purpose.",
+      "Handmade room chunks preserve local design; procedural assembly varies the run."
+    ]
+  },
+  {
+    "number": 40,
+    "lines": [
+      "HOUDINI AND TECHNICAL ART",
+      "HOUDINI INTRODUCTION",
+      "Houdini beyond scattering",
+      "A node-based authoring application",
+      "Artists build detailed modeling, animation and simulation systems for games and film, with granular geometry and attribute control."
+    ]
+  },
+  {
+    "number": 41,
+    "lines": [
+      "HOUDINI AND TECHNICAL ART",
+      "Anastasia Opara: Procedural Lake Houses",
+      "A technical artist builds rules for the whole asset.",
+      "Shape changes must preserve useful UVs, materials and texture scale."
+    ]
+  },
+  {
+    "number": 42,
+    "lines": [
+      "HOUDINI AND TECHNICAL ART",
+      "Procedural animation",
+      "Inputs can change over time",
+      "A target, contact point or terrain surface can affect the pose.",
+      "Rules adapt the motion",
+      "IK, retargeting or physical simulation can modify an authored performance.",
+      "Inputs that change over time can drive a changing pose."
+    ]
+  },
+  {
+    "number": 43,
+    "lines": [
+      "HOUDINI AND TECHNICAL ART",
+      "Houdini tools inside Unreal",
+      "Cook",
+      "Recalculate the tool after changing an input or parameter.",
+      "Bake",
+      "Keep a native Unreal result that is independent of the live HDA.",
+      "SideFX Project Titan EVO: procedural building tool in Unreal."
+    ]
+  },
+  {
+    "number": 44,
+    "lines": [
+      "FINAL PROJECT APPLICATIONS",
+      "FINAL PROJECT CHECK-IN",
+      "Due before class next week",
+      "Show the current project",
+      "Demonstrate what is working and describe the intended player or artist experience.",
+      "Name the next useful improvement",
+      "Identify the biggest unresolved issue and what you will test next.",
+      "Show the work itself: a running tool, playable scene or current asset."
+    ]
+  },
+  {
+    "number": 45,
+    "lines": [
+      "FINAL PROJECT APPLICATIONS",
+      "Procedural ideas for your final project",
+      "Environment tool",
+      "Dress an authored route while protecting its playable space.",
+      "Modular asset",
+      "Change dimensions while preserving UV scale and material assignment.",
+      "Gameplay or animation",
+      "Assemble a small room sequence, or adapt a pose to a changing target.",
+      "Optional inspiration for the project you already intend to make."
+    ]
+  },
+  {
+    "number": 46,
+    "lines": [
+      "SOURCES",
+      "Sources: Unreal and production",
+      "Epic Games",
+      "Unreal PCG documentation and Electric Dreams environment.",
+      "GDC: Horizon Zero Dawn",
+      "Jaap van Muijden, Guerrilla Games, 2017.",
+      "GDC: Far Cry 5",
+      "Etienne Carrier, Ubisoft, 2018.",
+      "Instructor material",
+      "Original class graphs, demo project and GOLF+ tool recording.",
+      "Full links and image credits are in the instructor notes and offline reader."
+    ]
+  },
+  {
+    "number": 47,
+    "lines": [
+      "SOURCES",
+      "Sources: methods and applications",
+      "Procedural methods",
+      "Shaker, Togelius and Nelson, Procedural Content Generation in Games. Maxim Gumin, WaveFunctionCollapse.",
+      "Game design",
+      "Erich Schaefer, Diablo II postmortem. Sebastien Bénard, Dead Cells hybrid level design.",
+      "Houdini",
+      "SideFX product, animation and Houdini Engine documentation.",
+      "Source studies",
+      "Full links and image credits are in the instructor notes and offline reader."
+    ]
+  }
+]
