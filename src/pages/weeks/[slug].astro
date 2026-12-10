@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CanvasItems from '../../components/CanvasItems.astro';
 import CanvasSlides from '../../components/CanvasSlides.astro';
+import LectureNotes from '../../components/LectureNotes.astro';
 import MaterialsList from '../../components/MaterialsList.astro';
 import { mdxComponents } from '../../components/mdx-components';
 import PageHeader from '../../components/PageHeader.astro';
@@ -40,6 +41,14 @@ const separateOverview = canvas.pages.find((page) =>
     </div>
   </PageHeader>
 
+  <nav class="canvas-jump lecture-jump" aria-label="On this page">
+    <a href="#lecture-notes">Lecture takeaways</a>
+    <a href="#module-items">Module items</a>
+    <a href="#practice-notes">Practice notes</a>
+  </nav>
+
+  <LectureNotes week={week.number} />
+
   <div class:list={['section-block', linkedSlides.length || publicMaterials.length ? 'week-detail-grid' : 'canvas-modules']}>
     <section class="canvas-module" aria-labelledby="module-items">
       <h2 id="module-items">Module items</h2>
@@ -64,7 +73,7 @@ const separateOverview = canvas.pages.find((page) =>
     )}
   </div>
 
-  <details class="canvas-practice">
+  <details class="canvas-practice" id="practice-notes">
     <summary>Practice notes</summary>
     <article class="prose canvas-course-content"><Content components={mdxComponents} /></article>
   </details>

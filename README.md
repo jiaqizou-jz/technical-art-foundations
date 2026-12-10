@@ -19,6 +19,7 @@ Run `npm run validate` before publishing. The suite checks the source, builds th
 | --- | --- |
 | Canvas module order, item links, slides, and assignment groups | [src/data/canvas-course.json](src/data/canvas-course.json) |
 | Instructor deck downloads, source links, and searchable slide text | [src/data/slide-downloads.json](src/data/slide-downloads.json) and [src/content/slide-text](src/content/slide-text) |
+| Weekly lecture takeaways, slide citations, and related weeks | [src/data/lecture-references.ts](src/data/lecture-references.ts) |
 | Canvas overview, resource pages, course home, and syllabus text | [src/content/canvas-pages](src/content/canvas-pages) |
 | Assignment titles, dates, points, instructions, and rubrics | [src/content/assignments](src/content/assignments) |
 | Optional practice notes and the downloadable field notes | [src/content/weeks](src/content/weeks) |

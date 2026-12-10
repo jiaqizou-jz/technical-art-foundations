@@ -1,0 +1,48 @@
+---
+import { canvas, modulePath } from '../data/canvas';
+import { lectureReferences } from '../data/lecture-references';
+import { instructorDecks } from '../data/slides';
+import { withBase } from '../lib/site';
+
+interface Props {
+  week: number;
+  inDeck?: boolean;
+}
+
+const { week, inDeck = false } = Astro.props;
+const reference = lectureReferences[week];
+const deck = instructorDecks.find((entry) => entry.week === week);
+const overview = deck ? undefined : canvas.pages.find((entry) => entry.slug === `week-${week}-overview`);
+const base = import.meta.env.BASE_URL;
+---
+
+<section class="lecture-notes section-block" aria-labelledby="lecture-notes" data-pagefind-ignore={inDeck ? '' : undefined}>
+  <h2 id="lecture-notes">Lecture takeaways</h2>
+  {overview && <p class="lecture-source">Course source · <a href={withBase(`/canvas-pages/${overview.slug}/`, base)}>{overview.title}</a></p>}
+  <div class="lecture-grid">
+    {reference.takeaways.map(({ id, title, text, slides }) => (
+      <section class="lecture-takeaway" aria-labelledby={id}>
+        <h3 id={id}>{title}</h3>
+        <p>{text}</p>
+        {deck && slides?.length && (
+          <ul class="lecture-citations" aria-label="Source slides">
+            {slides.map((number) => (
+              <li><a href={`${inDeck ? '' : withBase(deck.path, base)}#slide-${number}`}>Slide {number}</a></li>
+            ))}
+          </ul>
+        )}
+      </section>
+    ))}
+  </div>
+  {!inDeck && (
+    <nav aria-labelledby="related-weeks" class="lecture-related">
+      <h3 id="related-weeks">Related weeks</h3>
+      <ul>
+        {reference.related.map((related) => {
+          const module = canvas.modules.find(({ week }) => week === related.week)!;
+          return <li><a href={withBase(`${modulePath(module)}#${related.target}`, base)}>Week {related.week} · {related.label}</a></li>;
+        })}
+      </ul>
+    </nav>
+  )}
+</section>
